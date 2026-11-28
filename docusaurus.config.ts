@@ -1,6 +1,9 @@
 import {themes as prismThemes} from 'prism-react-renderer';
-import type {Config} from '@docusaurus/types';
+import type {Config, PluginModule} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+
+import glitchIndexDataPlugin from './src/plugins/glitch-index-data';
+import docsensePlugin, { type DocsensePluginOptions } from './src/plugins/docusaurus-plugin/src';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
@@ -45,6 +48,22 @@ const config: Config = {
 		'@docusaurus/theme-mermaid',
 	],
 
+	plugins: [
+		[ docsensePlugin as PluginModule, {
+			docsDirs: ['docs'],
+			docsRouteBasePath: '/',
+			resultLimit: 8,
+			searchBar: {
+				placeholder: 'Search the docs…',
+				triggerLabel: 'Search',
+				shortcut: 'mod+k',
+				emptyResultsLabel: 'Nothing like that found in our documents.',
+				showShortcutHint: false,
+			},
+		} satisfies DocsensePluginOptions ],
+		glitchIndexDataPlugin,
+	],
+
 	presets: [
 		[ 'classic', {
 			docs: {
@@ -53,7 +72,7 @@ const config: Config = {
 				// Please change this to your repo.
 				// Remove this to remove the "edit this page" links.
 				editUrl:
-					'https://github.com/tustin2121/OoTR-docs/tree/main/edit/',
+					'https://github.com/tustin2121/OoT26-docs/edit/master/docs/',
 			},
 			blog: false,
 			pages: false,
@@ -61,17 +80,6 @@ const config: Config = {
 				customCss: './src/css/custom.css',
 			},
 		} satisfies Preset.Options],
-		[ 'docusaurus-plugin-docsense', {
-			docsDir: ['docs'],
-			docsRouteBasePath: '/',
-			resultLimit: 8,
-			searchBar: {
-				placeholder: 'Search the docs…',
-				triggerLabel: 'Search docs',
-				shortcut: 'mod+k',
-				showShortcutHint: true,
-			},
-		}],
 	],
 
 	themeConfig: {
