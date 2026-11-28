@@ -5,7 +5,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
-	title: 'OoTR-docs',
+	title: 'OoT26-docs',
 	tagline: 'Documentation about Ocarina of Time 2026',
 	favicon: 'img/favicon.ico',
 
@@ -18,12 +18,12 @@ const config: Config = {
 	url: 'https://tustin2121.github.io',
 	// Set the /<baseUrl>/ pathname under which your site is served
 	// For GitHub pages deployment, it is often '/<projectName>/'
-	baseUrl: '/OoTR-docs/',
+	baseUrl: '/OoT26-docs/',
 
 	// GitHub pages deployment config.
 	// If you aren't using GitHub pages, you don't need these.
 	organizationName: 'tustin2121', // Usually your GitHub org/user name.
-	projectName: 'OoTR-docs', // Usually your repo name.
+	projectName: 'OoT26-docs', // Usually your repo name.
 	deploymentBranch: 'gh-pages',
 	trailingSlash: false,
 
@@ -48,19 +48,22 @@ const config: Config = {
 	presets: [
 		[ 'classic', {
 			docs: {
+				routeBasePath: '/',
 				sidebarPath: './sidebars.ts',
 				// Please change this to your repo.
 				// Remove this to remove the "edit this page" links.
 				editUrl:
 					'https://github.com/tustin2121/OoTR-docs/tree/main/edit/',
 			},
+			blog: false,
+			pages: false,
 			theme: {
 				customCss: './src/css/custom.css',
 			},
 		} satisfies Preset.Options],
 		[ 'docusaurus-plugin-docsense', {
 			docsDir: ['docs'],
-			docsRouteBasePath: '/docs',
+			docsRouteBasePath: '/',
 			resultLimit: 8,
 			searchBar: {
 				placeholder: 'Search the docs…',
