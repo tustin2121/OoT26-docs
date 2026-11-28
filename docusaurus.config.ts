@@ -80,14 +80,20 @@ const config: Config = {
 			title: 'OoTR-docs',
 			logo: {
 				alt: 'OoTR-docs',
-				src: 'img/logo.svg',
+				src: 'img/oot-ocarina.png',
 			},
 			items: [
 				{
 					type: 'docSidebar',
-					sidebarId: 'tutorialSidebar',
+					sidebarId: 'research',
 					position: 'left',
-					label: 'Tutorial',
+					label: 'Research',
+				},
+				{
+					type: 'docSidebar',
+					sidebarId: 'glitches',
+					position: 'left',
+					label: 'Glitches',
 				},
 				// {to: '/blog', label: 'Blog', position: 'left'},
 				{
@@ -97,51 +103,51 @@ const config: Config = {
 				},
 			],
 		},
-		footer: {
-			style: 'dark',
-			links: [
-				{
-					title: 'Docs',
-					items: [
-						{
-							label: 'Tutorial',
-							to: '/docs/intro',
-						},
-					],
-				},
-				// {
-				//   title: 'Community',
-				//   items: [
-				//     // {
-				//     //   label: 'Stack Overflow',
-				//     //   href: 'https://stackoverflow.com/questions/tagged/docusaurus',
-				//     // },
-				//     // {
-				//     //   label: 'Discord',
-				//     //   href: 'https://discordapp.com/invite/docusaurus',
-				//     // },
-				//     // {
-				//     //   label: 'X',
-				//     //   href: 'https://x.com/docusaurus',
-				//     // },
-				//   ],
-				// },
-				{
-					title: 'More',
-					items: [
-						// {
-						//   label: 'Blog',
-						//   to: '/blog',
-						// },
-						{
-							label: 'GitHub',
-							href: 'https://github.com/tustin2121/OoTR-docs',
-						},
-					],
-				},
-			],
-			copyright: `Copyright © ${new Date().getFullYear()} My Project, Inc. Built with Docusaurus.`,
-		},
+		// footer: {
+		// 	style: 'dark',
+		// 	// links: [
+		// 	// 	{
+		// 	// 		title: 'Docs',
+		// 	// 		items: [
+		// 	// 			{
+		// 	// 				label: 'Tutorial',
+		// 	// 				to: '/docs/intro',
+		// 	// 			},
+		// 	// 		],
+		// 	// 	},
+		// 	// 	// {
+		// 	// 	//   title: 'Community',
+		// 	// 	//   items: [
+		// 	// 	//     // {
+		// 	// 	//     //   label: 'Stack Overflow',
+		// 	// 	//     //   href: 'https://stackoverflow.com/questions/tagged/docusaurus',
+		// 	// 	//     // },
+		// 	// 	//     // {
+		// 	// 	//     //   label: 'Discord',
+		// 	// 	//     //   href: 'https://discordapp.com/invite/docusaurus',
+		// 	// 	//     // },
+		// 	// 	//     // {
+		// 	// 	//     //   label: 'X',
+		// 	// 	//     //   href: 'https://x.com/docusaurus',
+		// 	// 	//     // },
+		// 	// 	//   ],
+		// 	// 	// },
+		// 	// 	{
+		// 	// 		title: 'More',
+		// 	// 		items: [
+		// 	// 			// {
+		// 	// 			//   label: 'Blog',
+		// 	// 			//   to: '/blog',
+		// 	// 			// },
+		// 	// 			{
+		// 	// 				label: 'GitHub',
+		// 	// 				href: 'https://github.com/tustin2121/OoTR-docs',
+		// 	// 			},
+		// 	// 		],
+		// 	// 	},
+		// 	// ],
+		// 	// copyright: `Copyright © ${new Date().getFullYear()} My Project, Inc. Built with Docusaurus.`,
+		// },
 		prism: {
 			theme: prismThemes.github,
 			darkTheme: prismThemes.dracula,
