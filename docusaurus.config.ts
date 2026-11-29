@@ -69,10 +69,7 @@ const config: Config = {
 			docs: {
 				routeBasePath: '/',
 				sidebarPath: './sidebars.ts',
-				// Please change this to your repo.
-				// Remove this to remove the "edit this page" links.
-				editUrl:
-					'https://github.com/tustin2121/OoT26-docs/edit/master/',
+				editUrl: 'https://github.com/tustin2121/OoT26-docs/edit/master/',
 			},
 			blog: false,
 			pages: false,

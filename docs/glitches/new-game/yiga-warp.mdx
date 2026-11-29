@@ -2,8 +2,58 @@
 versions:
   1.0.0: true
   1.1.1: true
+discoverer: ymuy
+contributors:
+  - brando
+sidebar_label: "Yiga Warp"
 ---
+import YouTubeEmbed from "@site/src/theme/YouTubeEmbed"
 
 # Save Location Transfer
-AKA "Yiga Warp"
+Aka, "Yiga Warp"[^1]
 
+[^1]: Named "Yiga Warp" after the discoverer yumy's self-proclaimed hyperfixation. "[#cringe](https://discord.com/channels/1513960405364375593/1571207037168128000/1571244342260269182)"
+
+<YouTubeEmbed video="naBQRvwIa68" />
+
+One of the things the game doesn't clear when it's starting a new game is the temporary saves from the Tower Collapse Sequence. In loading a manual save, the game will sometimes just... put you somewhere entirely different.
+
+## How to Avoid
+Before starting a new game, you should entirely close the software. This will clear out all the errant effects.
+
+## How to Exploit
+### Step 1: Ganondorf
+This glitch starts at the very end of the game, right before the final fight. So you need to defeat Ganondorf and then go all the way down to the bottom of the collapsing castle.
+
+### Step 2: Redead Bridge
+Once you get to the final area of the castle collapse sequence, where the redeads are located on the bridge to the big door, kill all the redeads. At this point, the game will temporary save in the background.
+
+### Step 3: Back in Time
+At this point, return to the title screen and/or load an autosave. The glitch is primed at this point.
+
+### Step 4: Execution
+While playing, make a hard save and then load that save. This will trigger the glitch.
+
+:::note
+Attempting to start a new game in this state will instead load a previous autosave.
+:::
+
+### The Results
+The community went about documenting all of the possible results of loading into a map from the temp-saved warp location. These results [are in this google spreadsheet](https://docs.google.com/spreadsheets/d/1rRUlhlRFeat1hX2U-A2uBH-KP9cXym2mwsXtoD4dF8Q/edit?gid=0). Most of these result in a void loop. Notable locations include:
+
+| Map | In-Bounds? | Location |
+| --- |:--:| -------- |
+| Desert Colossus | &check; | In the middle of the area |
+| Gerudo Valley | &check; | Inside the Gerudo Fortress load zone |
+| Hyrule Field | X | near Castle Town |
+| Kakariko Village | &check; | Above the Bazaar |
+| Kokiri Forest | &check; | Near the crawlspace |
+| Zora River | &check; | Just past the bombable rock |
+| Fire Temple | X | Above the Flare Dance Fight |
+| Forest Temple | X | Above the elevator near the twisted hallway |
+| Water Temple | X | Above switch room before Dark Link |
+
+{/* 
+Fire Temple: https://discord.com/channels/1513960405364375593/1571207037168128000/1571336202739519629
+Water Temple: https://discord.com/channels/1513960405364375593/1571207037168128000/1571336230375915580
+*/}

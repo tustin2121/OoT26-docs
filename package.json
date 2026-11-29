@@ -25,6 +25,7 @@
     "prism-react-renderer": "^2.3.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "remark-gfm": "^4.0.1",
     "yamljs": "^0.3.0"
   },
   "devDependencies": {

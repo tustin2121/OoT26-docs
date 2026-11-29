@@ -9,7 +9,7 @@ import saveOff from './res/save-switch-off.webp';
 # The Disable Saving Flag
 AKA, "Minigame Mode", "Minigame Flag", or "Why can't I save?!"
 
-Many times throughout the game, the game will temporarily disable the ability to save. These instances generally small and contained in one map. These instances include:
+Many times throughout the game, the game will temporarily disable the ability to save. These instances are generally small and contained in one map. These instances include:
 - Any explicit minigame 
 	- Bombchu Bowling
 	- The Treasure Chest Game
@@ -83,8 +83,10 @@ sequenceDiagram
 		activate Saving
 		
 		Dampe->>Saving: Starts tour
+		activate Dampe
 		
 		Dampe-xSaving: Ends tour
+		deactivate Dampe
 		deactivate Saving
 	end
 	
