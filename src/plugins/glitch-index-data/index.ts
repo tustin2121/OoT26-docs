@@ -1,6 +1,7 @@
 import PATH from 'node:path';
 import FS from 'node:fs/promises';
 import type {LoadContext, Plugin} from '@docusaurus/types';
+import YAML from 'yamljs';
 
 interface GlitchEntry {
   title: string;
@@ -25,38 +26,26 @@ async function getMdxFiles(directory: string): Promise<string[]> {
   return files.flat();
 }
 
-function extractFrontMatter(source: string): {frontMatter: string; content: string} {
-  const match = source.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*(?:\r?\n|$)/);
-  return match
-	? {frontMatter: match[1], content: source.slice(match[0].length)}
-	: {frontMatter: '', content: source};
+function parseFrontMatter(source: string): {frontMatter: Record<string, unknown>; content: string} {
+	const match = source.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*(?:\r?\n|$)/);
+	if (!match) return { frontMatter: {}, content: source};
+	const content = source.slice(match[0].length);
+	try {
+		const parsed = YAML.parse(match[1]);
+		return {
+			frontMatter: parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+				? parsed as Record<string, unknown>
+				: {},
+			content,
+		};
+	} catch (error) {
+		throw new Error(`Invalid YAML frontmatter: ${error}`);
+	}
 }
 
 function extractTitle(content: string, fallback: string): string {
-  const heading = content.match(/^#\s+(.+)$/m);
-  return heading?.[1]?.trim() || fallback;
-}
-
-function extractTitleFromFrontMatter(frontMatter: string): string | undefined {
-  const match = frontMatter.match(/^title:\s*["']?([^"'\r\n]+)["']?\s*$/m);
-  return match?.[1]?.trim();
-}
-
-function extractVersions(frontMatter: string): Record<string, boolean> | undefined {
-  const match = frontMatter.match(/^versions:\s*\r?\n((?:\s+[^\r\n]+(?:\r?\n|$))+)/m);
-  if (!match) {
-	return undefined;
-  }
-
-  const versions: Record<string, boolean> = {};
-  for (const line of match[1].split(/\r?\n/)) {
-	const entry = line.match(/^\s+([^:#]+):\s*(true|false)\s*$/i);
-	if (entry) {
-	  versions[entry[1].trim()] = entry[2].toLowerCase() === 'true';
-	}
-  }
-
-  return versions;
+	const heading = content.match(/^#\s+(.+)$/m);
+	return heading?.[1]?.trim() || fallback;
 }
 
 export default function glitchIndexDataPlugin(context: LoadContext): Plugin {
@@ -75,7 +64,7 @@ export default function glitchIndexDataPlugin(context: LoadContext): Plugin {
 
 	  await Promise.all(files.map(async (file) => {
 		const source = await FS.readFile(file, 'utf8');
-		const {frontMatter, content} = extractFrontMatter(source);
+		const {frontMatter, content} = parseFrontMatter(source);
 
 		const relative = PATH.relative(directory, file).replace(/\\/g, '/');
 		const relativeWithoutExtension = relative.replace(/\.mdx?$/, '');
@@ -83,7 +72,7 @@ export default function glitchIndexDataPlugin(context: LoadContext): Plugin {
 		  return;
 		}
 
-		const rawVersions = extractVersions(frontMatter);
+		const rawVersions = frontMatter.versions;
 		if (!rawVersions || typeof rawVersions !== 'object' || Array.isArray(rawVersions)) {
 		  return;
 		}
@@ -96,7 +85,9 @@ export default function glitchIndexDataPlugin(context: LoadContext): Plugin {
 
 		const route = relativeWithoutExtension;
 		const fallbackTitle = PATH.basename(relativeWithoutExtension);
-		const frontmatterTitle = extractTitleFromFrontMatter(frontMatter);
+		const frontmatterTitle = typeof frontMatter.title === 'string'
+		  ? frontMatter.title
+		  : undefined;
 
 		glitches.push({
 		  title: frontmatterTitle || extractTitle(content, fallbackTitle),

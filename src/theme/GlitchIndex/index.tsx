@@ -5,7 +5,7 @@ import useGlobalData from '@docusaurus/useGlobalData';
 interface GlitchEntry {
 	title: string;
 	permalink: string;
-	versions: Record<string, boolean>;
+	versions: Record<string, boolean|string>;
 }
 
 interface GlitchIndexData {
@@ -24,7 +24,7 @@ export default function GlitchIndex(): ReactNode {
 	const {glitches, versions} = data;
 	function mark(ver:boolean|string) {
 		if (typeof ver === 'string') return ver;
-		if (ver === true) return 'X';
+		if (ver === true) return <span>&#x2713;</span>;
 		return '';
 	}
 

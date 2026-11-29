@@ -1,5 +1,10 @@
 ---
+description: |
+  An explanation on how the game when to disable saving.
+image: /docs/research/res/save-switch-off.webp
 ---
+import saveOn from './res/save-switch-on.webp';
+import saveOff from './res/save-switch-off.webp';
 
 # The Disable Saving Flag
 AKA, "Minigame Mode", "Minigame Flag", or "Why can't I save?!"
@@ -14,12 +19,78 @@ Many times throughout the game, the game will temporarily disable the ability to
 - Lock-in dungeon rooms
 	- Any dungeon room which locks you in with purple bars until you defeat all the enemies.
 	- The room in Forest Temple that locks with metal bars until you shoot the eye switch.
+	- The Anubis room in Spirit Temple that the any% route enters backwards.
 	- Minibosses (eg Deadhand, Iron Knuckle(s), etc)
 - Some story beats
 	- The Ocarina of Time cutscene, between Zelda's escape and picking up the Ocarina.
 - Some tutorial moments
-	- The Potion Shop's bottle tutorial
+	- The Potion Shop's [bottle tutorial](glitches/major/bottle-oob.mdx)
 
-When these instances begin, the game sets a flag that disables saves. (For the sake of simplicity, it "switches off saving".) When these instances end, it switches the ability to save back on.
+<img src={saveOff} className='aside'/>
+When these instances begin, the game sets a flag that disables saves. (For the sake of simplicity, it "switches off saving".) 
+<div className='clear' />
 
-TODO graphs for BOoB
+<img src={saveOn} className='aside'/>
+When these instances end, it switches the ability to save back on. There's no nesting to the state of this flag. It is either enabled or disabled, regardless of the state it was in before.
+<div className='clear' />
+
+In normal gameplay, this is a distinction without a difference, as you will always have saving turned back on when the segment is complete.
+
+:::note
+The end of the game (starting with the Ganondorf fight) has saving disabled during it, though it doesn't have autosaves turned off in the same way as the minigame state. There's a whole temporary save system that gets enabled there. See [the "Yiga Warp"](/glitches/new-game/yiga-warp) for more information.
+:::
+
+When [Chest Minigame Storage](/glitches/major/chest-minigame) gets involved, however, things get a little weird and overlapping. That glitch specifically is a way to escape the confines of a minigame and a means of getting teleported back to it when we want to. But this article is about the side effect of saves being disabled.
+
+At the start of the glitch, you choose to begin the minigame in a way where you can walk away from the minigame without cancelling it. This is the start of the minigame, so the game turns saving off for the duration of the game.
+<img src={saveOff} className='center'/>
+
+Once you're out of the minigame, you can go anywhere, including entering another minigame. You go to the slingshot shooting gallery and start a game. This too disables saving when you begin the game.
+<img src={saveOff} className='center'/>
+
+Upon completing the game (or, if you're in a hurry, shooting the proprietor of the shop three times to have him kick you out early), the game will end the minigame, and reenable saving.
+<img src={saveOn} className='center'/>
+
+An astute reader will notice that saving has turned back on, even though we're still "in" the treasure chest minigame. You can now save while being in this minigame state, but it has a side effect. If you ever load a save (or die, which loads the last save when you select "Try Again"), the game will reevaluate all of your states, including the state of the minigames you should be in, and re-disable your ability to save, since you're "in" the chest minigame still.
+<img src={saveOff} className='center'/>
+
+In order to rectify this, one simply needs to enter another minigame. At the end of the game, saving will be turned back on once again.
+
+Here's a diagram for how the [Bottle Out of Bounds](/glitches/major/bottle-oob) glitch interacts with the disable saving flag:
+
+```mermaid
+sequenceDiagram
+	actor Boob as Potion Tutorial
+	participant Saving as Disable<br/>Saving Flag
+	participant CMS as Chest<br/>Minigame
+	actor Dampe
+	
+	CMS->>Saving: Start Minigame
+	activate CMS
+	activate Saving
+	
+	Boob->>Saving: "A bug is loose!"
+	activate Boob
+	
+	CMS-xSaving: Kicked Out<br/>for Shenanigans
+	deactivate CMS
+	deactivate Saving
+	
+	Note right of Saving: Player continues<br/>on their quest
+	
+	opt Player dies or loads save
+		Boob->>Saving: "I'm still waiting<br/>on that bug!"
+		activate Saving
+		
+		Dampe->>Saving: Starts tour
+		
+		Dampe-xSaving: Ends tour
+		deactivate Saving
+	end
+	
+	Boob-xSaving: "You caught the bug!"
+	deactivate Boob
+	
+```
+
+
