@@ -10,6 +10,9 @@ function transformImgClassName(className?: string): string {
 
 export interface Props extends ComponentProps<'iframe'> {
 	video: string;
+	header?: string;
+	caption?: string;
+	type?: 'note'|'info'|'tip'|'warning'|'danger';
 }
 
 export default function YouTubeEmbed(props: Props): ReactNode {
@@ -17,15 +20,16 @@ export default function YouTubeEmbed(props: Props): ReactNode {
   const {
 	video,
 	className,
-	src: _src,
+	caption, header, type,
 	width = 560,
 	height = 315,
 	...iframeProps
   } = props;
 
   return (
-	<div>
-	  <Admonition type="info" title="Demonstration Video">
+	<>
+	  <Admonition type={type ?? "info"} title={header ?? "Demonstration Video"}>
+		{caption? <p>{caption}</p> : null}
 		<div className={styles.container}>
 		  {!isLoaded ? (
 			<button
@@ -61,6 +65,6 @@ export default function YouTubeEmbed(props: Props): ReactNode {
 		  )}
 		</div>
 	  </Admonition>
-	</div>
+	</>
   );
 }

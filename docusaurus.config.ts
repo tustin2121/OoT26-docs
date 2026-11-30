@@ -62,6 +62,14 @@ const config: Config = {
 			},
 		} satisfies DocsensePluginOptions ],
 		glitchIndexDataPlugin,
+		[ `@docusaurus/plugin-client-redirects`, {
+			redirects: [
+				{
+					from: [`/research/minigame-flag`],
+					to: `/research/mechanics/minigame-flag`,
+				}
+			],
+		}],
 	],
 
 	presets: [
