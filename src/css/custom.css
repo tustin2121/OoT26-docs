@@ -30,7 +30,7 @@
 	--docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
 
-img.aside {
+.aside {
 	float: left;
 	max-width: 40%;
 }
@@ -40,7 +40,7 @@ img.center {
 	width: 60%;
 }
 @media (max-width: 600px) {
-	img.aside {
+	.aside {
 		float: none;
 		max-width: 100%;
 	}
