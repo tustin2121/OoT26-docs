@@ -1,0 +1,42 @@
+---
+---
+
+# Boss AI and Stun Behavior
+
+## Twinrova
+Curtesy of [nozzly](https://discord.com/channels/1513960405364375593/1513964350652809467/1574939816175468575).
+
+
+twinrova phase 2 AI, from the game files
+
+full hp
+Twinrova will pick 1 random element until you have absorbed an element, in which case she will throw that element again, and then throw the opposite, before going back to the absorbed element
+
+not full hp but not 60% hp
+Twinrova will now begin throwing random elements every time, on a would be element she will always choose to feint the first one selected and do the other one instead, she can now also choose to move or rush attack, and on the first move she will always rush attack
+
+60% hp
+she warps instead of flying. first move is always a warp 
+
+35% hp
+She will now be allowed to do up to 2 additional feints instead of just 1, and will always do 1 feint initially and can choose to do another or not, she also now goes back to the full hp behavior where if your shield is 1 from being full she will always throw the opposite element atleast 1 time
+
+moving
+if she stays put, next time she always flies or warps. she never rushes twice in a row
+when she flies or warps she picks between the spots on her left and right, and won't go to one you're standing near (7m) (this matches the original n64 movement behavior) 
+
+stun is 385 frames if you don't hit her, 130 from your first hit
+
+
+
+https://discord.com/channels/1513960405364375593/1574159918964015255/1574623469771948175 stun timer
+https://discord.com/channels/1513960405364375593/1573164062412513401 thread
+
+
+
+https://discord.com/channels/1513960405364375593/1568249346380529694/1570856422613323871
+Stun is three windows in a row:
+
+1. 105 frames (1.75 s) to land the first hit. If you don't hit him, this window simply runs out and the next one starts anyway.
+2. 196 frames (3.3 s), which starts at your first hit, or when window 1 expires.
+3. +180 frames (3 s) extra, only if you've done less than 12 damage in this down when window 2 runs out. Once you reach 12 damage, there's no extra window.

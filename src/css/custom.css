@@ -49,3 +49,14 @@ img.center {
 	clear: both;
 }
 
+[data-theme='dark'] span.changed {
+	color: #ff5555;
+}
+[data-theme='light'] span.changed {
+	color: #810000;
+}
+
+[data-theme='dark']  .glitch-yes { color: #ffa500;}
+[data-theme='dark']  .glitch-no  { color: #005fad;}
+[data-theme='light'] .glitch-yes { color: black;}
+[data-theme='light'] .glitch-no  { color: #9dd3ff;}

@@ -4,42 +4,67 @@ title: Miscellaneous Notes
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faStar } from '@fortawesome/free-solid-svg-icons';
 
-export const IconNew = ()=>{ return <FontAwesomeIcon icon={faStar} color={'yellow'} />; }
-export const IconChange = ()=>{ return <FontAwesomeIcon icon={faStar} color={'yellow'} />; }
+{/* export const Changed = ({ children })=>{ return <span><FontAwesomeIcon icon={faStar} color={'yellow'} />{children}</span>; } */}
+export const Changed = ({ children })=>{ return <span className='changed'>{children}</span>; }
 
 # Miscellaneous Notes
-A list, in no particular order, of little things in the game you might not have noticed.
+A list, in no particular order, of little things in the game you might not have noticed. Changes from the original game <Changed>are marked as such</Changed>.
 
-Icon key:
-- <IconNew/> New to the remake.
+## Link and the Player
 
-## Casual Things 
-
-- Link can die in water TODO https://www.youtube.com/watch?v=PcpuPK0Bx5A
-
-
-
-### Dungeons
-- <IconNew/> It is easy to tell which push-button switches require one press and which are required to be held down: The latching buttons have a square ring mechanism around them which locks into place when Link stands on the button. In-universe, this ring essentially keeps the button held down without external force.
-	- Toggle buttons no longer exist. In the original game, there was only one instance of this, in the Forest Temple, and it was colored red. It also physically made no sense, as it would pop up when Link walked onto a pressed one.
-- <IconNew/> Hookshot targets can now be hit by the hookshot.
-- Forore's Wind saves the state of the Twisted Hallways in the Forest Temple. If you setup FW in the twisted room and untwist the room, the room will be twisted again when you warp. This is likely to keep the player from falling out of bounds from the side doors.
-- <IconChange/> Like Likes can steal your shield but not your tunic. (It seems the ability to steal tunics was programmed in but dummied out late in development.)
-
-### Enemies
-- Beamos
-	- In this game, you can hit a Beamos enemy in its eye with a slingshot or arrow to stun it temporarily, not unlike deku nuts did in the OG. Deku nuts still work as well.
-	- <IconNew/> You can reflect a Beamos's beam with the mirror shield.
-- Dodongos
-	- An adult Dodongo's fire breath can light up torches. This interaction was not possible in the original game.
-	- Dodongos will eat bombs and bomb flowers, and will explode and die as a result. One wonders how the species survived thus far.
-
-## Speedrunner Interests
-
-- It is possible to clip through the Door of Time, but you will be unable to pull the Master Sword unless the door has been properly opened.
+- Link breathes through the top of his head. Which means you can stand in water up to your hat and be fine. But it also means Young Link can [drown himself by turtle-shielding in Kakariko's water features](https://www.youtube.com/watch?v=PcpuPK0Bx5A).
+- The camera is a physical object in the world, which means it can push aside foliage and resists going out of bounds.
 - Link gets magic upon receiving any magic item. This was found after the [Light Arrows Cutscene](https://www.youtube.com/watch?v=LurvrT8-oxs) and Lenses of Truth gave magic.
-- You can take out bottles without emptying them by pulling out the bottle while in the air. So you can simply [jump and pull out bottle](https://www.reddit.com/r/OcarinaOfTime/s/z5rRTXBL69).
+- You can take out bottles <Changed>without emptying them</Changed> by pulling out the bottle while in the air. So you can simply [jump and pull out bottle](https://www.reddit.com/r/OcarinaOfTime/s/z5rRTXBL69).
 - When you use a bottle or ocarina, the game considers where you're standing a safe location in terms of respawning and save/loading.
-- Young Link has no ability to walk on ice. Adult Link has a special animation for walking on ice that Young Link lacks, though they have the same animation logic for the animation. And because animation drives Link's movement, Link is therefore stuck on the ice. {/* https://discord.com/channels/1513960405364375593/1513964864161452082/1573045983120465990 */}
+- Young Link has <Changed>no ability to walk on ice</Changed>. Adult Link has a special animation for walking on ice that Young Link lacks, though they have the same animation logic for the animation. And because animation drives Link's movement, Link is therefore stuck on the ice. {/* https://discord.com/channels/1513960405364375593/1513964864161452082/1573045983120465990 */}
+
+## Items
+- Item drops
+	- Rupees and ammo that drop on enemy defeat <Changed>no longer despawn on a timer</Changed>, but there can only be ~20 active on a map at a time. The oldest drop will disappear if another spawns.
+- The Goron Bracelet and Bombs
+	- The bracelet lets you <Changed>pick up any type of bombs</Changed>.
+		- If you do not have the bracelet, you will not even get a prompt to pick up a bomb. And trying to pull out a bomb from a bomb bag will cause it to get put away again 2 frames later.
+		- In the original game, the bracelet let you pick grass up, something you can do from the start in the remake. In the remake, the bracelet is only about bombs.
+	- The bombs thrown in the easter egg in Zelda's Garden are regular bombs that you can pick up and stow away, but only if you have the bracelet (so not on your first visit).
+- Farore's Wind
+	- Setting up a warp point <Changed>costs no magic</Changed> and <Changed>can be done anywhere in a dungeon</Changed>.  It <Changed>costs magic to return</Changed> to the point, and the point <Changed>is not</Changed> consumed in the process.
+		- You can warp back to a warp point <Changed>from anywhere</Changed> instead of only in dungeons.
+		- In the original game, the warp point is set at your last entrance.
+	- Forore's Wind saves the state of the Twisted Hallways in the Forest Temple. If you setup FW in the twisted room and untwist the room, the room will be twisted again when you warp. This is likely to keep the player from falling out of bounds from the side doors. (This is unchanged from the original.)
+
+## Dungeons
+- <Changed>It is easy</Changed> to tell which push-button switches require one press and which are required to be held down: The latching buttons have a square ring mechanism around them which locks into place when Link stands on the button. In-universe, this ring essentially keeps the button held down without external force.
+	- <Changed>Toggle buttons no longer exist.</Changed> In the original game, there was only one instance of this, in the Forest Temple, and it was colored red. (It also physically made no sense, as it would pop up when Link walked onto a pressed one.)
+- Eye switches can now be <Changed>hit by the hookshot</Changed>.
+	- This means that you can now do Forest, Fire, and Water temples in any order.
+- Like Likes can steal your shield <Changed>but not your tunic</Changed>. (It seems the ability to steal tunics was programmed in but dummied out late in development.)
+	- This effectively makes the replacement tunics sold in the Zora and Goron shops useless.
+
+## Enemies
+- Beamos
+	- You can hit a Beamos enemy in its eye <Changed>with a slingshot or arrow</Changed> to stun it temporarily, not unlike deku nuts did in the OG. Deku nuts still work as well.
+	- <Changed>You can reflect a Beamos's beam with the mirror shield.</Changed>
+	- <Changed>Beamos' beams can destroy other Beamos.</Changed>
+- Dodongos
+	- An adult Dodongo's fire breath <Changed>can light up torches</Changed>. This interaction was not possible in the original game.
+	- Dodongos will eat bombs and bomb flowers, and will explode and die as a result. One wonders how the species survived thus far.
+- Keese
+	- It is possible for Fire Keese to <Changed>light torches</Changed> if they run into them.
+	- Keese have a <Changed>new attack pattern</Changed>, where instead of flying straight at you from above, they get down to Link's height before doing a sideway dive-bomb at Link. This makes it easier for the player to spot an incoming Keese and easier to hit it before it his you.
+- Stalchildren
+	- Due to limitations on the N64, only 2 stalchildren could spawn at the same time in Hyrule Field. In the remake, <Changed>up to five</Changed> plus an alpha stalchild can spawn.
+		- The alpha stalchild is twice as big and has twice as much health, and will drop 5 rupees. In the original, there was no such kind of stalchild, but they could get progressively bigger as the night went on.
+	- Once you defeat an alpha stalchild, stalchildren will stop spwning for several minutes, reset upon reloading the map.
+- Leevers
+	- Up to 5 Leevers can spawn at a time in the desert sands. If you defeat enough of them, a purple mega leever will spawn, which after you defeat it, will cause Leevers to not spawn for several minutes.
+
+## Sequence Braking
+
+- It is possible to clip through the Door of Time, but you will be <Changed>unable to pull the Master Sword</Changed> unless the door has been properly opened.
+- The Kokiri Emerald is <Changed>no longer required</Changed> to get the Ocarina of Time.
+	- And only the Spirit and Shadow Medallions are required for Light Arrows.
+
+
 
 

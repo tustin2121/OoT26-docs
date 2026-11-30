@@ -28,7 +28,7 @@ export default function YouTubeEmbed(props: Props): ReactNode {
 
   return (
 	<>
-	  <Admonition type={type ?? "info"} title={header ?? "Demonstration Video"}>
+	  <Admonition type={type ?? "danger"} title={header ?? "Demonstration Video"}>
 		{caption? <p>{caption}</p> : null}
 		<div className={styles.container}>
 		  {!isLoaded ? (

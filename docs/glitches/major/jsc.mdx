@@ -4,17 +4,34 @@ versions:
   1.1.1: true
   1.1.2: false
 ---
-
-# Infinite Height Glitch
-Aka "JSC", "Infinite Jump Slash Cancel", "Infinite Jumps",, "IJSC"
-
-TODO
-
 import YouTubeEmbed from '@site/src/theme/YouTubeEmbed';
 
-<YouTubeEmbed video="4HSZ6GMQCZk" />
+# Infinite Jump Slash Cancel (JSC)
+Aka, "Infinite Height Glitch", "Infinite Jumps", "IJSC"
+
+## How it Works
+This glitch has reappeared from early Breath of the Wild versions. When you jump slash, you rise into the air a little bit before coming down with a huge sword swing. If you animation cancel at the very beginning of the rise, you can jump slash again a moment later. Usually when you jump slash, there's an invisible cooldown timer before you can slash again. But interrupting the action so early doesn't start that timer.
+
+The developers knew of this glitch and implemented a means of stopping it: a jump height cap. Whenever the player jumps, there's a cap that gets set on your jump height a couple meters above the floor you jumped from. If you try to jump slash higher than this cap, the jump is canceled and you begin losing height.
+
+There is a way to reset this cap: the cap seems to be in the Link object, and going to the title screen or changing ages will destroy the Link object. (The title screen has no Link loaded.) And since saving and loading brings you right back to where you were, going back to title screen is only a minor time loss. Alternatively, just make sure your last jump is higher than what you're trying to JSC over.
+
+This glitch was patched in 1.1.2.
 
 ## How to Avoid
 Jump normally.
 
 ## How to Exploit
+:::quote
+<span className='attribution'>[nathanisbored](https://discord.com/channels/1513960405364375593/1513964864161452082/1568863989704822785):</span>
+
+When you jump slash, it will typically give you a nice vertical boost. By unequipping and re-equipping in midair, we can perform an extra jumpslash without landing again, giving a second boost. You can chain this indefinitely as long as you do the uneqip+re-equip+jumpslash fast enough. If your jumpslash starts its descent, you cant boost anymore, so the "hover" (the chain of JSCs) will end.
+
+However, theres an important nuance. The game also prevents the jumpslash from boosting you if it goes above a certain Y-coordinate. That Y-coordinate depends on your last normal jump (forward jump/standing jump). Essentially the game tries to prevent the vertical boost from a jumpslash from going beyond the height of your jump. But that variable carries over from wherever your previous normal jump took place.
+
+So for example, if you jump off a high ledge, and then attempt to hover, you will be able to continue the hover and chain it up until you reach the height of that ledge again, and then the jumpslash will stop boosting you and you will fall down. In order to reset this "previous jump height" variable, you need to return to the title screen. That sets the variable to its maximum height, so you can hover indefinitely again. This means that everytime you accidentally do a normal jump while trying to hover, you are effectively capping your hover to that height.
+
+So if you're messing up the glitch, while it's possible you are not unequipping/re-equipping/jumpslashing fast enough, it's more likely you accidentally capped your height somewhere if everything looks correct otherwise. One way to test if this is the issue is to try hovering from somewhere lower down on the map and it may suddenly start working for you.
+:::
+
+<YouTubeEmbed video="4HSZ6GMQCZk" />

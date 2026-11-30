@@ -27,7 +27,7 @@ export default function TwitchClipEmbed(props: Props): ReactNode {
 
 	return (
 		<div>
-			<Admonition type="info" title="Demonstration Video">
+			<Admonition type="danger" title="Demonstration Video">
 				<div className={styles.container}>
 		{!isLoaded ? (
 			// Twitch's clip embed requires some sort of API call to get the thumbnail,

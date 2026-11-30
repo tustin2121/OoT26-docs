@@ -5,7 +5,9 @@ import Link from '@docusaurus/Link';
 const DOCS = {
 	findings: {
 		label: `the practice ROM's FINDINGS.md`,
-		url: `https://github.com/PracticeROM/sloperina/blob/master/docs/FINDINGS.md`,
+		// url: `https://github.com/PracticeROM/sloperina/blob/master/docs/FINDINGS.md`,
+		url: `/research/FINDINGS`,
+		useSection: true,
 	},
 };
 
@@ -26,6 +28,7 @@ export default function TechRef(props: Props): ReactNode {
 	const doc = DOCS[link as keyof typeof DOCS];
 	const label = doc?.label ?? 'here';
 	link = doc?.url ?? link;
+	anchor = (doc?.useSection)? `#s${section}` : anchor;
 	
 	let extra = {} as any;
 	if (props.header) extra['title'] = props.header;

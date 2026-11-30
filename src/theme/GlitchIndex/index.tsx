@@ -25,8 +25,8 @@ export default function GlitchIndex(): ReactNode {
 	function mark(ver:boolean|string) {
 		if (typeof ver === 'undefined') return '';
 		if (typeof ver === 'string') return ver;
-		if (ver === true) return <span style={{color:'orange'}}>&#x2713;</span>;
-		if (ver === false) return <span style={{color:'#005fad'}}>X</span>;
+		if (ver === true) return <span className='glitch-yes'>&#x2713;</span>;
+		if (ver === false) return <span className='glitch-no'>X</span>;
 		return '';
 	}
 

@@ -1,0 +1,2958 @@
+﻿OCARINA OF TIME — ENEMY AND BOSS HEALTH
+Local game dump audit | 2026-11-06
+==============================================================================
+
+141 health-bearing actor entries; 204 additional actor entries with no defined MaxLife.
+
+WHAT THESE NUMBERS MEAN
+HP below means the configured base MaxLife integer in this specific dump.
+These are health points, not hearts or guaranteed hit counts. Attack damage,
+invulnerability, surrender conditions, scripts and phase transitions can affect
+how an encounter ends. Runtime behavior was not tested for this audit.
+Boss phases, parts and summons are listed separately rather than summed.
+100 on a component, prop or scripted actor can be a generic configured value;
+it does not prove that actor is defeated by dealing 100 damage.
+
+COVERAGE AND VERIFICATION
+- Scanned all 8,373 actor archives in romfs/Pack/Actor.
+- Included every Enemy*/Dm_Enemy* archive, every archive found with an
+  Enemy/DungeonBoss/MiddleBoss-named LifeParameters file, and every actor
+  marked DefaultAffiliation: Enemy in the GameActorInfo database.
+- Audited 345 distinct actor IDs, including display models and helpers.
+- 134 values independently match both the actor's referenced health
+  parameter and its GameActorInfo database row.
+- 7 values come from GameActorInfo only. Their actor references a default
+  life component but does not package an explicit MaxLife parameter. Those
+  entries are marked [DB ONLY], with the exact evidence stated below.
+- No disagreement was found between a resolved MaxLife and its database row.
+- Every included actor archive and the database/name sources were SHA-256
+  checked against the source NUP table of contents.
+- 567 unique BYML documents were decoded without changing the version
+  header, reserialized, and reparsed to verify semantic equality.
+- No nonempty MaxLifeAlternateSettings or LifeGameDataSyncParam was found
+  in the resolved explicit health files.
+- Display names use the dump's US English Enemy.msbt when available.
+  Bracketed variant suffixes are internal suffixes appended to a base name.
+  Other fallback labels are readable versions of the exact actor ID shown.
+- Selection is based on game data, not a claim that every included helper
+  is an enemy encountered in normal play. Other damaging environmental
+  hazards and projectiles outside this selection are not combat-enemy entries.
+
+SOURCE BUILD
+Title ID: 0400486024DEC000
+Raw package version: 131072
+NUP table-of-contents SHA-256: c60730417594ad6d37ccf35385f885fa44a587e52cf949585c11b8ef83331a63
+The values apply to this local dump; no other game revision was assumed.
+
+CONTENTS
+1. Bosses and separate boss phases
+2. Minibosses
+3. Enemies and gameplay variants
+4. Boss parts, summons and decoys
+5. Other health-bearing actors
+6. Actors with no defined health
+7. Evidence for every numeric entry
+8. Database and localization source hashes
+
+1. BOSSES AND SEPARATE BOSS PHASES (13)
+------------------------------------------------------------------------------
+Barinade: 15 HP [H001]
+  Enemy_DungeonBoss_Barinade
+Bongo Bongo: 56 HP [H002]
+  Enemy_DungeonBoss_BongoBongo
+Ganon: 36 HP [H003]
+  Enemy_DungeonBoss_Ganon
+  Note: First Ganon actor; the separate SecondHalfBattle actor is listed independently. Do not assume either value alone is total encounter health.
+Ganon [SecondHalfBattle]: 18 HP [H004]
+  Enemy_DungeonBoss_Ganon_SecondHalfBattle
+  Note: Separate second-half Ganon actor. Listed as its own configured health pool.
+Ganondorf: 70 HP [H005]
+  Enemy_DungeonBoss_Ganondorf
+Gohma: 21 HP [H006]
+  Enemy_DungeonBoss_Gohma
+King Dodongo: 24 HP [H007]
+  Enemy_DungeonBoss_Dodongo
+Kotake: 12 HP [H008]
+  Enemy_DungeonBoss_Kotake
+  Note: Separate witch actor; Twinrova has its own entry.
+Koume: 12 HP [H009]
+  Enemy_DungeonBoss_Koume
+  Note: Separate witch actor; Twinrova has its own entry.
+Morpha: 48 HP [H010]
+  Enemy_DungeonBoss_Morpha
+Phantom Ganon: 42 HP [H011]
+  Enemy_DungeonBoss_PhantomGanon
+Twinrova: 48 HP [H012]
+  Enemy_DungeonBoss_Twinrova
+  Note: Combined boss actor; Kotake and Koume are listed independently.
+Volvagia: 60 HP [H013]
+  Enemy_DungeonBoss_Volvagia
+
+2. MINIBOSSES (10)
+------------------------------------------------------------------------------
+Big Octo: 9 HP [H014]
+  Enemy_MiddleBoss_BigOcto
+Dark Link: 12 HP [H015]
+  Enemy_MiddleBoss_DarkLink
+  Note: Configured base MaxLife. Runtime code and any scaling logic have not been established by this parameter audit.
+Flare Dancer: 42 HP [H016]
+  Enemy_MiddleBoss_FlareDancer
+Gerudo Thief: 18 HP [H017]
+  Enemy_MiddleBoss_GerudoThief
+Gerudo Thief [02]: 18 HP [H018]
+  Enemy_MiddleBoss_GerudoThief_02
+Gerudo Thief [03]: 18 HP [H019]
+  Enemy_MiddleBoss_GerudoThief_03
+Gerudo Thief [04]: 18 HP [H020]
+  Enemy_MiddleBoss_GerudoThief_04
+Iron Knuckle: 40 HP [H021]
+  Enemy_MiddleBoss_IronKnuckle_Nabooru
+Lizalfos: 9 HP [H022]
+  Enemy_MiddleBoss_Lizalfos
+Meg, Firstborn: 24 HP [H023]
+  Enemy_MiddleBoss_Poe_Meg
+
+3. ENEMIES AND GAMEPLAY VARIANTS (100)
+------------------------------------------------------------------------------
+Amy, Fourth Born: 12 HP [H024]
+  Enemy_Poe_Amy
+Anubis: 1 HP [H025]
+  Enemy_Anubis
+Armos: 1 HP [H026]
+  Enemy_Amos
+Armos [AlwaysRespawn]: 1 HP [H027]
+  Enemy_Amos_AlwaysRespawn
+Baby Dodongo: 1 HP [H028]
+  Enemy_BabyDodongo
+Bari: 2 HP [H029]
+  Enemy_Bari
+Beamos: 2 HP [H030]
+  Enemy_Beamos
+Beamos [For_High_Place]: 2 HP [H031]
+  Enemy_Beamos_For_High_Place
+Beth, Third Born: 12 HP [H032]
+  Enemy_Poe_Beth
+Big Poe: 4 HP [H033]
+  Enemy_Poe_Big
+Biri: 1 HP [H034]
+  Enemy_Biri
+Blue Bubble: 1 HP [H035]
+  Enemy_Bubble_Blue
+Blue Tektite: 3 HP [H036]
+  Enemy_Tektite_Blue
+Business Scrub: 100 HP [H037]
+  Enemy_Scrub_Business
+  Note: Configured health is 100. Trade or surrender behavior is not a conventional health depletion fight.
+Dead Hand: 18 HP [H038]
+  Enemy_DeadHand
+Deku Baba: 2 HP [H039]
+  Enemy_Dekubaba
+Deku Baba [Withered]: 1 HP [H040]
+  Enemy_Dekubaba_Withered
+Deku Scrub: 100 HP [H041]
+  Enemy_Scrub_Deku
+  Note: Configured health is 100. This is not a claim that the scripted confrontation requires 100 damage.
+Deku Scrub [Brothers]: 100 HP [H042]
+  Enemy_Scrub_Deku_Brothers
+  Note: Configured health is 100. This is not a claim that the scripted confrontation requires 100 damage.
+Dinolfos: 18 HP [H043]
+  Enemy_Dinolfos
+Dodongo: 6 HP [H044]
+  Enemy_Dodongo
+False Door: 1 HP [H045]
+  Enemy_TrickyDoor
+False Door: 1 HP [H046]
+  Enemy_TrickyDoor_SpiritTemple
+Fire Keese: 1 HP [H047]
+  Enemy_Keese_Fire
+Flat the Younger: 3 HP [H048]
+  Enemy_Poe_Flat
+Floormaster: 4 HP [H049]
+  Enemy_Floormaster
+Floormaster [Little]: 2 HP [H050]
+  Enemy_Floormaster_Little
+Floormaster [Little_Truth]: 2 HP [H051]
+  Enemy_Floormaster_Little_Truth
+Floormaster [Truth]: 4 HP [H052]
+  Enemy_Floormaster_Truth
+Flying Pot: 1 HP [H053]
+  Enemy_FlyingPot
+Flying Pot [IceCavern]: 1 HP [H054]
+  Enemy_FlyingPot_IceCavern
+Flying Pot [ShadowTemple]: 1 HP [H055]
+  Enemy_FlyingPot_ShadowTemple
+Flying Pot [SpiritTemple]: 1 HP [H056]
+  Enemy_FlyingPot_SpiritTemple
+Flying Tile: 1 HP [H057]
+  Enemy_CrazyFloorTile
+Freezard: 6 HP [H058]
+  Enemy_Freezard
+Freezard [Fixed]: 6 HP [H059]
+  Enemy_Freezard_Fixed
+Gibdo: 12 HP [H060]
+  Enemy_Gibdo
+Gohma Egg: 1 HP [H061]
+  Enemy_Gohma_Egg
+Gohma Larva: 2 HP [H062]
+  Enemy_Gohma_Larva
+Gold Skulltula: 1 HP [H063]
+  Enemy_Skulltula_Gold
+Great Moblin: 1 HP [H064]
+  Enemy_Moblin_Club
+Green Bubble: 1 HP [H065]
+  Enemy_Bubble_Green
+Green Bubble: 8 HP [H066]
+  Enemy_Bubble_Green_Big
+Guay: 1 HP [H067]
+  Enemy_Guay
+Guay [Boss]: 1 HP [H068]
+  Enemy_Guay_Boss
+Guay [Fixed]: 1 HP [H069]
+  Enemy_Guay_Fixed
+Guay [Flock]: 1 HP [H070]
+  Enemy_Guay_Flock
+Ice Keese: 1 HP [H071]
+  Enemy_Keese_Ice
+Iron Knuckle: 34 HP [H072]
+  Enemy_IronKnuckle_Black
+Iron Knuckle: 34 HP [H073]
+  Enemy_IronKnuckle_Silver
+Iron Knuckle: 34 HP [H074]
+  Enemy_IronKnuckle_White
+Jo, Second Born: 12 HP [H075]
+  Enemy_Poe_Joelle
+Keese: 1 HP [H076]
+  Enemy_Keese
+Keese [Truth]: 1 HP [H077]
+  Enemy_Keese_Truth
+Leever: 2 HP [H078]
+  Enemy_Leever
+Leever: 8 HP [H079]
+  Enemy_Leever_Big
+Leever [Fixed]: 2 HP [H080]
+  Enemy_Leever_Fixed
+Like Like: 12 HP [H081]
+  Enemy_LikeLike
+Lizalfos: 9 HP [H082]
+  Enemy_Lizalfos
+Mad Scrub: 1 HP [H083]
+  Enemy_Scrub_Mad
+Moblin: 1 HP [H084]
+  Enemy_Moblin
+Octorok: 1 HP [H085]
+  Enemy_Octorok
+Peahat: 6 HP [H086]
+  Enemy_Peahat
+Peahat [AircraftCarrier]: 6 HP [H087]
+  Enemy_Peahat_AircraftCarrier
+Peahat Larva: 1 HP [H088]
+  Enemy_Peahat_Larva
+Peahat Larva [Independent]: 1 HP [H089]
+  Enemy_Peahat_Larva_Independent
+Poe: 3 HP [H090]
+  Enemy_Poe
+Poe: 4 HP [H091]
+  Enemy_Poe_Hyrule
+Red Bubble: 1 HP [H092]
+  Enemy_Bubble_Red
+Red Tektite: 2 HP [H093]
+  Enemy_Tektite_Red
+ReDead: 12 HP [H094]
+  Enemy_ReDead
+ReDead [AlwaysRespawn]: 12 HP [H095]
+  Enemy_ReDead_AlwaysRespawn
+ReDead [ClimaxOnly]: 4 HP [H096]
+  Enemy_ReDead_ClimaxOnly
+Shabom: 1 HP [H097]
+  Enemy_Shabom
+Shabom [AlwaysRespawn]: 1 HP [H098]
+  Enemy_Shabom_AlwaysRespawn
+Shabom [BigOctoChild]: 1 HP [H099]
+  Enemy_Shabom_BigOctoChild
+Sharp the Elder: 3 HP [H100]
+  Enemy_Poe_Sharp
+Shell Blade: 1 HP [H101]
+  Enemy_ShellBlade
+Skull Kid: 10 HP [H102]
+  Enemy_SkullKid
+Skulltula: 2 HP [H103]
+  Enemy_Skulltula
+Skulltula [Truth]: 2 HP [H104]
+  Enemy_Skulltula_Truth
+Skullwalltula: 1 HP [H105]
+  Enemy_Skullwalltula
+Spike: 1 HP [H106]
+  Enemy_Spike
+Stalchild: 2 HP [H107]
+  Enemy_Stalchild
+Stalchild [Big]: 9 HP [H108]
+  Enemy_Stalchild_Big
+Stalfos: 18 HP [H109]
+  Enemy_Stalfos
+Stalfos: 18 HP [H110]
+  Enemy_Stalfos_Weak
+Stalfos [AlwaysRespawn]: 18 HP [H111]
+  Enemy_Stalfos_AlwaysRespawn
+Stalfos [ForChild]: 18 HP [H112]
+  Enemy_Stalfos_ForChild
+Stinger: 2 HP [H113]
+  Enemy_Stinger
+Stinger [UnderWater]: 2 HP [H114]
+  Enemy_Stinger_UnderWater
+Tailpasaran: 1 HP [H115]
+  Enemy_Tailpasaran
+Tentacle Blue: 4 HP [H116]
+  Enemy_Tentacle_Blue
+Tentacle Green: 5 HP [H117]
+  Enemy_Tentacle_Green
+Tentacle Red: 3 HP [H118]
+  Enemy_Tentacle_Red
+Torch Slug: 8 HP [H119]
+  Enemy_TorchSlug
+Wallmaster: 4 HP [H120]
+  Enemy_Wallmaster
+White Bubble: 1 HP [H121]
+  Enemy_Bubble_White
+White Wolfos: 18 HP [H122]
+  Enemy_Wolfos_White
+Wolfos: 9 HP [H123]
+  Enemy_Wolfos
+
+4. BOSS PARTS, SUMMONS AND DECOYS (9)
+------------------------------------------------------------------------------
+Barinade [Jellyfish]: 1 HP [H124]
+  Enemy_DungeonBoss_Barinade_Jellyfish
+Bongo Bongo [LeftHand]: 100 HP [H125] [DB ONLY]
+  Enemy_DungeonBoss_BongoBongo_LeftHand
+  Note: Boss-part configuration. A value of 100 does not establish 100 damage is required to defeat or disable the hand.
+Bongo Bongo [RightHand]: 100 HP [H126] [DB ONLY]
+  Enemy_DungeonBoss_BongoBongo_RightHand
+  Note: Boss-part configuration. A value of 100 does not establish 100 damage is required to defeat or disable the hand.
+Dead Hand [Hand]: 3 HP [H127]
+  Enemy_DeadHand_Hand
+Flare Dancer [FireBody]: 5 HP [H128]
+  Enemy_MiddleBoss_FlareDancer_FireBody
+Gohma [Egg]: 1 HP [H129]
+  Enemy_DungeonBoss_Gohma_Egg
+King Dodongo [SpawnBabyDodongo]: 1 HP [H130]
+  Enemy_DungeonBoss_Dodongo_SpawnBabyDodongo
+Meg, Firstborn [Dummy]: 1 HP [H131]
+  Enemy_MiddleBoss_Poe_Meg_Dummy
+  Note: Dummy/decoy actor, separate from Meg.
+Morpha [Tentacle]: 100 HP [H132]
+  Enemy_DungeonBoss_Morpha_Tentacle
+  Note: Tentacle actor; its configured health is separate from the Morpha core.
+
+5. OTHER HEALTH-BEARING ACTORS: BASES, DROPS, FRIENDLY AND SCENERY (9)
+------------------------------------------------------------------------------
+Business Scrub [Seed]: 100 HP [H133]
+  Enemy_Scrub_Business_Seed
+Deku Baba [DekuStickDrop]: 100 HP [H134] [DB ONLY]
+  Enemy_Dekubaba_DekuStickDrop
+Deku Baba [Withered_DekuStickDrop]: 100 HP [H135] [DB ONLY]
+  Enemy_Dekubaba_Withered_DekuStickDrop
+DungeonBoss Volvagia: 60 HP [H136]
+  Dm_Enemy_DungeonBoss_Volvagia
+Obj InsideJabu Jabu SwayingFloor A 01: 100 HP [H137] [DB ONLY]
+  Obj_InsideJabu_Jabu_SwayingFloor_A_01
+  Note: Scenery actor included because the game database explicitly assigns DefaultAffiliation: Enemy.
+Poe [Base]: 3 HP [H138]
+  Enemy_Poe_Base
+Poe [SistersBase]: 12 HP [H139]
+  Enemy_Poe_SistersBase
+Scrub ForestStage: 100 HP [H140] [DB ONLY]
+  Enemy_Scrub_ForestStage
+Scrub ForestStage Elder: 100 HP [H141] [DB ONLY]
+  Enemy_Scrub_ForestStage_Elder
+
+6. ACTORS WITH NO DEFINED HEALTH (204)
+------------------------------------------------------------------------------
+Neither a LifeRef component nor a MaxLife database field exists for these
+actor definitions. This means no health value is assigned here, not 0 HP.
+These include encyclopedia/display actors, lock-on targets, managers,
+effects and other support actors. They are retained for coverage.
+For each ID below, the checked source locations are:
+  romfs/Pack/Actor/<ID>.pack.zs
+    -> Actor/<ID>.engine__actor__ActorParam.bgyml -> Components.LifeRef
+  romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+    -> row __RowId=<ID> -> MaxLife
+
+  Dm_Enemy_MiddleBoss_IronKnuckle_Nabooru
+  EnemyMuseumAccessBoard
+  Enemy_Amos_Dictionary
+  Enemy_Amos_Dictionary_Undefeated
+  Enemy_Anubis_Dictionary
+  Enemy_Anubis_Dictionary_Undefeated
+  Enemy_Anubis_MagicField
+  Enemy_BabyDodongo_Dictionary
+  Enemy_BabyDodongo_Dictionary_Undefeated
+  Enemy_Bari_Dictionary
+  Enemy_Bari_Dictionary_Undefeated
+  Enemy_Beamos_Dictionary
+  Enemy_Beamos_Dictionary_Undefeated
+  Enemy_Biri_Dictionary
+  Enemy_Biri_Dictionary_Undefeated
+  Enemy_Bubble_Blue_Dictionary
+  Enemy_Bubble_Blue_Dictionary_Undefeated
+  Enemy_Bubble_Green_Big_Dictionary
+  Enemy_Bubble_Green_Big_Dictionary_Undefeated
+  Enemy_Bubble_Green_Dictionary
+  Enemy_Bubble_Green_Dictionary_Undefeated
+  Enemy_Bubble_Green_Haribote
+  Enemy_Bubble_Red_Dictionary
+  Enemy_Bubble_Red_Dictionary_Undefeated
+  Enemy_Bubble_White_Dictionary
+  Enemy_Bubble_White_Dictionary_Undefeated
+  Enemy_CrazyFloorTile_Dictionary
+  Enemy_CrazyFloorTile_Dictionary_Undefeated
+  Enemy_DeadHand_Dictionary
+  Enemy_DeadHand_Hand_Dictionary
+  Enemy_DeadHand_Hand_Sub_Dictionary
+  Enemy_Dekubaba_Dictionary
+  Enemy_Dekubaba_Dictionary_Undefeated
+  Enemy_Dekubaba_Withered_Dictionary
+  Enemy_Dictionary_Template
+  Enemy_Dinolfos_Dictionary
+  Enemy_Dinolfos_Haribote
+  Enemy_Dodongo_Attention
+  Enemy_Dodongo_Dictionary
+  Enemy_Dodongo_Dictionary_Undefeated
+  Enemy_DungeonBoss_Barinade_Arm
+  Enemy_DungeonBoss_Barinade_Attention
+  Enemy_DungeonBoss_Barinade_Beam
+  Enemy_DungeonBoss_Barinade_Dictionary
+  Enemy_DungeonBoss_Barinade_Jellyfish_Dictionary
+  Enemy_DungeonBoss_BongoBongo_Dictionary
+  Enemy_DungeonBoss_BongoBongo_LeftHand_Dictionary
+  Enemy_DungeonBoss_BongoBongo_RightHand_Dictionary
+  Enemy_DungeonBoss_Dodongo_Attention
+  Enemy_DungeonBoss_Dodongo_Attention_RollingCenter
+  Enemy_DungeonBoss_Dodongo_Dictionary
+  Enemy_DungeonBoss_Ganon_Attention
+  Enemy_DungeonBoss_Ganon_Crystal
+  Enemy_DungeonBoss_Ganon_Dictionary
+  Enemy_DungeonBoss_Ganon_LegAttention
+  Enemy_DungeonBoss_Ganondorf_Dictionary
+  Enemy_DungeonBoss_Gohma_Dictionary
+  Enemy_DungeonBoss_Kotake_Dictionary
+  Enemy_DungeonBoss_Koume_Dictionary
+  Enemy_DungeonBoss_Morpha_Attention
+  Enemy_DungeonBoss_Morpha_Attention_Spin
+  Enemy_DungeonBoss_Morpha_Dictionary
+  Enemy_DungeonBoss_Morpha_Tentacle_Dictionary
+  Enemy_DungeonBoss_PhantomGanon_Dictionary
+  Enemy_DungeonBoss_Twinrova_Dictionary
+  Enemy_DungeonBoss_Volvagia_Dictionary
+  Enemy_FlockGuayManager
+  Enemy_Floormaster_Dictionary
+  Enemy_Floormaster_Dictionary_Undefeated
+  Enemy_Floormaster_Little_Dictionary
+  Enemy_FlyingPot_Dictionary
+  Enemy_FlyingPot_Dictionary_Undefeated
+  Enemy_Freezard_Dictionary
+  Enemy_Freezard_Dictionary_Undefeated
+  Enemy_GhostPicturePerformer_Base
+  Enemy_GhostPicturePerformer_PhantomGanon
+  Enemy_GhostPicturePerformer_PhantomGanonHorse
+  Enemy_GhostPicturePerformer_PhantomGanonHorse_Imitation
+  Enemy_GhostPicturePerformer_PhantomGanonImitation
+  Enemy_GhostPicturePerformer_Poe_Amy
+  Enemy_GhostPicturePerformer_Poe_Base
+  Enemy_GhostPicturePerformer_Poe_Beth
+  Enemy_GhostPicturePerformer_Poe_Joelle
+  Enemy_GhostPicturePerformer_Poe_Meg
+  Enemy_Gibdo_Dictionary
+  Enemy_Gibdo_Dictionary_Undefeated
+  Enemy_Gohma_Egg_Dictionary
+  Enemy_Gohma_Larva_Dictionary
+  Enemy_Gohma_Larva_Dictionary_Undefeated
+  Enemy_Guay_Boss_Dictionary
+  Enemy_Guay_Dictionary
+  Enemy_Guay_Dictionary_Undefeated
+  Enemy_Haribote_Template
+  Enemy_IronKnuckle_Black_Dictionary
+  Enemy_IronKnuckle_Silver_Dictionary
+  Enemy_IronKnuckle_White_Dictionary
+  Enemy_Keese_Dictionary
+  Enemy_Keese_Dictionary_Undefeated
+  Enemy_Keese_Fire_Dictionary
+  Enemy_Keese_Fire_Dictionary_Undefeated
+  Enemy_Keese_Ice_Dictionary
+  Enemy_Keese_Ice_Dictionary_Undefeated
+  Enemy_KotakeKoumeBattleManager
+  Enemy_Leever_Big_Dictionary
+  Enemy_Leever_Big_Dictionary_Undefeated
+  Enemy_Leever_Dictionary
+  Enemy_Leever_Dictionary_Undefeated
+  Enemy_LikeLike_Dictionary
+  Enemy_LikeLike_Dictionary_Undefeated
+  Enemy_MiddleBoss_BigOcto_Attention
+  Enemy_MiddleBoss_BigOcto_Dictionary
+  Enemy_MiddleBoss_DarkLink_Dictionary
+  Enemy_MiddleBoss_DarkLink_EffectLocater
+  Enemy_MiddleBoss_FlareDancer_Dictionary
+  Enemy_MiddleBoss_FlareDancer_FireBody_Dictionary
+  Enemy_MiddleBoss_GerudoThief_Dictionary
+  Enemy_MiddleBoss_IronKnuckle_Nabooru_Dictionary
+  Enemy_MiddleBoss_Lizalfos_Dictionary
+  Enemy_MiddleBoss_Poe_Meg_Dictionary
+  Enemy_MoblinClub_ShockWave
+  Enemy_Moblin_Club_Dictionary
+  Enemy_Moblin_Club_Dictionary_Undefeated
+  Enemy_Moblin_Dictionary
+  Enemy_Moblin_Dictionary_Undefeated
+  Enemy_Octorok_Dictionary
+  Enemy_Octorok_Dictionary_Undefeated
+  Enemy_Peahat_Dictionary
+  Enemy_Peahat_Dictionary_Undefeated
+  Enemy_Peahat_Larva_Dictionary
+  Enemy_Peahat_Larva_Dictionary_Undefeated
+  Enemy_PhantomGanonHorse
+  Enemy_PhantomGanonHorse_Dictionary
+  Enemy_Poe_Amy_Dictionary
+  Enemy_Poe_Amy_Dictionary_Undefeated
+  Enemy_Poe_Beth_Dictionary
+  Enemy_Poe_Beth_Dictionary_Undefeated
+  Enemy_Poe_Big_Dictionary
+  Enemy_Poe_Big_Dictionary_Undefeated
+  Enemy_Poe_Dictionary
+  Enemy_Poe_Dictionary_Undefeated
+  Enemy_Poe_Flat_Dictionary
+  Enemy_Poe_Flat_Dictionary_Undefeated
+  Enemy_Poe_Hyrule_Dictionary
+  Enemy_Poe_Hyrule_Dictionary_Undefeated
+  Enemy_Poe_Joelle_Dictionary
+  Enemy_Poe_Joelle_Dictionary_Undefeated
+  Enemy_Poe_Sharp_Dictionary
+  Enemy_Poe_Sharp_Dictionary_Undefeated
+  Enemy_ReDead_Dictionary
+  Enemy_ReDead_Dictionary_Undefeated
+  Enemy_Scrub_Business_Dictionary
+  Enemy_Scrub_Business_Dictionary_Undefeated
+  Enemy_Scrub_Business_Leaf
+  Enemy_Scrub_Business_Leaf_Dictionary
+  Enemy_Scrub_Deku_Dictionary
+  Enemy_Scrub_Deku_Dictionary_Undefeated
+  Enemy_Scrub_Deku_Leaf
+  Enemy_Scrub_Deku_Leaf_Dictionary
+  Enemy_Scrub_ForestStage_Elder_Leaf
+  Enemy_Scrub_ForestStage_Leaf
+  Enemy_Scrub_Mad_Dictionary
+  Enemy_Scrub_Mad_Dictionary_Undefeated
+  Enemy_Scrub_Mad_Leaf
+  Enemy_Scrub_Mad_Leaf_Dictionary
+  Enemy_Shabom_Dictionary
+  Enemy_Shabom_Dictionary_Undefeated
+  Enemy_ShellBlade_Dictionary
+  Enemy_ShellBlade_Dictionary_Undefeated
+  Enemy_SkullKid_Dictionary
+  Enemy_SkullKid_Dictionary_Undefeated
+  Enemy_Skulltula_Dictionary
+  Enemy_Skulltula_Dictionary_Undefeated
+  Enemy_Skulltula_Gold_Dictionary
+  Enemy_Skulltula_Gold_Dictionary_Undefeated
+  Enemy_Skullwalltula_Dictionary
+  Enemy_Skullwalltula_Dictionary_Undefeated
+  Enemy_Spike_Dictionary
+  Enemy_Spike_Dictionary_Undefeated
+  Enemy_Spike_Stone_Dictionary
+  Enemy_Stalchild_Big_Dictionary
+  Enemy_Stalchild_Dictionary
+  Enemy_Stalchild_Dictionary_Undefeated
+  Enemy_Stalfos_Dictionary
+  Enemy_Stalfos_Haribote
+  Enemy_Stalfos_Weak_Dictionary
+  Enemy_Stinger_Dictionary
+  Enemy_Stinger_Dictionary_Undefeated
+  Enemy_Tailpasaran_Attention
+  Enemy_Tailpasaran_Dictionary
+  Enemy_Tailpasaran_Dictionary_Undefeated
+  Enemy_Tektite_Blue_Dictionary
+  Enemy_Tektite_Blue_Dictionary_Undefeated
+  Enemy_Tektite_Red_Dictionary
+  Enemy_Tektite_Red_Dictionary_Undefeated
+  Enemy_TorchSlug_Dictionary
+  Enemy_TorchSlug_Dictionary_Undefeated
+  Enemy_TrickyDoor_Dictionary
+  Enemy_TrickyDoor_Dictionary_Undefeated
+  Enemy_TrickyDoor_SpiritTemple_Dictionary
+  Enemy_TrickyDoor_SpiritTemple_Dictionary_Undefeated
+  Enemy_Wallmaster_Dictionary
+  Enemy_Wallmaster_Dictionary_Undefeated
+  Enemy_Wolfos_Dictionary
+  Enemy_Wolfos_White_Dictionary
+
+7. EVIDENCE FOR EVERY NUMERIC ENTRY
+------------------------------------------------------------------------------
+All archive member paths below are relative to their .pack.zs archive.
+References beginning Work/ and ending .gyml resolve to the corresponding
+.bgyml archive member. The optional ? reference prefix is omitted here.
+Database values below are literal MaxLife fields, selected by exact __RowId.
+
+[H001] Enemy_DungeonBoss_Barinade — 15 HP
+  Archive: romfs/Pack/Actor/Enemy_DungeonBoss_Barinade.pack.zs
+  Archive SHA-256: 832ffbb178e445308d407e55ebf4f0be01d920c8975afd0dbc0449f688e2ae8e
+  Actor: Actor/Enemy_DungeonBoss_Barinade.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_DungeonBoss_Barinade.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_DungeonBoss_Barinade.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_DungeonBoss_Barinade.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_DungeonBoss_Barinade.game__life__LifeParameters.bgyml
+  Health member SHA-256: 6d0146b66aff535417d3bebff5c7793bfa253a253ddaa9e1e4ea1eec0dd65c3d
+  Literal field: MaxLife: 15
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_DungeonBoss_Barinade
+  Database literal field: MaxLife: 15
+  Database affiliation: Enemy
+
+[H002] Enemy_DungeonBoss_BongoBongo — 56 HP
+  Archive: romfs/Pack/Actor/Enemy_DungeonBoss_BongoBongo.pack.zs
+  Archive SHA-256: 9542498a06f445d1a94dbc558c36045d07995f6b32a0327b569a08647c920aa2
+  Actor: Actor/Enemy_DungeonBoss_BongoBongo.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_DungeonBoss_BongoBongo.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_DungeonBoss_BongoBongo.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_DungeonBoss_BongoBongo.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_DungeonBoss_BongoBongo.game__life__LifeParameters.bgyml
+  Health member SHA-256: 69fc1c17eb02ccc8b27c3ae2e1407aca03c4d70c5215a21bb51eb0d9c9debdd7
+  Literal field: MaxLife: 56
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_DungeonBoss_BongoBongo
+  Database literal field: MaxLife: 56
+  Database affiliation: Enemy
+
+[H003] Enemy_DungeonBoss_Ganon — 36 HP
+  Archive: romfs/Pack/Actor/Enemy_DungeonBoss_Ganon.pack.zs
+  Archive SHA-256: 801e97730b3fc8800751272e425a4cea059ba2a0a782fac9da6f0802baebcd0e
+  Actor: Actor/Enemy_DungeonBoss_Ganon.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_DungeonBoss_Ganon.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_DungeonBoss_Ganon.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_DungeonBoss_Ganon.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_DungeonBoss_Ganon.game__life__LifeParameters.bgyml
+  Health member SHA-256: 801b7d0dc2f54b1ab21a6ea2adcb749156741d230344b838a1d515317d5c96cd
+  Literal field: MaxLife: 36
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_DungeonBoss_Ganon
+  Database literal field: MaxLife: 36
+  Database affiliation: Enemy
+
+[H004] Enemy_DungeonBoss_Ganon_SecondHalfBattle — 18 HP
+  Archive: romfs/Pack/Actor/Enemy_DungeonBoss_Ganon_SecondHalfBattle.pack.zs
+  Archive SHA-256: 7a46c50901f2d023c22ba708169712bd0176f0df2b5f4606470880552c3a3b29
+  Actor: Actor/Enemy_DungeonBoss_Ganon_SecondHalfBattle.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_DungeonBoss_Ganon_SecondHalfBattle.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_DungeonBoss_Ganon_SecondHalfBattle.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_DungeonBoss_Ganon_SecondHalfBattle.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_DungeonBoss_Ganon_SecondHalfBattle.game__life__LifeParameters.bgyml
+  Health member SHA-256: e995d23569dd5b4a7ed11415a04e4289efaf59db80506befdf7ee21d5f990edb
+  Literal field: MaxLife: 18
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_DungeonBoss_Ganon_SecondHalfBattle
+  Database literal field: MaxLife: 18
+  Database affiliation: Enemy
+
+[H005] Enemy_DungeonBoss_Ganondorf — 70 HP
+  Archive: romfs/Pack/Actor/Enemy_DungeonBoss_Ganondorf.pack.zs
+  Archive SHA-256: c5be477870edfb44a7c4ed55960d7effae4b544830bb7b8fd5075a69a2243ece
+  Actor: Actor/Enemy_DungeonBoss_Ganondorf.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_DungeonBoss_Ganondorf.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_DungeonBoss_Ganondorf.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_DungeonBoss_Ganondorf.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_DungeonBoss_Ganondorf.game__life__LifeParameters.bgyml
+  Health member SHA-256: a1d7ab98ac904f6beb01c8b68ccbf670b2fe76445a6e53afa9b7985c843c0f1e
+  Literal field: MaxLife: 70
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_DungeonBoss_Ganondorf
+  Database literal field: MaxLife: 70
+  Database affiliation: Enemy
+
+[H006] Enemy_DungeonBoss_Gohma — 21 HP
+  Archive: romfs/Pack/Actor/Enemy_DungeonBoss_Gohma.pack.zs
+  Archive SHA-256: 1e965bec8de8f1feb1ded8997b4e24716c241c8d4a5a6e26ba994d527487fda6
+  Actor: Actor/Enemy_DungeonBoss_Gohma.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_DungeonBoss_Gohma.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_DungeonBoss_Gohma.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_DungeonBoss_Gohma.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_DungeonBoss_Gohma.game__life__LifeParameters.bgyml
+  Health member SHA-256: 48c570717818a54a60c27dce2d393958ea98f2a841800ee2606ced5fcdd53431
+  Literal field: MaxLife: 21
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_DungeonBoss_Gohma
+  Database literal field: MaxLife: 21
+  Database affiliation: Enemy
+
+[H007] Enemy_DungeonBoss_Dodongo — 24 HP
+  Archive: romfs/Pack/Actor/Enemy_DungeonBoss_Dodongo.pack.zs
+  Archive SHA-256: 2e6891da1ea488d31ce0d4185236ca82f923fda1fc5d417aa795cc3b97b8fbe1
+  Actor: Actor/Enemy_DungeonBoss_Dodongo.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_DungeonBoss_Dodongo.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_DungeonBoss_Dodongo.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_DungeonBoss_Dodongo.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_DungeonBoss_Dodongo.game__life__LifeParameters.bgyml
+  Health member SHA-256: b8f801c315f4dae813bd39321afdea886ab7ccf2ce5e2e626a52a2bcf89c89f7
+  Literal field: MaxLife: 24
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_DungeonBoss_Dodongo
+  Database literal field: MaxLife: 24
+  Database affiliation: Enemy
+
+[H008] Enemy_DungeonBoss_Kotake — 12 HP
+  Archive: romfs/Pack/Actor/Enemy_DungeonBoss_Kotake.pack.zs
+  Archive SHA-256: 9b67326f54ac7012fb6a8196a0c56356c5fabbce3384f30b09ebededb733e1f1
+  Actor: Actor/Enemy_DungeonBoss_Kotake.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_DungeonBoss_Kotake.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_DungeonBoss_Kotake.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_DungeonBoss_Kotake.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_DungeonBoss_Kotake.game__life__LifeParameters.bgyml
+  Health member SHA-256: 1b7c1c2b6369e4a4221572dc3390e727627a09bbe9bf401764a9abd6a4e8bc29
+  Literal field: MaxLife: 12
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_DungeonBoss_Kotake
+  Database literal field: MaxLife: 12
+  Database affiliation: Enemy
+
+[H009] Enemy_DungeonBoss_Koume — 12 HP
+  Archive: romfs/Pack/Actor/Enemy_DungeonBoss_Koume.pack.zs
+  Archive SHA-256: 82d4a9cdcdaecc436ffaf7e507b180cd30a3419e7d7739f5b83409881f9ed12a
+  Actor: Actor/Enemy_DungeonBoss_Koume.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_DungeonBoss_Koume.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_DungeonBoss_Kotake.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_DungeonBoss_Kotake.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_DungeonBoss_Kotake.game__life__LifeParameters.bgyml
+  Health member SHA-256: 1b7c1c2b6369e4a4221572dc3390e727627a09bbe9bf401764a9abd6a4e8bc29
+  Literal field: MaxLife: 12
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_DungeonBoss_Koume
+  Database literal field: MaxLife: 12
+  Database affiliation: Enemy
+
+[H010] Enemy_DungeonBoss_Morpha — 48 HP
+  Archive: romfs/Pack/Actor/Enemy_DungeonBoss_Morpha.pack.zs
+  Archive SHA-256: aa82959c3cb175eed9443a71279933f86fac6d43553124702bfcc1df6d558535
+  Actor: Actor/Enemy_DungeonBoss_Morpha.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_DungeonBoss_Morpha.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_DungeonBoss_Morpha.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_DungeonBoss_Morpha.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_DungeonBoss_Morpha.game__life__LifeParameters.bgyml
+  Health member SHA-256: ac9c6cfa86911db2d3ee8a924aafc2293866c67664ed0246092788fb662821b4
+  Literal field: MaxLife: 48
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_DungeonBoss_Morpha
+  Database literal field: MaxLife: 48
+  Database affiliation: Enemy
+
+[H011] Enemy_DungeonBoss_PhantomGanon — 42 HP
+  Archive: romfs/Pack/Actor/Enemy_DungeonBoss_PhantomGanon.pack.zs
+  Archive SHA-256: 6f511d47dee5caf16a04971d06d8e02ac91d63b17f093a68cb48d07505da8edd
+  Actor: Actor/Enemy_DungeonBoss_PhantomGanon.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_DungeonBoss_PhantomGanon.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_DungeonBoss_PhantomGanon.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_DungeonBoss_PhantomGanon.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_DungeonBoss_PhantomGanon.game__life__LifeParameters.bgyml
+  Health member SHA-256: 8bf87039215a22ea7081b2233a1e88387d442aa742422b8290db9576a4d5195f
+  Literal field: MaxLife: 42
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_DungeonBoss_PhantomGanon
+  Database literal field: MaxLife: 42
+  Database affiliation: Enemy
+
+[H012] Enemy_DungeonBoss_Twinrova — 48 HP
+  Archive: romfs/Pack/Actor/Enemy_DungeonBoss_Twinrova.pack.zs
+  Archive SHA-256: 48437f3d402cbce1537b4237876f60672736e7895c1b04cfcd74c2134493d1ba
+  Actor: Actor/Enemy_DungeonBoss_Twinrova.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_DungeonBoss_Twinrova.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_DungeonBoss_Twinrova.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_DungeonBoss_Twinrova.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_DungeonBoss_Twinrova.game__life__LifeParameters.bgyml
+  Health member SHA-256: ac9c6cfa86911db2d3ee8a924aafc2293866c67664ed0246092788fb662821b4
+  Literal field: MaxLife: 48
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_DungeonBoss_Twinrova
+  Database literal field: MaxLife: 48
+  Database affiliation: Enemy
+
+[H013] Enemy_DungeonBoss_Volvagia — 60 HP
+  Archive: romfs/Pack/Actor/Enemy_DungeonBoss_Volvagia.pack.zs
+  Archive SHA-256: af223d6a6e78ed642fc61435572341190cf5ddc0717de0726609a47ecbaeb6cd
+  Actor: Actor/Enemy_DungeonBoss_Volvagia.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_DungeonBoss_Volvagia.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_DungeonBoss_Volvagia.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_DungeonBoss_Volvagia.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_DungeonBoss_Volvagia.game__life__LifeParameters.bgyml
+  Health member SHA-256: 38ff941292fffa6a1a3f558149dcfdd4dbaf8ec2e17241c510152ffa1bfbb424
+  Literal field: MaxLife: 60
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_DungeonBoss_Volvagia
+  Database literal field: MaxLife: 60
+  Database affiliation: Enemy
+
+[H014] Enemy_MiddleBoss_BigOcto — 9 HP
+  Archive: romfs/Pack/Actor/Enemy_MiddleBoss_BigOcto.pack.zs
+  Archive SHA-256: c4ea56e254a31eb3db589fe8de11bfc61af2befecf2508001657980fb72dddaa
+  Actor: Actor/Enemy_MiddleBoss_BigOcto.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_MiddleBoss_BigOcto.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_MiddleBoss_BigOcto.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_MiddleBoss_BigOcto.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_MiddleBoss_BigOcto.game__life__LifeParameters.bgyml
+  Health member SHA-256: 8f1a71dc99fc23df42f82851192b9e02ae513636efeda575080a36831cd0dfe9
+  Literal field: MaxLife: 9
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_MiddleBoss_BigOcto
+  Database literal field: MaxLife: 9
+  Database affiliation: Enemy
+
+[H015] Enemy_MiddleBoss_DarkLink — 12 HP
+  Archive: romfs/Pack/Actor/Enemy_MiddleBoss_DarkLink.pack.zs
+  Archive SHA-256: f72fac0b4a6e1d914431c4eced1521bb13b1313910acb7b24b32014469a5e7ef
+  Actor: Actor/Enemy_MiddleBoss_DarkLink.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_MiddleBoss_DarkLink.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_MiddleBoss_DarkLink.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_MiddleBoss_DarkLink.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_MiddleBoss_DarkLink.game__life__LifeParameters.bgyml
+  Health member SHA-256: 1b7c1c2b6369e4a4221572dc3390e727627a09bbe9bf401764a9abd6a4e8bc29
+  Literal field: MaxLife: 12
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_MiddleBoss_DarkLink
+  Database literal field: MaxLife: 12
+  Database affiliation: Enemy
+
+[H016] Enemy_MiddleBoss_FlareDancer — 42 HP
+  Archive: romfs/Pack/Actor/Enemy_MiddleBoss_FlareDancer.pack.zs
+  Archive SHA-256: 79e1c3ee29e9b3a24173ea2af84e757a4a09b555c63fddbc08d2c2e2f0e458e8
+  Actor: Actor/Enemy_MiddleBoss_FlareDancer.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_MiddleBoss_FlareDancer.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_MiddleBoss_FlareDancer.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_MiddleBoss_FlareDancer.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_MiddleBoss_FlareDancer.game__life__LifeParameters.bgyml
+  Health member SHA-256: 8bf87039215a22ea7081b2233a1e88387d442aa742422b8290db9576a4d5195f
+  Literal field: MaxLife: 42
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_MiddleBoss_FlareDancer
+  Database literal field: MaxLife: 42
+  Database affiliation: Enemy
+
+[H017] Enemy_MiddleBoss_GerudoThief — 18 HP
+  Archive: romfs/Pack/Actor/Enemy_MiddleBoss_GerudoThief.pack.zs
+  Archive SHA-256: 43df79502e533879d84f89ef7d38368fe29b5accb28ac03e41c2dface5a488d9
+  Actor: Actor/Enemy_MiddleBoss_GerudoThief.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_MiddleBoss_GerudoThief.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_MiddleBoss_GerudoThief.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_MiddleBoss_GerudoThief.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_MiddleBoss_GerudoThief.game__life__LifeParameters.bgyml
+  Health member SHA-256: e995d23569dd5b4a7ed11415a04e4289efaf59db80506befdf7ee21d5f990edb
+  Literal field: MaxLife: 18
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_MiddleBoss_GerudoThief
+  Database literal field: MaxLife: 18
+  Database affiliation: Enemy
+
+[H018] Enemy_MiddleBoss_GerudoThief_02 — 18 HP
+  Archive: romfs/Pack/Actor/Enemy_MiddleBoss_GerudoThief_02.pack.zs
+  Archive SHA-256: 1e8d692b882988de5f26966c121cc56fc5a477517208d9c17013d1d442f23303
+  Actor: Actor/Enemy_MiddleBoss_GerudoThief_02.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_MiddleBoss_GerudoThief.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_MiddleBoss_GerudoThief.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_MiddleBoss_GerudoThief.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_MiddleBoss_GerudoThief.game__life__LifeParameters.bgyml
+  Health member SHA-256: e995d23569dd5b4a7ed11415a04e4289efaf59db80506befdf7ee21d5f990edb
+  Literal field: MaxLife: 18
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_MiddleBoss_GerudoThief_02
+  Database literal field: MaxLife: 18
+  Database affiliation: Enemy
+
+[H019] Enemy_MiddleBoss_GerudoThief_03 — 18 HP
+  Archive: romfs/Pack/Actor/Enemy_MiddleBoss_GerudoThief_03.pack.zs
+  Archive SHA-256: 503ddb3e63ae834ee867cbbfbdef0e22351a2424026dbb929a155bb561265f09
+  Actor: Actor/Enemy_MiddleBoss_GerudoThief_03.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_MiddleBoss_GerudoThief.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_MiddleBoss_GerudoThief.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_MiddleBoss_GerudoThief.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_MiddleBoss_GerudoThief.game__life__LifeParameters.bgyml
+  Health member SHA-256: e995d23569dd5b4a7ed11415a04e4289efaf59db80506befdf7ee21d5f990edb
+  Literal field: MaxLife: 18
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_MiddleBoss_GerudoThief_03
+  Database literal field: MaxLife: 18
+  Database affiliation: Enemy
+
+[H020] Enemy_MiddleBoss_GerudoThief_04 — 18 HP
+  Archive: romfs/Pack/Actor/Enemy_MiddleBoss_GerudoThief_04.pack.zs
+  Archive SHA-256: 290d4d0919fee10628971cb22137ea3ef36423aec2b011a4c63ef47775492d5a
+  Actor: Actor/Enemy_MiddleBoss_GerudoThief_04.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_MiddleBoss_GerudoThief.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_MiddleBoss_GerudoThief.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_MiddleBoss_GerudoThief.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_MiddleBoss_GerudoThief.game__life__LifeParameters.bgyml
+  Health member SHA-256: e995d23569dd5b4a7ed11415a04e4289efaf59db80506befdf7ee21d5f990edb
+  Literal field: MaxLife: 18
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_MiddleBoss_GerudoThief_04
+  Database literal field: MaxLife: 18
+  Database affiliation: Enemy
+
+[H021] Enemy_MiddleBoss_IronKnuckle_Nabooru — 40 HP
+  Archive: romfs/Pack/Actor/Enemy_MiddleBoss_IronKnuckle_Nabooru.pack.zs
+  Archive SHA-256: b9592c8ec17918487885ce63caa63fa594697ba83a2f3ee1ee8ce28a90c2808b
+  Actor: Actor/Enemy_MiddleBoss_IronKnuckle_Nabooru.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_MiddleBoss_IronKnuckle_Nabooru.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_MiddleBoss_IronKnuckle_Nabooru.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_MiddleBoss_IronKnuckle_Nabooru.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_MiddleBoss_IronKnuckle_Nabooru.game__life__LifeParameters.bgyml
+  Health member SHA-256: 4ac954d9c60e6aa85390f6f5386f1d1c0d92a50462c223463d5f63e31caa6fec
+  Literal field: MaxLife: 40
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_MiddleBoss_IronKnuckle_Nabooru
+  Database literal field: MaxLife: 40
+  Database affiliation: Enemy
+
+[H022] Enemy_MiddleBoss_Lizalfos — 9 HP
+  Archive: romfs/Pack/Actor/Enemy_MiddleBoss_Lizalfos.pack.zs
+  Archive SHA-256: 0a11b39ee67b34355ffbcba36884f0eafd8e7358b3edcd1ef6fccc7086d5cf75
+  Actor: Actor/Enemy_MiddleBoss_Lizalfos.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Lizalfos.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Lizalfos.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Lizalfos.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Lizalfos.game__life__LifeParameters.bgyml
+  Health member SHA-256: 8f1a71dc99fc23df42f82851192b9e02ae513636efeda575080a36831cd0dfe9
+  Literal field: MaxLife: 9
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_MiddleBoss_Lizalfos
+  Database literal field: MaxLife: 9
+  Database affiliation: Enemy
+
+[H023] Enemy_MiddleBoss_Poe_Meg — 24 HP
+  Archive: romfs/Pack/Actor/Enemy_MiddleBoss_Poe_Meg.pack.zs
+  Archive SHA-256: 29de1e694e8ec6bc3099c629cbc72f2dc05e473f883107415d35c5766e2215e3
+  Actor: Actor/Enemy_MiddleBoss_Poe_Meg.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_MiddleBoss_Poe_Meg.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_MiddleBoss_Poe_Meg.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_MiddleBoss_Poe_Meg.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_MiddleBoss_Poe_Meg.game__life__LifeParameters.bgyml
+  Health member SHA-256: b8f801c315f4dae813bd39321afdea886ab7ccf2ce5e2e626a52a2bcf89c89f7
+  Literal field: MaxLife: 24
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_MiddleBoss_Poe_Meg
+  Database literal field: MaxLife: 24
+  Database affiliation: Enemy
+
+[H024] Enemy_Poe_Amy — 12 HP
+  Archive: romfs/Pack/Actor/Enemy_Poe_Amy.pack.zs
+  Archive SHA-256: 8f4d9b50cdefd9aa04d5d9270ad38e20721bf5c218a14b55a2368a8049d1e06f
+  Actor: Actor/Enemy_Poe_Amy.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Poe_Sisters.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Poe_Sisters.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Poe_Sisters.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Poe_Sisters.game__life__LifeParameters.bgyml
+  Health member SHA-256: 1b7c1c2b6369e4a4221572dc3390e727627a09bbe9bf401764a9abd6a4e8bc29
+  Literal field: MaxLife: 12
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Poe_Amy
+  Database literal field: MaxLife: 12
+  Database affiliation: Enemy
+
+[H025] Enemy_Anubis — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Anubis.pack.zs
+  Archive SHA-256: 488a73d16f545b6698685db150f88103ac2a4861becfbca7f19a149a608f24e0
+  Actor: Actor/Enemy_Anubis.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Anubis.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Anubis.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Anubis.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Anubis.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Anubis
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H026] Enemy_Amos — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Amos.pack.zs
+  Archive SHA-256: 48df083a0d3f8111122531a1f6bc427ac70807c727e1010b374c6ff5a44c62f1
+  Actor: Actor/Enemy_Amos.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Amos.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Amos.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Amos.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Amos.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Amos
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H027] Enemy_Amos_AlwaysRespawn — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Amos_AlwaysRespawn.pack.zs
+  Archive SHA-256: 56b5e41bc2284f06464a7823e8644fc8904bc7b5eeacfdecf76dabb21520caa0
+  Actor: Actor/Enemy_Amos_AlwaysRespawn.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Amos.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Amos.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Amos.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Amos.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Amos_AlwaysRespawn
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H028] Enemy_BabyDodongo — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_BabyDodongo.pack.zs
+  Archive SHA-256: ddd63962f84de57021511b0386ebb884cf25b157f90fbaf343a9f39e82226a35
+  Actor: Actor/Enemy_BabyDodongo.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_BabyDodongo.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_BabyDodongo.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_BabyDodongo.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_BabyDodongo.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_BabyDodongo
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H029] Enemy_Bari — 2 HP
+  Archive: romfs/Pack/Actor/Enemy_Bari.pack.zs
+  Archive SHA-256: f74ac3bee2bbc05dff146f55d32c54edd475d884dd3e9a4238a63a28f59485d9
+  Actor: Actor/Enemy_Bari.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Bari.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Bari.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Bari.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Bari.game__life__LifeParameters.bgyml
+  Health member SHA-256: d8f8dde8e67f81eabd94a6d195669519472812d248a32fde1cce6fc3d61bb56f
+  Literal field: MaxLife: 2
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Bari
+  Database literal field: MaxLife: 2
+  Database affiliation: Enemy
+
+[H030] Enemy_Beamos — 2 HP
+  Archive: romfs/Pack/Actor/Enemy_Beamos.pack.zs
+  Archive SHA-256: 34d7e86ea84965201e9c28411371ff744f0a18044b739d496d03b489030aa598
+  Actor: Actor/Enemy_Beamos.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Beamos.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Beamos.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Beamos.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Beamos.game__life__LifeParameters.bgyml
+  Health member SHA-256: d8f8dde8e67f81eabd94a6d195669519472812d248a32fde1cce6fc3d61bb56f
+  Literal field: MaxLife: 2
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Beamos
+  Database literal field: MaxLife: 2
+  Database affiliation: Enemy
+
+[H031] Enemy_Beamos_For_High_Place — 2 HP
+  Archive: romfs/Pack/Actor/Enemy_Beamos_For_High_Place.pack.zs
+  Archive SHA-256: 45b22c6f8fbafe1c058677bacc7e3ecdd9552e54cfa04a07c4500f081df2d787
+  Actor: Actor/Enemy_Beamos_For_High_Place.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Beamos.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Beamos.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Beamos.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Beamos.game__life__LifeParameters.bgyml
+  Health member SHA-256: d8f8dde8e67f81eabd94a6d195669519472812d248a32fde1cce6fc3d61bb56f
+  Literal field: MaxLife: 2
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Beamos_For_High_Place
+  Database literal field: MaxLife: 2
+  Database affiliation: Enemy
+
+[H032] Enemy_Poe_Beth — 12 HP
+  Archive: romfs/Pack/Actor/Enemy_Poe_Beth.pack.zs
+  Archive SHA-256: 442f6dcef2e6b2cf9d9ff0e830f08742a90ba2f4e020be9984833a08087694bc
+  Actor: Actor/Enemy_Poe_Beth.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Poe_Sisters.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Poe_Sisters.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Poe_Sisters.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Poe_Sisters.game__life__LifeParameters.bgyml
+  Health member SHA-256: 1b7c1c2b6369e4a4221572dc3390e727627a09bbe9bf401764a9abd6a4e8bc29
+  Literal field: MaxLife: 12
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Poe_Beth
+  Database literal field: MaxLife: 12
+  Database affiliation: Enemy
+
+[H033] Enemy_Poe_Big — 4 HP
+  Archive: romfs/Pack/Actor/Enemy_Poe_Big.pack.zs
+  Archive SHA-256: bfb816010f31e22fb30dcff08eae0cff0d34cbc287cce5c1dfb1448e1b8800a7
+  Actor: Actor/Enemy_Poe_Big.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Poe_Hyrule.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Poe_Hyrule.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Poe_Hyrule.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Poe_Hyrule.game__life__LifeParameters.bgyml
+  Health member SHA-256: f0369c4ed81817b5c905893613eaef615c04085df2cc4dcf95d123d41c6b7fe6
+  Literal field: MaxLife: 4
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Poe_Big
+  Database literal field: MaxLife: 4
+  Database affiliation: Enemy
+
+[H034] Enemy_Biri — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Biri.pack.zs
+  Archive SHA-256: 75950e3b4666907d0d9c19aae2aecf9627e984659fdc3c74520bf800d7637284
+  Actor: Actor/Enemy_Biri.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Biri.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Biri.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Biri.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Biri.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Biri
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H035] Enemy_Bubble_Blue — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Bubble_Blue.pack.zs
+  Archive SHA-256: 4c141d2965414d0b8fc64ceb8725a057bbeb64f65c7a95b5012314545464c70f
+  Actor: Actor/Enemy_Bubble_Blue.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_BubbleBase.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_BubbleBase.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_BubbleBase.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_BubbleBase.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Bubble_Blue
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H036] Enemy_Tektite_Blue — 3 HP
+  Archive: romfs/Pack/Actor/Enemy_Tektite_Blue.pack.zs
+  Archive SHA-256: dfc4d74b84f52a595ad3145599867622f0789b9f1d292571b942683382a6f705
+  Actor: Actor/Enemy_Tektite_Blue.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Tektite_Blue.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Tektite_Blue.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Tektite_Blue.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Tektite_Blue.game__life__LifeParameters.bgyml
+  Health member SHA-256: c613aab83d969d56a91dd1382af68c6a99177a6668c17951d241572777b95b2f
+  Literal field: MaxLife: 3
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Tektite_Blue
+  Database literal field: MaxLife: 3
+  Database affiliation: Enemy
+
+[H037] Enemy_Scrub_Business — 100 HP
+  Archive: romfs/Pack/Actor/Enemy_Scrub_Business.pack.zs
+  Archive SHA-256: ba1a914d915376e82de126d0521cbbb6f533e4b4a9b030da4e4e52203251168d
+  Actor: Actor/Enemy_Scrub_Business.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Scrub_Business.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Scrub_Deku.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Scrub_Deku.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Scrub_Deku.game__life__LifeParameters.bgyml
+  Health member SHA-256: 1e83e11f068e123cc801a0c8792ece17bfeb8fecc7ba0a248ae64bc853df37d3
+  Literal field: MaxLife: 100
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Scrub_Business
+  Database literal field: MaxLife: 100
+  Database affiliation: Enemy
+
+[H038] Enemy_DeadHand — 18 HP
+  Archive: romfs/Pack/Actor/Enemy_DeadHand.pack.zs
+  Archive SHA-256: e788837b9538cf4a61feee59427d23d80b22e8bfde5f39733f57107b4540031e
+  Actor: Actor/Enemy_DeadHand.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_DeadHand.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_DeadHand.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_DeadHand.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_DeadHand.game__life__LifeParameters.bgyml
+  Health member SHA-256: e995d23569dd5b4a7ed11415a04e4289efaf59db80506befdf7ee21d5f990edb
+  Literal field: MaxLife: 18
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_DeadHand
+  Database literal field: MaxLife: 18
+  Database affiliation: Enemy
+
+[H039] Enemy_Dekubaba — 2 HP
+  Archive: romfs/Pack/Actor/Enemy_Dekubaba.pack.zs
+  Archive SHA-256: 61b40d2924ebb8c9d48bc575a69a48d36e7fcd307bf438f05caf647ee8e550ee
+  Actor: Actor/Enemy_Dekubaba.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Dekubaba.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Dekubaba.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Dekubaba.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Dekubaba.game__life__LifeParameters.bgyml
+  Health member SHA-256: d8f8dde8e67f81eabd94a6d195669519472812d248a32fde1cce6fc3d61bb56f
+  Literal field: MaxLife: 2
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Dekubaba
+  Database literal field: MaxLife: 2
+  Database affiliation: Enemy
+
+[H040] Enemy_Dekubaba_Withered — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Dekubaba_Withered.pack.zs
+  Archive SHA-256: 0194656727a35a72806a515840cd5726fc828d3ff73d65ad771bf3ab0cce5032
+  Actor: Actor/Enemy_Dekubaba_Withered.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Dekubaba_Withered.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Dekubaba_Withered.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Dekubaba_Withered.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Dekubaba_Withered.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Dekubaba_Withered
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H041] Enemy_Scrub_Deku — 100 HP
+  Archive: romfs/Pack/Actor/Enemy_Scrub_Deku.pack.zs
+  Archive SHA-256: 02cfe0460cc50b6a0e019d45461daee894a6163caf53dc825959aee18d670ac7
+  Actor: Actor/Enemy_Scrub_Deku.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Scrub_Deku.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Scrub_Deku.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Scrub_Deku.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Scrub_Deku.game__life__LifeParameters.bgyml
+  Health member SHA-256: 1e83e11f068e123cc801a0c8792ece17bfeb8fecc7ba0a248ae64bc853df37d3
+  Literal field: MaxLife: 100
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Scrub_Deku
+  Database literal field: MaxLife: 100
+  Database affiliation: Enemy
+
+[H042] Enemy_Scrub_Deku_Brothers — 100 HP
+  Archive: romfs/Pack/Actor/Enemy_Scrub_Deku_Brothers.pack.zs
+  Archive SHA-256: 53c3abf3815b6edb8eb4fa6366bc02f6a9bd7b9e53e1502c331202a2d3e60eac
+  Actor: Actor/Enemy_Scrub_Deku_Brothers.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Scrub_Deku.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Scrub_Deku.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Scrub_Deku.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Scrub_Deku.game__life__LifeParameters.bgyml
+  Health member SHA-256: 1e83e11f068e123cc801a0c8792ece17bfeb8fecc7ba0a248ae64bc853df37d3
+  Literal field: MaxLife: 100
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Scrub_Deku_Brothers
+  Database literal field: MaxLife: 100
+  Database affiliation: Enemy
+
+[H043] Enemy_Dinolfos — 18 HP
+  Archive: romfs/Pack/Actor/Enemy_Dinolfos.pack.zs
+  Archive SHA-256: 706471ce35aa0ba3b3971f4df2c900aaffee0ec5fd7f87777f1d01c107d345b1
+  Actor: Actor/Enemy_Dinolfos.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Dinolfos.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Dinolfos.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Dinolfos.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Dinolfos.game__life__LifeParameters.bgyml
+  Health member SHA-256: e995d23569dd5b4a7ed11415a04e4289efaf59db80506befdf7ee21d5f990edb
+  Literal field: MaxLife: 18
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Dinolfos
+  Database literal field: MaxLife: 18
+  Database affiliation: Enemy
+
+[H044] Enemy_Dodongo — 6 HP
+  Archive: romfs/Pack/Actor/Enemy_Dodongo.pack.zs
+  Archive SHA-256: 6cc0bc5ce13bd54c92fe22f8b43c774f2835c84241549eded07e9225f12f230e
+  Actor: Actor/Enemy_Dodongo.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Dodongo.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Dodongo.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Dodongo.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Dodongo.game__life__LifeParameters.bgyml
+  Health member SHA-256: 0871338b7da4cde0d98a0e73dfa86ca556d1fdb33396b09b8e4d2b9bde93051a
+  Literal field: MaxLife: 6
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Dodongo
+  Database literal field: MaxLife: 6
+  Database affiliation: Enemy
+
+[H045] Enemy_TrickyDoor — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_TrickyDoor.pack.zs
+  Archive SHA-256: f914d4e34ed516eb3a3e1e00b70e51e1ff917b7e3baae7d9ae3a41ef406220bd
+  Actor: Actor/Enemy_TrickyDoor.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_TrickyDoor.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_TrickyDoor.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_TrickyDoor.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_TrickyDoor.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_TrickyDoor
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H046] Enemy_TrickyDoor_SpiritTemple — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_TrickyDoor_SpiritTemple.pack.zs
+  Archive SHA-256: fdedd331c659c4aae4a2acab68e5244e45f311700b0be69aaec86951e4478441
+  Actor: Actor/Enemy_TrickyDoor_SpiritTemple.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_TrickyDoor.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_TrickyDoor.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_TrickyDoor.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_TrickyDoor.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_TrickyDoor_SpiritTemple
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H047] Enemy_Keese_Fire — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Keese_Fire.pack.zs
+  Archive SHA-256: eaf207913fe96ebe97e5c239639ef13ebcc1595aa9a75ab19d64ac0d5dda9233
+  Actor: Actor/Enemy_Keese_Fire.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Keese.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Keese.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Keese.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Keese.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Keese_Fire
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H048] Enemy_Poe_Flat — 3 HP
+  Archive: romfs/Pack/Actor/Enemy_Poe_Flat.pack.zs
+  Archive SHA-256: 91fe22e102e923539b36e275748e5213c40e868ae2b8394d0b955b5e3ee20d4f
+  Actor: Actor/Enemy_Poe_Flat.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Poe_Sharp.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Poe_Sharp.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Poe_Sharp.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Poe_Sharp.game__life__LifeParameters.bgyml
+  Health member SHA-256: c613aab83d969d56a91dd1382af68c6a99177a6668c17951d241572777b95b2f
+  Literal field: MaxLife: 3
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Poe_Flat
+  Database literal field: MaxLife: 3
+  Database affiliation: Enemy
+
+[H049] Enemy_Floormaster — 4 HP
+  Archive: romfs/Pack/Actor/Enemy_Floormaster.pack.zs
+  Archive SHA-256: a874558f75580a49ef2c510aaf2417d403824d29c7bf0805afaa31418fc06707
+  Actor: Actor/Enemy_Floormaster.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Floormaster.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Floormaster.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Floormaster.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Floormaster.game__life__LifeParameters.bgyml
+  Health member SHA-256: f0369c4ed81817b5c905893613eaef615c04085df2cc4dcf95d123d41c6b7fe6
+  Literal field: MaxLife: 4
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Floormaster
+  Database literal field: MaxLife: 4
+  Database affiliation: Enemy
+
+[H050] Enemy_Floormaster_Little — 2 HP
+  Archive: romfs/Pack/Actor/Enemy_Floormaster_Little.pack.zs
+  Archive SHA-256: 0704726eb800af5fc15993b701854f57caedca806f8750624bfad007d5d1387a
+  Actor: Actor/Enemy_Floormaster_Little.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Floormaster_Little.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Floormaster_Little.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Floormaster_Little.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Floormaster_Little.game__life__LifeParameters.bgyml
+  Health member SHA-256: d8f8dde8e67f81eabd94a6d195669519472812d248a32fde1cce6fc3d61bb56f
+  Literal field: MaxLife: 2
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Floormaster_Little
+  Database literal field: MaxLife: 2
+  Database affiliation: Enemy
+
+[H051] Enemy_Floormaster_Little_Truth — 2 HP
+  Archive: romfs/Pack/Actor/Enemy_Floormaster_Little_Truth.pack.zs
+  Archive SHA-256: 5860b91d1bc6cf83e4bc953b66758ced8a0ec295e6454704e445dcca17b2db02
+  Actor: Actor/Enemy_Floormaster_Little_Truth.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Floormaster_Little.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Floormaster_Little.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Floormaster_Little.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Floormaster_Little.game__life__LifeParameters.bgyml
+  Health member SHA-256: d8f8dde8e67f81eabd94a6d195669519472812d248a32fde1cce6fc3d61bb56f
+  Literal field: MaxLife: 2
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Floormaster_Little_Truth
+  Database literal field: MaxLife: 2
+  Database affiliation: Enemy
+
+[H052] Enemy_Floormaster_Truth — 4 HP
+  Archive: romfs/Pack/Actor/Enemy_Floormaster_Truth.pack.zs
+  Archive SHA-256: 9e858b3109c5e8be91450330bf97164b0c2665b3946f4865d5969c8fcfc8b8c4
+  Actor: Actor/Enemy_Floormaster_Truth.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Floormaster.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Floormaster.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Floormaster.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Floormaster.game__life__LifeParameters.bgyml
+  Health member SHA-256: f0369c4ed81817b5c905893613eaef615c04085df2cc4dcf95d123d41c6b7fe6
+  Literal field: MaxLife: 4
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Floormaster_Truth
+  Database literal field: MaxLife: 4
+  Database affiliation: Enemy
+
+[H053] Enemy_FlyingPot — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_FlyingPot.pack.zs
+  Archive SHA-256: 3a6a4a6f78259ea97c1a03b187a996858f189215ffb92adab868ca0881ea2082
+  Actor: Actor/Enemy_FlyingPot.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_FlyingPot.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_FlyingPot.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_FlyingPot.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_FlyingPot.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_FlyingPot
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H054] Enemy_FlyingPot_IceCavern — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_FlyingPot_IceCavern.pack.zs
+  Archive SHA-256: 0510d74bcb80dd4fd62853116bd2d63d08266ac9166130cccbc72e70ac6accc1
+  Actor: Actor/Enemy_FlyingPot_IceCavern.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_FlyingPot.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_FlyingPot.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_FlyingPot.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_FlyingPot.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_FlyingPot_IceCavern
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H055] Enemy_FlyingPot_ShadowTemple — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_FlyingPot_ShadowTemple.pack.zs
+  Archive SHA-256: b46c1508116edd5dc360853e6f599cbad0cab1bef99b3981ac72c5d3820c863b
+  Actor: Actor/Enemy_FlyingPot_ShadowTemple.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_FlyingPot.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_FlyingPot.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_FlyingPot.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_FlyingPot.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_FlyingPot_ShadowTemple
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H056] Enemy_FlyingPot_SpiritTemple — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_FlyingPot_SpiritTemple.pack.zs
+  Archive SHA-256: 089e706a3689a9322be6a20c6edb280910af241f7f71caa415553bac10b79d96
+  Actor: Actor/Enemy_FlyingPot_SpiritTemple.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_FlyingPot.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_FlyingPot.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_FlyingPot.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_FlyingPot.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_FlyingPot_SpiritTemple
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H057] Enemy_CrazyFloorTile — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_CrazyFloorTile.pack.zs
+  Archive SHA-256: db454a77ab9773aab22ee8dbf056bbb0ed87c722844219422a6d2083c98946c1
+  Actor: Actor/Enemy_CrazyFloorTile.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_CrazyFloorTile.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_FlyingPot.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_FlyingPot.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_FlyingPot.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_CrazyFloorTile
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H058] Enemy_Freezard — 6 HP
+  Archive: romfs/Pack/Actor/Enemy_Freezard.pack.zs
+  Archive SHA-256: 84e391a3ca9cf3a51bd79e68ab4fc2ad8609af4b89b48310fb1fbcd3eb3bb224
+  Actor: Actor/Enemy_Freezard.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Freezard.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Freezard.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Freezard.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Freezard.game__life__LifeParameters.bgyml
+  Health member SHA-256: 0871338b7da4cde0d98a0e73dfa86ca556d1fdb33396b09b8e4d2b9bde93051a
+  Literal field: MaxLife: 6
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Freezard
+  Database literal field: MaxLife: 6
+  Database affiliation: Enemy
+
+[H059] Enemy_Freezard_Fixed — 6 HP
+  Archive: romfs/Pack/Actor/Enemy_Freezard_Fixed.pack.zs
+  Archive SHA-256: 989abb95ada17476a8818bfb8259fc9d4492654a1e92c7ef6fadd8c6dea098de
+  Actor: Actor/Enemy_Freezard_Fixed.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Freezard.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Freezard.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Freezard.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Freezard.game__life__LifeParameters.bgyml
+  Health member SHA-256: 0871338b7da4cde0d98a0e73dfa86ca556d1fdb33396b09b8e4d2b9bde93051a
+  Literal field: MaxLife: 6
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Freezard_Fixed
+  Database literal field: MaxLife: 6
+  Database affiliation: Enemy
+
+[H060] Enemy_Gibdo — 12 HP
+  Archive: romfs/Pack/Actor/Enemy_Gibdo.pack.zs
+  Archive SHA-256: 0dbe0b727fff35a3ad574a461d672a4779349dab3e15c6a5e153ff8b81470ad6
+  Actor: Actor/Enemy_Gibdo.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_ReDead.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_ReDead.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_ReDead.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_ReDead.game__life__LifeParameters.bgyml
+  Health member SHA-256: 1b7c1c2b6369e4a4221572dc3390e727627a09bbe9bf401764a9abd6a4e8bc29
+  Literal field: MaxLife: 12
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Gibdo
+  Database literal field: MaxLife: 12
+  Database affiliation: Enemy
+
+[H061] Enemy_Gohma_Egg — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Gohma_Egg.pack.zs
+  Archive SHA-256: 050de104887c39bd86168bf0bc18b78e289bd638808357733ae6bbf0429a83ac
+  Actor: Actor/Enemy_Gohma_Egg.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Gohma_Egg.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Gohma_Egg.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Gohma_Egg.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Gohma_Egg.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Gohma_Egg
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H062] Enemy_Gohma_Larva — 2 HP
+  Archive: romfs/Pack/Actor/Enemy_Gohma_Larva.pack.zs
+  Archive SHA-256: b4df4353b408f079c4c600ee2f1b32e9676ada57364ac7d5f0e168f610f021fa
+  Actor: Actor/Enemy_Gohma_Larva.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Gohma_Larva.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Gohma_Larva.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Gohma_Larva.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Gohma_Larva.game__life__LifeParameters.bgyml
+  Health member SHA-256: d8f8dde8e67f81eabd94a6d195669519472812d248a32fde1cce6fc3d61bb56f
+  Literal field: MaxLife: 2
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Gohma_Larva
+  Database literal field: MaxLife: 2
+  Database affiliation: Enemy
+
+[H063] Enemy_Skulltula_Gold — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Skulltula_Gold.pack.zs
+  Archive SHA-256: 0c8c6536856cb06f6b5f03f33f7b9fa47e6c1ec57fd7ed7bd2dfa50228ccdbb4
+  Actor: Actor/Enemy_Skulltula_Gold.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Skulltula_Gold.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Skulltula_Gold.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Skulltula_Gold.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Skulltula_Gold.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Skulltula_Gold
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H064] Enemy_Moblin_Club — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Moblin_Club.pack.zs
+  Archive SHA-256: 32a507ef7f665b2976c5f28d768eeb631b6a067ef6e96ec9536b9bf93d9a0ab6
+  Actor: Actor/Enemy_Moblin_Club.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Moblin_Club.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Moblin_Club.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Moblin_Club.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Moblin_Club.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Moblin_Club
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H065] Enemy_Bubble_Green — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Bubble_Green.pack.zs
+  Archive SHA-256: 62a644761f6ff65fe9a64c5a156c8211cecc53ddcbda718061c346e12cd9f62c
+  Actor: Actor/Enemy_Bubble_Green.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Bubble_Green.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Bubble_Green.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Bubble_Green.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Bubble_Green.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Bubble_Green
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H066] Enemy_Bubble_Green_Big — 8 HP
+  Archive: romfs/Pack/Actor/Enemy_Bubble_Green_Big.pack.zs
+  Archive SHA-256: 58db9e0db2538e690a9d67d0305846d067039d59fda3868e41ade915ecb8ecd2
+  Actor: Actor/Enemy_Bubble_Green_Big.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Bubble_Green_Big.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Bubble_Green_Big.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Bubble_Green_Big.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Bubble_Green_Big.game__life__LifeParameters.bgyml
+  Health member SHA-256: 1fd760247bff3d96845d4b3ddf15d5c312c99a797be9bc0971efbfa80d86e4e9
+  Literal field: MaxLife: 8
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Bubble_Green_Big
+  Database literal field: MaxLife: 8
+  Database affiliation: Enemy
+
+[H067] Enemy_Guay — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Guay.pack.zs
+  Archive SHA-256: 7b4f109d5365a49ee770e83b3ca5e10080b31bc0c845c6c9a0864bf1112e7020
+  Actor: Actor/Enemy_Guay.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Guay.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Keese.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Keese.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Keese.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Guay
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H068] Enemy_Guay_Boss — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Guay_Boss.pack.zs
+  Archive SHA-256: 0af3ca588e24d10705e23e1e2e81d8fca6741bfd8e9399927a02e1e7108ea2b7
+  Actor: Actor/Enemy_Guay_Boss.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Guay.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Keese.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Keese.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Keese.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Guay_Boss
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H069] Enemy_Guay_Fixed — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Guay_Fixed.pack.zs
+  Archive SHA-256: 1a56aa8478440d4258021391edad10217671413ba2d525d856d5f860d6e537cc
+  Actor: Actor/Enemy_Guay_Fixed.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Guay.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Keese.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Keese.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Keese.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Guay_Fixed
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H070] Enemy_Guay_Flock — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Guay_Flock.pack.zs
+  Archive SHA-256: 505a91469b25f517994cd4da08d516b91862252c6c80f9b4b833a6f2cde2c0a3
+  Actor: Actor/Enemy_Guay_Flock.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Guay.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Keese.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Keese.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Keese.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Guay_Flock
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H071] Enemy_Keese_Ice — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Keese_Ice.pack.zs
+  Archive SHA-256: 29255d108c27079abf0667d0295970061ca243d80910c6a0c15704a110e77c0d
+  Actor: Actor/Enemy_Keese_Ice.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Keese_Ice.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Keese.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Keese.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Keese.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Keese_Ice
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H072] Enemy_IronKnuckle_Black — 34 HP
+  Archive: romfs/Pack/Actor/Enemy_IronKnuckle_Black.pack.zs
+  Archive SHA-256: 4fef7fa9fe0b2927c150848d24f99489c82d444e8f12a628743be201a0386c0e
+  Actor: Actor/Enemy_IronKnuckle_Black.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_IronKnuckle.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_IronKnuckle.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_IronKnuckle.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_IronKnuckle.game__life__LifeParameters.bgyml
+  Health member SHA-256: 063e51400e2b33d6d11eabd47969c2236bb8b980085910eaaa464a67d408d257
+  Literal field: MaxLife: 34
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_IronKnuckle_Black
+  Database literal field: MaxLife: 34
+  Database affiliation: Enemy
+
+[H073] Enemy_IronKnuckle_Silver — 34 HP
+  Archive: romfs/Pack/Actor/Enemy_IronKnuckle_Silver.pack.zs
+  Archive SHA-256: c63533761b8c251d295af8ad05c751aefe02e1b48a1b76bf2aa3c797b42a3a18
+  Actor: Actor/Enemy_IronKnuckle_Silver.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_IronKnuckle.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_IronKnuckle.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_IronKnuckle.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_IronKnuckle.game__life__LifeParameters.bgyml
+  Health member SHA-256: 063e51400e2b33d6d11eabd47969c2236bb8b980085910eaaa464a67d408d257
+  Literal field: MaxLife: 34
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_IronKnuckle_Silver
+  Database literal field: MaxLife: 34
+  Database affiliation: Enemy
+
+[H074] Enemy_IronKnuckle_White — 34 HP
+  Archive: romfs/Pack/Actor/Enemy_IronKnuckle_White.pack.zs
+  Archive SHA-256: 0ae15a3711eb09ca21c823bc7aa4bb181ba69d0dfff48de5734bf7196a944acf
+  Actor: Actor/Enemy_IronKnuckle_White.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_IronKnuckle.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_IronKnuckle.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_IronKnuckle.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_IronKnuckle.game__life__LifeParameters.bgyml
+  Health member SHA-256: 063e51400e2b33d6d11eabd47969c2236bb8b980085910eaaa464a67d408d257
+  Literal field: MaxLife: 34
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_IronKnuckle_White
+  Database literal field: MaxLife: 34
+  Database affiliation: Enemy
+
+[H075] Enemy_Poe_Joelle — 12 HP
+  Archive: romfs/Pack/Actor/Enemy_Poe_Joelle.pack.zs
+  Archive SHA-256: c7cc06c7773ec851d123e5d28c1ea21141cf1f6b07df5dd02c4850d34e270c4d
+  Actor: Actor/Enemy_Poe_Joelle.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Poe_Sisters.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Poe_Sisters.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Poe_Sisters.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Poe_Sisters.game__life__LifeParameters.bgyml
+  Health member SHA-256: 1b7c1c2b6369e4a4221572dc3390e727627a09bbe9bf401764a9abd6a4e8bc29
+  Literal field: MaxLife: 12
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Poe_Joelle
+  Database literal field: MaxLife: 12
+  Database affiliation: Enemy
+
+[H076] Enemy_Keese — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Keese.pack.zs
+  Archive SHA-256: c3d4505c90603a58458bf2e5fe88be43d340e28a07abc103593d2a0caf769891
+  Actor: Actor/Enemy_Keese.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Keese.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Keese.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Keese.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Keese.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Keese
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H077] Enemy_Keese_Truth — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Keese_Truth.pack.zs
+  Archive SHA-256: ce05d35673a9be19f51ee281d41fb43ce7ee60082d614c1aeb1c53b03522af41
+  Actor: Actor/Enemy_Keese_Truth.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Keese.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Keese.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Keese.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Keese.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Keese_Truth
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H078] Enemy_Leever — 2 HP
+  Archive: romfs/Pack/Actor/Enemy_Leever.pack.zs
+  Archive SHA-256: 22f55e3793f996f1980934268247536cfdd0cdc8d363cbb16a4efbf092454a8d
+  Actor: Actor/Enemy_Leever.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Leever.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Leever.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Leever.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Leever.game__life__LifeParameters.bgyml
+  Health member SHA-256: d8f8dde8e67f81eabd94a6d195669519472812d248a32fde1cce6fc3d61bb56f
+  Literal field: MaxLife: 2
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Leever
+  Database literal field: MaxLife: 2
+  Database affiliation: Enemy
+
+[H079] Enemy_Leever_Big — 8 HP
+  Archive: romfs/Pack/Actor/Enemy_Leever_Big.pack.zs
+  Archive SHA-256: 86629fa8ed745c628956b92f3f058f1f2a29eb4740be9ba9bd36de70ea26d082
+  Actor: Actor/Enemy_Leever_Big.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Leever_Big.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Leever_Big.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Leever_Big.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Leever_Big.game__life__LifeParameters.bgyml
+  Health member SHA-256: 1fd760247bff3d96845d4b3ddf15d5c312c99a797be9bc0971efbfa80d86e4e9
+  Literal field: MaxLife: 8
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Leever_Big
+  Database literal field: MaxLife: 8
+  Database affiliation: Enemy
+
+[H080] Enemy_Leever_Fixed — 2 HP
+  Archive: romfs/Pack/Actor/Enemy_Leever_Fixed.pack.zs
+  Archive SHA-256: 7c46e2c57db6d91198fed1c27b811dc6a57d79a1bb337b5a45a451b7603de5b8
+  Actor: Actor/Enemy_Leever_Fixed.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Leever.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Leever.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Leever.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Leever.game__life__LifeParameters.bgyml
+  Health member SHA-256: d8f8dde8e67f81eabd94a6d195669519472812d248a32fde1cce6fc3d61bb56f
+  Literal field: MaxLife: 2
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Leever_Fixed
+  Database literal field: MaxLife: 2
+  Database affiliation: Enemy
+
+[H081] Enemy_LikeLike — 12 HP
+  Archive: romfs/Pack/Actor/Enemy_LikeLike.pack.zs
+  Archive SHA-256: d3cf1e7d739e5348ea2ff2158e68884ae756ac8af25a18851108ae54b7be6f1b
+  Actor: Actor/Enemy_LikeLike.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_LikeLike.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_LikeLike.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_LikeLike.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_LikeLike.game__life__LifeParameters.bgyml
+  Health member SHA-256: 1b7c1c2b6369e4a4221572dc3390e727627a09bbe9bf401764a9abd6a4e8bc29
+  Literal field: MaxLife: 12
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_LikeLike
+  Database literal field: MaxLife: 12
+  Database affiliation: Enemy
+
+[H082] Enemy_Lizalfos — 9 HP
+  Archive: romfs/Pack/Actor/Enemy_Lizalfos.pack.zs
+  Archive SHA-256: 2a1dd05aba76a577b6bde84e3f1a1641c6576c149f5f010ea635d3cf713605c3
+  Actor: Actor/Enemy_Lizalfos.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Lizalfos.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Lizalfos.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Lizalfos.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Lizalfos.game__life__LifeParameters.bgyml
+  Health member SHA-256: 8f1a71dc99fc23df42f82851192b9e02ae513636efeda575080a36831cd0dfe9
+  Literal field: MaxLife: 9
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Lizalfos
+  Database literal field: MaxLife: 9
+  Database affiliation: Enemy
+
+[H083] Enemy_Scrub_Mad — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Scrub_Mad.pack.zs
+  Archive SHA-256: ff8acf91dd04409a6d216f1cb3a294ab38d5b66bc474d47d6b2d26ad274c8393
+  Actor: Actor/Enemy_Scrub_Mad.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Scrub_Mad.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Scrub_Mad.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Scrub_Mad.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Scrub_Mad.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Scrub_Mad
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H084] Enemy_Moblin — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Moblin.pack.zs
+  Archive SHA-256: 4257be9cf581871134dd0794e81b025ceb9a413bda5710c9f7767d6cda5c2d92
+  Actor: Actor/Enemy_Moblin.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Moblin.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Moblin.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Moblin.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Moblin.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Moblin
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H085] Enemy_Octorok — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Octorok.pack.zs
+  Archive SHA-256: 41e72c484fb09e056c3b847ff11ca5760caa264b0b06de60ec8992bfc03f6a27
+  Actor: Actor/Enemy_Octorok.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Octorok.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Octorok.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Octorok.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Octorok.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Octorok
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H086] Enemy_Peahat — 6 HP
+  Archive: romfs/Pack/Actor/Enemy_Peahat.pack.zs
+  Archive SHA-256: abf8790029ce4ff86f0cd747d22e55660343c54b40ba3f5942ff88b235065db6
+  Actor: Actor/Enemy_Peahat.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Peahat.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Peahat.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Peahat.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Peahat.game__life__LifeParameters.bgyml
+  Health member SHA-256: 0871338b7da4cde0d98a0e73dfa86ca556d1fdb33396b09b8e4d2b9bde93051a
+  Literal field: MaxLife: 6
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Peahat
+  Database literal field: MaxLife: 6
+  Database affiliation: Enemy
+
+[H087] Enemy_Peahat_AircraftCarrier — 6 HP
+  Archive: romfs/Pack/Actor/Enemy_Peahat_AircraftCarrier.pack.zs
+  Archive SHA-256: c58ac4d3b05beac7d2d23517ff5686dfa4dfbc9a899b80d556e32f3acd932de0
+  Actor: Actor/Enemy_Peahat_AircraftCarrier.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Peahat.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Peahat.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Peahat.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Peahat.game__life__LifeParameters.bgyml
+  Health member SHA-256: 0871338b7da4cde0d98a0e73dfa86ca556d1fdb33396b09b8e4d2b9bde93051a
+  Literal field: MaxLife: 6
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Peahat_AircraftCarrier
+  Database literal field: MaxLife: 6
+  Database affiliation: Enemy
+
+[H088] Enemy_Peahat_Larva — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Peahat_Larva.pack.zs
+  Archive SHA-256: e976221021af0cc6c84e330f73323d67fa4264f2faec5b2ebfdd7c909fa3c75d
+  Actor: Actor/Enemy_Peahat_Larva.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Peahat_Larva.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Peahat_Larva.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Peahat_Larva.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Peahat_Larva.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Peahat_Larva
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H089] Enemy_Peahat_Larva_Independent — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Peahat_Larva_Independent.pack.zs
+  Archive SHA-256: b6f10c8a394b3e1c516c0e82e0628f63ebe32e3ccc01ffd8c92c842c56604a66
+  Actor: Actor/Enemy_Peahat_Larva_Independent.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Peahat_Larva.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Peahat_Larva.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Peahat_Larva.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Peahat_Larva.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Peahat_Larva_Independent
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H090] Enemy_Poe — 3 HP
+  Archive: romfs/Pack/Actor/Enemy_Poe.pack.zs
+  Archive SHA-256: ac6665a2b8e1f016e983f0d240b682ece014847050674a2cf39a269c06adce5e
+  Actor: Actor/Enemy_Poe.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Poe.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Poe.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Poe.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Poe.game__life__LifeParameters.bgyml
+  Health member SHA-256: c613aab83d969d56a91dd1382af68c6a99177a6668c17951d241572777b95b2f
+  Literal field: MaxLife: 3
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Poe
+  Database literal field: MaxLife: 3
+  Database affiliation: Enemy
+
+[H091] Enemy_Poe_Hyrule — 4 HP
+  Archive: romfs/Pack/Actor/Enemy_Poe_Hyrule.pack.zs
+  Archive SHA-256: 467b327179e2f8716814f2d8bf71f038560503f0db28fcd6aac38960f985f9cf
+  Actor: Actor/Enemy_Poe_Hyrule.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Poe_Hyrule.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Poe_Hyrule.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Poe_Hyrule.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Poe_Hyrule.game__life__LifeParameters.bgyml
+  Health member SHA-256: f0369c4ed81817b5c905893613eaef615c04085df2cc4dcf95d123d41c6b7fe6
+  Literal field: MaxLife: 4
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Poe_Hyrule
+  Database literal field: MaxLife: 4
+  Database affiliation: Enemy
+
+[H092] Enemy_Bubble_Red — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Bubble_Red.pack.zs
+  Archive SHA-256: cf9e1e221fb529d7ba3efbb9edbf3208136290841c929425b07e4ca70bc8896b
+  Actor: Actor/Enemy_Bubble_Red.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Bubble_Red.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Bubble_Red.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Bubble_Red.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Bubble_Red.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Bubble_Red
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H093] Enemy_Tektite_Red — 2 HP
+  Archive: romfs/Pack/Actor/Enemy_Tektite_Red.pack.zs
+  Archive SHA-256: f46fdb76b2eaf9c4bb73a6080c910541130acc6ddbb0153a61d7ea399e2b1af1
+  Actor: Actor/Enemy_Tektite_Red.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Tektite_Red.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Tektite_Red.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Tektite_Red.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Tektite_Red.game__life__LifeParameters.bgyml
+  Health member SHA-256: d8f8dde8e67f81eabd94a6d195669519472812d248a32fde1cce6fc3d61bb56f
+  Literal field: MaxLife: 2
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Tektite_Red
+  Database literal field: MaxLife: 2
+  Database affiliation: Enemy
+
+[H094] Enemy_ReDead — 12 HP
+  Archive: romfs/Pack/Actor/Enemy_ReDead.pack.zs
+  Archive SHA-256: 09f59001080fcc003ff954cd96392a999e18e480f0642aeecba3072354680ae4
+  Actor: Actor/Enemy_ReDead.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_ReDead.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_ReDead.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_ReDead.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_ReDead.game__life__LifeParameters.bgyml
+  Health member SHA-256: 1b7c1c2b6369e4a4221572dc3390e727627a09bbe9bf401764a9abd6a4e8bc29
+  Literal field: MaxLife: 12
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_ReDead
+  Database literal field: MaxLife: 12
+  Database affiliation: Enemy
+
+[H095] Enemy_ReDead_AlwaysRespawn — 12 HP
+  Archive: romfs/Pack/Actor/Enemy_ReDead_AlwaysRespawn.pack.zs
+  Archive SHA-256: 1101c72a6c30ceeaa9517f766b559f89af19447f182c13642a9dcd110cf7dc71
+  Actor: Actor/Enemy_ReDead_AlwaysRespawn.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_ReDead.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_ReDead.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_ReDead.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_ReDead.game__life__LifeParameters.bgyml
+  Health member SHA-256: 1b7c1c2b6369e4a4221572dc3390e727627a09bbe9bf401764a9abd6a4e8bc29
+  Literal field: MaxLife: 12
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_ReDead_AlwaysRespawn
+  Database literal field: MaxLife: 12
+  Database affiliation: Enemy
+
+[H096] Enemy_ReDead_ClimaxOnly — 4 HP
+  Archive: romfs/Pack/Actor/Enemy_ReDead_ClimaxOnly.pack.zs
+  Archive SHA-256: 3531132e486c7cc3d60c39fa2fabdd86b9e4468caab87a2d311025a9f7a576ca
+  Actor: Actor/Enemy_ReDead_ClimaxOnly.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_ReDead_ClimaxOnly.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_ReDead_ClimaxOnly.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_ReDead_ClimaxOnly.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_ReDead_ClimaxOnly.game__life__LifeParameters.bgyml
+  Health member SHA-256: f0369c4ed81817b5c905893613eaef615c04085df2cc4dcf95d123d41c6b7fe6
+  Literal field: MaxLife: 4
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_ReDead_ClimaxOnly
+  Database literal field: MaxLife: 4
+  Database affiliation: Enemy
+
+[H097] Enemy_Shabom — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Shabom.pack.zs
+  Archive SHA-256: ab53638dd08ed92f5d8eb8f72b623939700b35e7798d606a28ba8697e409daf7
+  Actor: Actor/Enemy_Shabom.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Shabom.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Shabom.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Shabom.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Shabom.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Shabom
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H098] Enemy_Shabom_AlwaysRespawn — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Shabom_AlwaysRespawn.pack.zs
+  Archive SHA-256: c74b5e7ca7fb6370212a1a6312c1287598ba39ae965b0447ebf423fba43748ce
+  Actor: Actor/Enemy_Shabom_AlwaysRespawn.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Shabom.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Shabom.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Shabom.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Shabom.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Shabom_AlwaysRespawn
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H099] Enemy_Shabom_BigOctoChild — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Shabom_BigOctoChild.pack.zs
+  Archive SHA-256: 61c1db82821d51f2818796acba84843201f1a4ae3006f7c2802287e3260e01a0
+  Actor: Actor/Enemy_Shabom_BigOctoChild.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Shabom.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Shabom.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Shabom.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Shabom.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Shabom_BigOctoChild
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H100] Enemy_Poe_Sharp — 3 HP
+  Archive: romfs/Pack/Actor/Enemy_Poe_Sharp.pack.zs
+  Archive SHA-256: 63c099104b86b226edb819c68151403f688bd2249fbe27bb1099dad36c56da4c
+  Actor: Actor/Enemy_Poe_Sharp.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Poe_Sharp.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Poe_Sharp.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Poe_Sharp.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Poe_Sharp.game__life__LifeParameters.bgyml
+  Health member SHA-256: c613aab83d969d56a91dd1382af68c6a99177a6668c17951d241572777b95b2f
+  Literal field: MaxLife: 3
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Poe_Sharp
+  Database literal field: MaxLife: 3
+  Database affiliation: Enemy
+
+[H101] Enemy_ShellBlade — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_ShellBlade.pack.zs
+  Archive SHA-256: 315e4bcf97dbe006bda6644d366d8255df16e7895a1ed852906a2f0676ddeae3
+  Actor: Actor/Enemy_ShellBlade.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_ShellBlade.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_ShellBlade.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_ShellBlade.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_ShellBlade.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_ShellBlade
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H102] Enemy_SkullKid — 10 HP
+  Archive: romfs/Pack/Actor/Enemy_SkullKid.pack.zs
+  Archive SHA-256: 89ae705d09a7319a46b540fbe46537620298bc3ec2ed897988bd8a5a2b2c6a9c
+  Actor: Actor/Enemy_SkullKid.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_SkullKid.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_SkullKid.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_SkullKid.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_SkullKid.game__life__LifeParameters.bgyml
+  Health member SHA-256: 6ae29c21d3cc3c910de84a2411cd317752ca4988ed42b58785187ed0d1ce2361
+  Literal field: MaxLife: 10
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_SkullKid
+  Database literal field: MaxLife: 10
+  Database affiliation: Enemy
+
+[H103] Enemy_Skulltula — 2 HP
+  Archive: romfs/Pack/Actor/Enemy_Skulltula.pack.zs
+  Archive SHA-256: f773990fc86b3ec43298a3538f3be108e8bee4447c38d5a709b3e9883c777e85
+  Actor: Actor/Enemy_Skulltula.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Skulltula.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Skulltula.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Skulltula.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Skulltula.game__life__LifeParameters.bgyml
+  Health member SHA-256: d8f8dde8e67f81eabd94a6d195669519472812d248a32fde1cce6fc3d61bb56f
+  Literal field: MaxLife: 2
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Skulltula
+  Database literal field: MaxLife: 2
+  Database affiliation: Enemy
+
+[H104] Enemy_Skulltula_Truth — 2 HP
+  Archive: romfs/Pack/Actor/Enemy_Skulltula_Truth.pack.zs
+  Archive SHA-256: cfad8bdbc69d111ce0b9cc93929ab5c83123060572b81d0c8439108598a39478
+  Actor: Actor/Enemy_Skulltula_Truth.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Skulltula.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Skulltula.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Skulltula.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Skulltula.game__life__LifeParameters.bgyml
+  Health member SHA-256: d8f8dde8e67f81eabd94a6d195669519472812d248a32fde1cce6fc3d61bb56f
+  Literal field: MaxLife: 2
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Skulltula_Truth
+  Database literal field: MaxLife: 2
+  Database affiliation: Enemy
+
+[H105] Enemy_Skullwalltula — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Skullwalltula.pack.zs
+  Archive SHA-256: b733f3cd99780406df5f55dc864469fed1278e1b1c5c9d3cc1a10f80b9ee3bd8
+  Actor: Actor/Enemy_Skullwalltula.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Skullwalltula.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Skullwalltula.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Skullwalltula.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Skullwalltula.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Skullwalltula
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H106] Enemy_Spike — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Spike.pack.zs
+  Archive SHA-256: 3ac77e4fd4f7b12af94fe834f529e2b8b735cd4396743b02ea8af9f46b41acbe
+  Actor: Actor/Enemy_Spike.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Spike.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Spike.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Spike.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Spike.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Spike
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H107] Enemy_Stalchild — 2 HP
+  Archive: romfs/Pack/Actor/Enemy_Stalchild.pack.zs
+  Archive SHA-256: 03747d167610dc254bb1a0395c32984936b4f027cc38d1e0a4d52f404c6f6d0f
+  Actor: Actor/Enemy_Stalchild.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Stalchild.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Stalchild.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Stalchild.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Stalchild.game__life__LifeParameters.bgyml
+  Health member SHA-256: d8f8dde8e67f81eabd94a6d195669519472812d248a32fde1cce6fc3d61bb56f
+  Literal field: MaxLife: 2
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Stalchild
+  Database literal field: MaxLife: 2
+  Database affiliation: Enemy
+
+[H108] Enemy_Stalchild_Big — 9 HP
+  Archive: romfs/Pack/Actor/Enemy_Stalchild_Big.pack.zs
+  Archive SHA-256: 0ca34a15a53d3d0f5997e3e94eb0403e15810bb1e2866f42aabb9d0d3d4ee2d3
+  Actor: Actor/Enemy_Stalchild_Big.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Stalchild_Big.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Stalchild_Big.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Stalchild_Big.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Stalchild_Big.game__life__LifeParameters.bgyml
+  Health member SHA-256: 8f1a71dc99fc23df42f82851192b9e02ae513636efeda575080a36831cd0dfe9
+  Literal field: MaxLife: 9
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Stalchild_Big
+  Database literal field: MaxLife: 9
+  Database affiliation: Enemy
+
+[H109] Enemy_Stalfos — 18 HP
+  Archive: romfs/Pack/Actor/Enemy_Stalfos.pack.zs
+  Archive SHA-256: 4af4e8aa706010638603cc65535839897545d609e3e92010afb9216351c70027
+  Actor: Actor/Enemy_Stalfos.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Stalfos.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Stalfos.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Stalfos.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Stalfos.game__life__LifeParameters.bgyml
+  Health member SHA-256: e995d23569dd5b4a7ed11415a04e4289efaf59db80506befdf7ee21d5f990edb
+  Literal field: MaxLife: 18
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Stalfos
+  Database literal field: MaxLife: 18
+  Database affiliation: Enemy
+
+[H110] Enemy_Stalfos_Weak — 18 HP
+  Archive: romfs/Pack/Actor/Enemy_Stalfos_Weak.pack.zs
+  Archive SHA-256: 66877867370bba94693eedfa388a2bee9bf351a3101b506cef57bac8d34231e6
+  Actor: Actor/Enemy_Stalfos_Weak.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Stalfos.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Stalfos.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Stalfos.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Stalfos.game__life__LifeParameters.bgyml
+  Health member SHA-256: e995d23569dd5b4a7ed11415a04e4289efaf59db80506befdf7ee21d5f990edb
+  Literal field: MaxLife: 18
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Stalfos_Weak
+  Database literal field: MaxLife: 18
+  Database affiliation: Enemy
+
+[H111] Enemy_Stalfos_AlwaysRespawn — 18 HP
+  Archive: romfs/Pack/Actor/Enemy_Stalfos_AlwaysRespawn.pack.zs
+  Archive SHA-256: a093e718cafd09220be9c8f6123a5ca83a71bae2c7c80d241db9d51acafe1bf7
+  Actor: Actor/Enemy_Stalfos_AlwaysRespawn.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Stalfos.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Stalfos.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Stalfos.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Stalfos.game__life__LifeParameters.bgyml
+  Health member SHA-256: e995d23569dd5b4a7ed11415a04e4289efaf59db80506befdf7ee21d5f990edb
+  Literal field: MaxLife: 18
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Stalfos_AlwaysRespawn
+  Database literal field: MaxLife: 18
+  Database affiliation: Enemy
+
+[H112] Enemy_Stalfos_ForChild — 18 HP
+  Archive: romfs/Pack/Actor/Enemy_Stalfos_ForChild.pack.zs
+  Archive SHA-256: b6f06e1287e07147765efd9e8c67e8e27fa45ba328acd351262b4874206b763a
+  Actor: Actor/Enemy_Stalfos_ForChild.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Stalfos.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Stalfos.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Stalfos.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Stalfos.game__life__LifeParameters.bgyml
+  Health member SHA-256: e995d23569dd5b4a7ed11415a04e4289efaf59db80506befdf7ee21d5f990edb
+  Literal field: MaxLife: 18
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Stalfos_ForChild
+  Database literal field: MaxLife: 18
+  Database affiliation: Enemy
+
+[H113] Enemy_Stinger — 2 HP
+  Archive: romfs/Pack/Actor/Enemy_Stinger.pack.zs
+  Archive SHA-256: daa61b8e883d3a91fc26025c9e353067de62eb1d42284f82afb3466063c028ca
+  Actor: Actor/Enemy_Stinger.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Stinger.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Stinger.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Stinger.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Stinger.game__life__LifeParameters.bgyml
+  Health member SHA-256: d8f8dde8e67f81eabd94a6d195669519472812d248a32fde1cce6fc3d61bb56f
+  Literal field: MaxLife: 2
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Stinger
+  Database literal field: MaxLife: 2
+  Database affiliation: Enemy
+
+[H114] Enemy_Stinger_UnderWater — 2 HP
+  Archive: romfs/Pack/Actor/Enemy_Stinger_UnderWater.pack.zs
+  Archive SHA-256: 2177f162aa359805a0a4445b8723cef9cb15a9ae46183a99e70e47ce7514809d
+  Actor: Actor/Enemy_Stinger_UnderWater.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Stinger.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Stinger.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Stinger.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Stinger.game__life__LifeParameters.bgyml
+  Health member SHA-256: d8f8dde8e67f81eabd94a6d195669519472812d248a32fde1cce6fc3d61bb56f
+  Literal field: MaxLife: 2
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Stinger_UnderWater
+  Database literal field: MaxLife: 2
+  Database affiliation: Enemy
+
+[H115] Enemy_Tailpasaran — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Tailpasaran.pack.zs
+  Archive SHA-256: e45bc810e906da1e39a35e2d04fe8f98a61f220bcdc599c01a02931d9642fcd0
+  Actor: Actor/Enemy_Tailpasaran.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Tailpasaran.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Tailpasaran.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Tailpasaran.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Tailpasaran.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Tailpasaran
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H116] Enemy_Tentacle_Blue — 4 HP
+  Archive: romfs/Pack/Actor/Enemy_Tentacle_Blue.pack.zs
+  Archive SHA-256: fbec24425db1aa540d194c6e1eb026344904f4bfe4584f69e083a3844e0ac986
+  Actor: Actor/Enemy_Tentacle_Blue.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Tentacle_Blue.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Tentacle_Blue.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Tentacle_Blue.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Tentacle_Blue.game__life__LifeParameters.bgyml
+  Health member SHA-256: f0369c4ed81817b5c905893613eaef615c04085df2cc4dcf95d123d41c6b7fe6
+  Literal field: MaxLife: 4
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Tentacle_Blue
+  Database literal field: MaxLife: 4
+  Database affiliation: Enemy
+
+[H117] Enemy_Tentacle_Green — 5 HP
+  Archive: romfs/Pack/Actor/Enemy_Tentacle_Green.pack.zs
+  Archive SHA-256: 545bf1110447e1998ef3f095fcd07006f43574dd2b90aaacc66e58292aef209b
+  Actor: Actor/Enemy_Tentacle_Green.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Tentacle_Green.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Tentacle_Green.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Tentacle_Green.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Tentacle_Green.game__life__LifeParameters.bgyml
+  Health member SHA-256: df3cadc9b9fb6738266f1cae4cd8da1c3b074e659825c8fb8b1ff03e572d521e
+  Literal field: MaxLife: 5
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Tentacle_Green
+  Database literal field: MaxLife: 5
+  Database affiliation: Enemy
+
+[H118] Enemy_Tentacle_Red — 3 HP
+  Archive: romfs/Pack/Actor/Enemy_Tentacle_Red.pack.zs
+  Archive SHA-256: 081ca8dab2ca839b6e0d08c8f6f9ace36d53eb784952d87e4fe2907829ce7a61
+  Actor: Actor/Enemy_Tentacle_Red.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Tentacle_Red.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Tentacle_Red.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Tentacle_Red.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Tentacle_Red.game__life__LifeParameters.bgyml
+  Health member SHA-256: c613aab83d969d56a91dd1382af68c6a99177a6668c17951d241572777b95b2f
+  Literal field: MaxLife: 3
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Tentacle_Red
+  Database literal field: MaxLife: 3
+  Database affiliation: Enemy
+
+[H119] Enemy_TorchSlug — 8 HP
+  Archive: romfs/Pack/Actor/Enemy_TorchSlug.pack.zs
+  Archive SHA-256: 70d58245ecc7a25b1a69fd846c2fc03002b2f297e91b1bf55ab038eaf895236a
+  Actor: Actor/Enemy_TorchSlug.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_TorchSlug.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_TorchSlug.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_TorchSlug.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_TorchSlug.game__life__LifeParameters.bgyml
+  Health member SHA-256: 1fd760247bff3d96845d4b3ddf15d5c312c99a797be9bc0971efbfa80d86e4e9
+  Literal field: MaxLife: 8
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_TorchSlug
+  Database literal field: MaxLife: 8
+  Database affiliation: Enemy
+
+[H120] Enemy_Wallmaster — 4 HP
+  Archive: romfs/Pack/Actor/Enemy_Wallmaster.pack.zs
+  Archive SHA-256: 3b6ee9fc6a505550a3b556baf6802027188610c466a31b31393726ce9c7bdad4
+  Actor: Actor/Enemy_Wallmaster.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Wallmaster.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Wallmaster.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Wallmaster.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Wallmaster.game__life__LifeParameters.bgyml
+  Health member SHA-256: f0369c4ed81817b5c905893613eaef615c04085df2cc4dcf95d123d41c6b7fe6
+  Literal field: MaxLife: 4
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Wallmaster
+  Database literal field: MaxLife: 4
+  Database affiliation: Enemy
+
+[H121] Enemy_Bubble_White — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_Bubble_White.pack.zs
+  Archive SHA-256: d089ed97375ebd7d85fa00b73755f3584acebed98d05d84828ab4578b3f1e7c7
+  Actor: Actor/Enemy_Bubble_White.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_BubbleBase.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_BubbleBase.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_BubbleBase.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_BubbleBase.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Bubble_White
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H122] Enemy_Wolfos_White — 18 HP
+  Archive: romfs/Pack/Actor/Enemy_Wolfos_White.pack.zs
+  Archive SHA-256: b25df12400d066f3210bbc251710bcf66da314bb3066b228a1edef2d990e569e
+  Actor: Actor/Enemy_Wolfos_White.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Wolfos_White.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Wolfos_White.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Wolfos_White.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Wolfos_White.game__life__LifeParameters.bgyml
+  Health member SHA-256: e995d23569dd5b4a7ed11415a04e4289efaf59db80506befdf7ee21d5f990edb
+  Literal field: MaxLife: 18
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Wolfos_White
+  Database literal field: MaxLife: 18
+  Database affiliation: Enemy
+
+[H123] Enemy_Wolfos — 9 HP
+  Archive: romfs/Pack/Actor/Enemy_Wolfos.pack.zs
+  Archive SHA-256: c3808b068b1f14cd7abd23aeab59771ec96c13c0e027dccf43ccc4137354c25c
+  Actor: Actor/Enemy_Wolfos.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Wolfos.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Wolfos.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Wolfos.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Wolfos.game__life__LifeParameters.bgyml
+  Health member SHA-256: 8f1a71dc99fc23df42f82851192b9e02ae513636efeda575080a36831cd0dfe9
+  Literal field: MaxLife: 9
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Wolfos
+  Database literal field: MaxLife: 9
+  Database affiliation: Enemy
+
+[H124] Enemy_DungeonBoss_Barinade_Jellyfish — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_DungeonBoss_Barinade_Jellyfish.pack.zs
+  Archive SHA-256: 45a1f5a6e2861d19340ba87072910ae52c6cdc7a0bdc8002bedc8ff761a27e6a
+  Actor: Actor/Enemy_DungeonBoss_Barinade_Jellyfish.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_DungeonBoss_Barinade_Jellyfish.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_DungeonBoss_Barinade_Jellyfish.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_DungeonBoss_Barinade_Jellyfish.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_DungeonBoss_Barinade_Jellyfish.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_DungeonBoss_Barinade_Jellyfish
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H125] Enemy_DungeonBoss_BongoBongo_LeftHand — 100 HP
+  Archive: romfs/Pack/Actor/Enemy_DungeonBoss_BongoBongo_LeftHand.pack.zs
+  Archive SHA-256: 53c79551aef4c2c8e257e344c6a3151767619802becec9fccfe821915f781750
+  Actor: Actor/Enemy_DungeonBoss_BongoBongo_LeftHand.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_DungeonBoss_BongoBongo_RightHand.game__component__LifeParam.bgyml
+  Explicit health parameter: not packaged; value taken from database.
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_DungeonBoss_BongoBongo_LeftHand
+  Database literal field: MaxLife: 100
+  Database affiliation: Enemy
+
+[H126] Enemy_DungeonBoss_BongoBongo_RightHand — 100 HP
+  Archive: romfs/Pack/Actor/Enemy_DungeonBoss_BongoBongo_RightHand.pack.zs
+  Archive SHA-256: 49b959d5204bd1a4f6244425eaee7370afc90246a1d6656e7d1b7c7dc6af8f73
+  Actor: Actor/Enemy_DungeonBoss_BongoBongo_RightHand.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_DungeonBoss_BongoBongo_RightHand.game__component__LifeParam.bgyml
+  Explicit health parameter: not packaged; value taken from database.
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_DungeonBoss_BongoBongo_RightHand
+  Database literal field: MaxLife: 100
+  Database affiliation: Enemy
+
+[H127] Enemy_DeadHand_Hand — 3 HP
+  Archive: romfs/Pack/Actor/Enemy_DeadHand_Hand.pack.zs
+  Archive SHA-256: bcb3c67094516578522e758c04e3d0044ef4848b440e5726c54088321178e8be
+  Actor: Actor/Enemy_DeadHand_Hand.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_DeadHand_Hand.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_DeadHand_Hand.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_DeadHand_Hand.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_DeadHand_Hand.game__life__LifeParameters.bgyml
+  Health member SHA-256: c613aab83d969d56a91dd1382af68c6a99177a6668c17951d241572777b95b2f
+  Literal field: MaxLife: 3
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_DeadHand_Hand
+  Database literal field: MaxLife: 3
+  Database affiliation: Enemy
+
+[H128] Enemy_MiddleBoss_FlareDancer_FireBody — 5 HP
+  Archive: romfs/Pack/Actor/Enemy_MiddleBoss_FlareDancer_FireBody.pack.zs
+  Archive SHA-256: 4045d0f264676f94fdab54bcb9ea53711efabc34309bb642037b5e7ddd1fb36b
+  Actor: Actor/Enemy_MiddleBoss_FlareDancer_FireBody.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_MiddleBoss_FlareDancer_FireBody.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_MiddleBoss_FlareDancer_FireBody.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_MiddleBoss_FlareDancer_FireBody.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_MiddleBoss_FlareDancer_FireBody.game__life__LifeParameters.bgyml
+  Health member SHA-256: df3cadc9b9fb6738266f1cae4cd8da1c3b074e659825c8fb8b1ff03e572d521e
+  Literal field: MaxLife: 5
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_MiddleBoss_FlareDancer_FireBody
+  Database literal field: MaxLife: 5
+  Database affiliation: Enemy
+
+[H129] Enemy_DungeonBoss_Gohma_Egg — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_DungeonBoss_Gohma_Egg.pack.zs
+  Archive SHA-256: 41509590fceb1613e27b30b4435bff8d2b7a9f6869062a627caafefcc1160acb
+  Actor: Actor/Enemy_DungeonBoss_Gohma_Egg.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Gohma_Egg.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Gohma_Egg.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Gohma_Egg.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Gohma_Egg.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_DungeonBoss_Gohma_Egg
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H130] Enemy_DungeonBoss_Dodongo_SpawnBabyDodongo — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_DungeonBoss_Dodongo_SpawnBabyDodongo.pack.zs
+  Archive SHA-256: 0af462ab784be2baf4a3a3dd77ccfe49763f0448581e529042daf9feae87a8c4
+  Actor: Actor/Enemy_DungeonBoss_Dodongo_SpawnBabyDodongo.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_BabyDodongo.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_BabyDodongo.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_BabyDodongo.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_BabyDodongo.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_DungeonBoss_Dodongo_SpawnBabyDodongo
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H131] Enemy_MiddleBoss_Poe_Meg_Dummy — 1 HP
+  Archive: romfs/Pack/Actor/Enemy_MiddleBoss_Poe_Meg_Dummy.pack.zs
+  Archive SHA-256: d17558a81f7acbe4a80748494e60f84cde49b11fc126820fc4913fefce7ba756
+  Actor: Actor/Enemy_MiddleBoss_Poe_Meg_Dummy.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_MiddleBoss_Poe_Meg_Dummy.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_MiddleBoss_Poe_Meg_Dummy.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_MiddleBoss_Poe_Meg_Dummy.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_MiddleBoss_Poe_Meg_Dummy.game__life__LifeParameters.bgyml
+  Health member SHA-256: 244f602f3081720ee60e2d4d7e716b8f3be7d8da51c881981c6d3701ee3d99de
+  Literal field: MaxLife: 1
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_MiddleBoss_Poe_Meg_Dummy
+  Database literal field: MaxLife: 1
+  Database affiliation: Enemy
+
+[H132] Enemy_DungeonBoss_Morpha_Tentacle — 100 HP
+  Archive: romfs/Pack/Actor/Enemy_DungeonBoss_Morpha_Tentacle.pack.zs
+  Archive SHA-256: f462474f1c15d3c6aec964c7f9bb02eb72c46adec31fa703d35210569a73bae8
+  Actor: Actor/Enemy_DungeonBoss_Morpha_Tentacle.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_DungeonBoss_Morpha_Tentacle.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_DungeonBoss_Morpha_Tentacle.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_DungeonBoss_Morpha_Tentacle.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_DungeonBoss_Morpha_Tentacle.game__life__LifeParameters.bgyml
+  Health member SHA-256: 1e83e11f068e123cc801a0c8792ece17bfeb8fecc7ba0a248ae64bc853df37d3
+  Literal field: MaxLife: 100
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_DungeonBoss_Morpha_Tentacle
+  Database literal field: MaxLife: 100
+  Database affiliation: Enemy
+
+[H133] Enemy_Scrub_Business_Seed — 100 HP
+  Archive: romfs/Pack/Actor/Enemy_Scrub_Business_Seed.pack.zs
+  Archive SHA-256: fe99f7a43d7c3db85b31078668b1fc31ce4f093b5cee2b16c94567ca1c25f805
+  Actor: Actor/Enemy_Scrub_Business_Seed.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Scrub_Business.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Scrub_Deku.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Scrub_Deku.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Scrub_Deku.game__life__LifeParameters.bgyml
+  Health member SHA-256: 1e83e11f068e123cc801a0c8792ece17bfeb8fecc7ba0a248ae64bc853df37d3
+  Literal field: MaxLife: 100
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Scrub_Business_Seed
+  Database literal field: MaxLife: 100
+  Database affiliation: Friendly
+
+[H134] Enemy_Dekubaba_DekuStickDrop — 100 HP
+  Archive: romfs/Pack/Actor/Enemy_Dekubaba_DekuStickDrop.pack.zs
+  Archive SHA-256: 11b30c4d74c0a03a7dd451f8e3239f9a982160e1fc123719b8d10160600381c3
+  Actor: Actor/Enemy_Dekubaba_DekuStickDrop.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Default.game__component__LifeParam.bgyml
+  Explicit health parameter: not packaged; value taken from database.
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Dekubaba_DekuStickDrop
+  Database literal field: MaxLife: 100
+  Database affiliation: Enemy
+
+[H135] Enemy_Dekubaba_Withered_DekuStickDrop — 100 HP
+  Archive: romfs/Pack/Actor/Enemy_Dekubaba_Withered_DekuStickDrop.pack.zs
+  Archive SHA-256: d802cbc3bede3987b0c93c61de263f858062e41cc89d3b68cd0e4c8d9ab86601
+  Actor: Actor/Enemy_Dekubaba_Withered_DekuStickDrop.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Default.game__component__LifeParam.bgyml
+  Explicit health parameter: not packaged; value taken from database.
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Dekubaba_Withered_DekuStickDrop
+  Database literal field: MaxLife: 100
+  Database affiliation: Enemy
+
+[H136] Dm_Enemy_DungeonBoss_Volvagia — 60 HP
+  Archive: romfs/Pack/Actor/Dm_Enemy_DungeonBoss_Volvagia.pack.zs
+  Archive SHA-256: 688a90cdb4178596ef9f1b44a31bcfc83c3f2dfe53e20bb30d69323738c22c49
+  Actor: Actor/Dm_Enemy_DungeonBoss_Volvagia.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_DungeonBoss_Volvagia.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_DungeonBoss_Volvagia.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_DungeonBoss_Volvagia.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_DungeonBoss_Volvagia.game__life__LifeParameters.bgyml
+  Health member SHA-256: 38ff941292fffa6a1a3f558149dcfdd4dbaf8ec2e17241c510152ffa1bfbb424
+  Literal field: MaxLife: 60
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Dm_Enemy_DungeonBoss_Volvagia
+  Database literal field: MaxLife: 60
+  Database affiliation: Enemy
+
+[H137] Obj_InsideJabu_Jabu_SwayingFloor_A_01 — 100 HP
+  Archive: romfs/Pack/Actor/Obj_InsideJabu_Jabu_SwayingFloor_A_01.pack.zs
+  Archive SHA-256: 464c494f3682eab2fb27fba184a8da85c8830469626eecc9a255cbec802a2595
+  Actor: Actor/Obj_InsideJabu_Jabu_SwayingFloor_A_01.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Obj_InsideJabu_Jabu_SwayingFloor_A_01.game__component__LifeParam.bgyml
+  Explicit health parameter: not packaged; value taken from database.
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Obj_InsideJabu_Jabu_SwayingFloor_A_01
+  Database literal field: MaxLife: 100
+  Database affiliation: Enemy
+
+[H138] Enemy_Poe_Base — 3 HP
+  Archive: romfs/Pack/Actor/Enemy_Poe_Base.pack.zs
+  Archive SHA-256: d50cd528b317c221ffb6f04ec9e7e21e9d8320f3309d91cd41cd29c1b123269c
+  Actor: Actor/Enemy_Poe_Base.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Poe.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Poe.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Poe.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Poe.game__life__LifeParameters.bgyml
+  Health member SHA-256: c613aab83d969d56a91dd1382af68c6a99177a6668c17951d241572777b95b2f
+  Literal field: MaxLife: 3
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Poe_Base
+  Database literal field: MaxLife: 3
+  Database affiliation: Enemy
+
+[H139] Enemy_Poe_SistersBase — 12 HP
+  Archive: romfs/Pack/Actor/Enemy_Poe_SistersBase.pack.zs
+  Archive SHA-256: 27b1ce62131f7995eb756819234dec710937d45d5ca9cf548172822ddb083ede
+  Actor: Actor/Enemy_Poe_SistersBase.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Enemy_Poe_Sisters.game__component__LifeParam.bgyml
+  Life component: Component/LifeParam/Enemy_Poe_Sisters.game__component__LifeParam.bgyml
+  LifeParameters: Work/Life/LifeParameters/Enemy_Poe_Sisters.game__life__LifeParameters.gyml
+  Health member: Life/LifeParameters/Enemy_Poe_Sisters.game__life__LifeParameters.bgyml
+  Health member SHA-256: 1b7c1c2b6369e4a4221572dc3390e727627a09bbe9bf401764a9abd6a4e8bc29
+  Literal field: MaxLife: 12
+  Literal field: MaxLifeAlternateSettings: {}
+  Literal field: LifeGameDataSyncParam: ""
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Poe_SistersBase
+  Database literal field: MaxLife: 12
+  Database affiliation: Enemy
+
+[H140] Enemy_Scrub_ForestStage — 100 HP
+  Archive: romfs/Pack/Actor/Enemy_Scrub_ForestStage.pack.zs
+  Archive SHA-256: b9f1fe31fe0b5486cb76dcc1cb2171ff8fefd3d16176f72c69972ea1dc382d6a
+  Actor: Actor/Enemy_Scrub_ForestStage.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Default.game__component__LifeParam.bgyml
+  Explicit health parameter: not packaged; value taken from database.
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Scrub_ForestStage
+  Database literal field: MaxLife: 100
+  Database affiliation: Friendly
+
+[H141] Enemy_Scrub_ForestStage_Elder — 100 HP
+  Archive: romfs/Pack/Actor/Enemy_Scrub_ForestStage_Elder.pack.zs
+  Archive SHA-256: 331328407e0b45e65df01a22b3cb9ff03e8bbe3c118b824df4f37c830d8e1d57
+  Actor: Actor/Enemy_Scrub_ForestStage_Elder.engine__actor__ActorParam.bgyml
+  Components.LifeRef: ?Component/LifeParam/Default.game__component__LifeParam.bgyml
+  Explicit health parameter: not packaged; value taken from database.
+  Database: romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  Database row: __RowId: Enemy_Scrub_ForestStage_Elder
+  Database literal field: MaxLife: 100
+  Database affiliation: Friendly
+
+8. DATABASE AND LOCALIZATION SOURCE HASHES
+------------------------------------------------------------------------------
+romfs/RSDB/GameActorInfo.Product.111.rstbl.byml.zs
+  SHA-256: afc60a3e80d52844134d62c7c36bfad733c66adf9f6504bc277f6ca503678ffe
+romfs/RSDB/ActorInfo.Product.111.rstbl.byml.zs
+  SHA-256: a717608f06f960f4cba8ac649abedef9eed19144cec699918688d9e50f7c649d
+romfs/Mals/USen.Product.110.sarc.zs
+  SHA-256: 17976a9f1c5976665465159258bb355fea010208bbb2766f273c469689fbb04e
+  English name member: ActorMsg/Enemy.msbt
+
+Prepared from local files only. No online enemy-health lists were used.
+End of report.

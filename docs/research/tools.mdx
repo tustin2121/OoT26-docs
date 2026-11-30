@@ -4,10 +4,12 @@ slug: /research
 title: Research Tools
 ---
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faDownload } from '@fortawesome/free-solid-svg-icons';
 import { faClaude, faCopilot } from '@fortawesome/free-brands-svg-icons';
 
 export const IconClaude = ()=>{ return <FontAwesomeIcon icon={faClaude} color={'#d27354'} />; };
 export const IconCopilot = ()=>{ return <FontAwesomeIcon icon={faCopilot} />; };
+export const IconDownload = ()=>{ return <FontAwesomeIcon icon={faDownload} />; };
 
 
 # Research Tools
@@ -16,6 +18,7 @@ Here is a list of tools available to use for research on the game.
 ## General Tools
 
 ### [The Practice Rom]( https://practicerom.com/oothd) <IconClaude/>
+- Based on glankk's gz practive rom, put together by Volvagia, MutantAura, and several other contributors.
 - Dubbed "Sloperina", this AI-slopped-up mod for OoTR on emulator has a lot of tools that we're used to in the original OoT speedrunning community.
 - Can be played with both 1.0 and 1.1.1 NUPs of the game.
 
@@ -26,6 +29,10 @@ Here is a list of tools available to use for research on the game.
 ### [OoT Event Flowcharts](https://eventviewer-oot.zeldamods.org/)
 - The event viewer from BotW is back and pointed at the OoTR event flows. 
 - Displays the game's logic for various events, and timelines for the voiced cutscenes.
+
+### [Save Editor](https://github.com/mrissaoussama/oot26-save-editor) by oussama <IconDownload/>
+- A comprehensive save editor with gui and command line tools.
+- Also reads and presents reference data from a NUP dump.
 
 ## Specific Tools
 

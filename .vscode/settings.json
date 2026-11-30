@@ -1,5 +1,19 @@
 {
 	"cSpell.words": [
-		"Ganondorf"
-	]
+		"Beamos",
+		"Biggoron's",
+		"Bombchu",
+		"deku",
+		"despawn",
+		"Dodongo",
+		"Ganondorf",
+		"Hookshot",
+		"Kokiri",
+		"respawning",
+		"Stalfos",
+		"Twinrova"
+	],
+	"[mdx]": {
+		"editor.wordWrap": "on",
+	}
 }

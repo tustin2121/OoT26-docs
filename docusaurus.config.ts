@@ -78,6 +78,10 @@ const config: Config = {
 				routeBasePath: '/',
 				sidebarPath: './sidebars.ts',
 				editUrl: 'https://github.com/tustin2121/OoT26-docs/edit/master/',
+				admonitions: {
+					keywords: ['quote'],
+					extendDefaults: true,
+				}
 			},
 			blog: false,
 			pages: false,
