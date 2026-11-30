@@ -23,8 +23,10 @@ export default function GlitchIndex(): ReactNode {
 
 	const {glitches, versions} = data;
 	function mark(ver:boolean|string) {
+		if (typeof ver === 'undefined') return '';
 		if (typeof ver === 'string') return ver;
-		if (ver === true) return <span>&#x2713;</span>;
+		if (ver === true) return <span style={{color:'orange'}}>&#x2713;</span>;
+		if (ver === false) return <span style={{color:'#005fad'}}>X</span>;
 		return '';
 	}
 
