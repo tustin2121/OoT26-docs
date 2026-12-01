@@ -1,7 +1,273 @@
 ---
 ---
+import Details from '@theme/Details';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
 # Damage Tables
+
+## Item Damage
+
+<Tabs>
+<TabItem value="summary" label="Summary" default>
+
+Thanks to [_trig](https://discord.com/channels/1513960405364375593/1513964350652809467/1568455860643045437) for this summary.
+
+Base damage from the game dump, before enemy-specific modifiers.
+
+<div style={{display:'flex', flexDirection:'row', gap:'2em', width:'100%', justifyContent:'space-evenly'}}>
+<div style={{width:'min-content'}}>
+
+**Melee**
+| Weapon                | Hit | Jump | Spin | Full-charge |
+|-----------------------|:---:|:----:|:----:|:-----------:|
+| <span style={{whiteSpace:'nowrap'}}>Kokiri Sword</span>          | 1 | 2 | 1 | 2 |
+| <span style={{whiteSpace:'nowrap'}}>Master Sword</span>          | 2 | 4 | 2 | 4 |
+| <span style={{whiteSpace:'nowrap'}}>Biggoron's Sword</span>      | 4 | 8 | 4 | 8 |
+| <span style={{whiteSpace:'nowrap'}}>Giant's Knife</span>         | 4 | 8 | 4 | 8 |
+| <span style={{whiteSpace:'nowrap'}}>Broken Giant's Knife</span>  | 1 | 2 | 1 | 2 |
+| <span style={{whiteSpace:'nowrap'}}>Deku Stick</span>            | 2 | 4 | — | — |
+| <span style={{whiteSpace:'nowrap'}}>Megaton Hammer</span>        | 3 | 6 | — | — |
+
+\*Full-charge means a fully charged spin attack.
+</div>
+
+<div style={{width:'min-content'}}>
+**Other attacks**
+| Attack                            |  Damage |
+|---|:---:|
+| <span style={{whiteSpace:'nowrap'}}>Slingshot / Deku Seed</span>                  |  1 |
+| <span style={{whiteSpace:'nowrap'}}>Normal Arrow</span>                           |  2 |
+| <span style={{whiteSpace:'nowrap'}}>Fire Arrow</span>                             |  2 |
+| <span style={{whiteSpace:'nowrap'}}>Ice Arrow</span>                              |  4 |
+| <span style={{whiteSpace:'nowrap'}}>Light Arrow</span>                            | 2* |
+| <span style={{whiteSpace:'nowrap'}}>Boomerang</span>                              | 1* |
+| <span style={{whiteSpace:'nowrap'}}>Hookshot</span>                               | 2* |
+| <span style={{whiteSpace:'nowrap'}}>Longshot</span>                               | 2* |
+| <span style={{whiteSpace:'nowrap'}}>Bomb</span>                                   |  2 |
+| <span style={{whiteSpace:'nowrap'}}>Bombchu</span>                                |  2 |
+| <span style={{whiteSpace:'nowrap'}}>Bomb Flower</span>                            |  2 |
+| <span style={{whiteSpace:'nowrap'}}>Din's Fire</span>                             |  6 |
+| <span style={{whiteSpace:'nowrap'}}>Deku Nut</span>                               |  0 |
+| <span style={{whiteSpace:'nowrap'}}>Scrub Business Seed</span>                    |  0 |
+| <span style={{whiteSpace:'nowrap'}}>Bottle swing</span>                           |  0 |
+| <span style={{whiteSpace:'nowrap'}}>Mirror Shield charged fire/ice beam</span>    |  4 |
+| <span style={{whiteSpace:'nowrap'}}>Mirror Shield reflected Twinrova beam</span>  |  4 |
+| <span style={{whiteSpace:'nowrap'}}>Mirror Shield reflected Beamos beam</span>    |  2 |
+
+*Enemy-specific rules can change these values. For example, Stalfos takes 0 damage from boomerang/hookshot and has a special Light Arrow exception.*
+</div>
+</div>
+- Zero damage can still cause a stun or other effect.
+- Bow and slingshot configure a 2× critical-hit multiplier; qualifying hits depend on target/runtime rules.
+- Hammer ground shockwave is separate: some enemies take 1 damage, Baby Dodongo enables instant death, and others disable shockwave damage.
+- These are decoded configuration values, not live damage measurements.
+
+</TabItem>
+<TabItem value="details" label="Detailed">
+
+```
+== Weapon_Sword_Kokiri
+WEAPON:
+  BaseAttack         1
+  GuardBreakPower    2
+  Range              0.9
+  WeaponType         SmallSword
+  Impulse            1500
+  ImpulseLarge       1500
+
+== Weapon_Sword_Master
+WEAPON:
+  BaseAttack         2
+  GuardBreakPower    40
+  Range              1.6
+  WeaponType         SmallSword
+  SubType            MasterSword
+  Impulse            1500
+  ImpulseLarge       1500
+
+== Weapon_Sword_Biggoron
+WEAPON:
+  BaseAttack         4
+  GuardBreakPower    10
+  Range              2.2
+  WeaponType         LargeSword
+  SubType            ForAdult
+  Impulse            3000
+  ImpulseLarge       3000
+
+== Weapon_Sword_Giant
+WEAPON:
+  BaseAttack         4
+  GuardBreakPower    10
+  Range              2.2
+  WeaponType         LargeSword
+  SubType            ForAdult, SwordGiant
+  Impulse            3000
+  ImpulseLarge       3000
+  (damage dealt = BaseAttack x the attack multiplier in Player_Child / Player_Adult)
+DURABILITY / LIFE: 8
+
+== Weapon_Sword_BrokenGiant
+WEAPON:
+  BaseAttack         1
+  GuardBreakPower    10
+  Range              0.57
+  WeaponType         LargeSword
+  SubType            ForAdult, Broken
+  Impulse            3000
+  ImpulseLarge       3000
+
+== Weapon_DekuStick
+WEAPON:
+  BaseAttack         2
+  GuardBreakPower    10
+  Range              1.8
+  WeaponType         LargeSword
+  SubType            Torch, Blunt
+  Impulse            3000
+  ImpulseLarge       3000
+  (damage dealt = BaseAttack x the attack multiplier in Player_Child / Player_Adult)
+DURABILITY / LIFE: 1
+
+== Weapon_Hammer
+WEAPON:
+  BaseAttack         3
+  WeaponType         LargeSword
+
+(damage dealt = BaseAttack x the attack multiplier in Player_Child / Player_Adult)
+```
+
+```
+== Shootable_DekuSeed
+CATCH IN A BOTTLE: no
+ITS ATTACKS (damage to Link = base 0 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    SlingshotBullet Weak         x1   [#2521722558]
+
+== NormalArrow
+CATCH IN A BOTTLE: no
+ITS ATTACKS (damage to Link = base 0 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Arrow          Weak         x1   [#2521722558]
+  - FireArrow                  Arrow          Weak         x1   [#2521722558, Fire]
+  - IceArrow                   Arrow          Weak         x2   [#2521722558, Frozen]
+  - LightArrow                 Arrow          Weak         x1   [#2521722558, Light]
+
+== Weapon_Boomerang, Item_Boomerang
+ATTACKS (base 1):
+  - Default                    Boomerang      Weak         1 = 0.25 hearts   [#2467049082, Boomerang]
+
+== Shootable_Hook
+CATCH IN A BOTTLE: no
+ITS ATTACKS (damage to Link = base 0 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Hookshot       Weak         x1   [Hookshot]
+
+== Shootable_HookLong
+CATCH IN A BOTTLE: no
+ITS ATTACKS (damage to Link = base 0 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Hookshot       Weak         x1   [Hookshot]
+
+== Item_Bomb
+DURABILITY / LIFE: 1
+ATTACKS (base 2):
+  - None                       Bomb           Moderate     2 = 0.5 hearts   [GuardBreak, ReleaseRestraint, #3962767906, Bomb]
+
+== Item_Bombchu
+DURABILITY / LIFE: 1
+ATTACKS (base 2):
+  - None                       Bomb           Moderate     2 = 0.5 hearts   [GuardBreak, ReleaseRestraint, #3962767906, Bomb]
+
+== Obj_BombFlower_A_01, Obj_BombFlower_A_04, Obj_BombFlower_Fruit_For_Break_Obj_DeathMtTrail_BrokenRock_A_01
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Bomb
+  normal (x1): Arrow, Beam, Body, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+CATCH IN A BOTTLE: no
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - None                       Bomb           Moderate     2 = 0.5 hearts   [GuardBreak, ReleaseRestraint, #3962767906, Bomb]
+
+== ExpandFireField
+CATCH IN A BOTTLE: no
+ITS ATTACKS (damage to Link = base 6 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Fire           Weak         6 = 1.5 hearts   [#2467049082, #2895157401, #3085962749, Fire]
+
+== Item_DekuNut
+ATTACKS (base 0):
+  - Default                    Body           None         x1   [#509344661, #2895157401, #3085962749, DekuNut]
+
+== Enemy_Scrub_Business_Seed
+HEALTH: 100
+  hits needed (normal slash, damage x1): DekuStick 50, Hammer 34, Biggoron 25, BrokenGiant 100, Giant 25, Kokiri 100, Master 50
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Electric, Gust, Ice, Water
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+CATCH IN A BOTTLE: no
+
+== Shootable_ScrubBusinessSees
+CATCH IN A BOTTLE: no
+ITS ATTACKS (damage to Link = base 0 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           None         x1   [#509344661, #2895157401, #3085962749, DekuNut]
+
+== Weapon_Bottle, Weapon_Bottle_BigPoe, Weapon_Bottle_BlueFire, Weapon_Bottle_BluePotion, Weapon_Bottle_Bug, Weapon_Bottle_Fairy, Weapon_Bottle_Fish, Weapon_Bottle_GreenPotion, Weapon_Bottle_HalfMilk, Weapon_Bottle_Letter, Weapon_Bottle_Milk, Weapon_Bottle_Poe, Weapon_Bottle_RedPotion
+WEAPON:
+  BaseAttack         0
+  GuardBreakPower    2
+  Range              1.6
+  WeaponType         SmallSword
+  SubType            Blunt
+  Impulse            1500
+  ImpulseLarge       1500
+  (damage dealt = BaseAttack x the attack multiplier in Player_Child / Player_Adult)
+  
+== MirrorShield_Bullet_FireChargeBeam, MirrorShield_Bullet_IceChargeBeam
+CATCH IN A BOTTLE: no
+ITS ATTACKS (damage to Link = base 4 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Beam           Weak         4 = 1 heart   [#2467049082, Fire]
+
+== Twinrova_Bullet_FireBeam_MirrorShieldReflect, Twinrova_Bullet_IceBeam_MirrorShieldReflect
+CATCH IN A BOTTLE: no
+ITS ATTACKS (damage to Link = base 4 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Beam           Weak         4 = 1 heart   [#2467049082, Fire]
+
+== BeamosBeam_MirrorShieldReflect
+CATCH IN A BOTTLE: no
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Beam           None         2 = 0.5 hearts   [#2467049082]
+
+== Obj_Pot_A_01 -> Obj_Pot_A_08, Obj_Pot_A_02_Respawn -> Obj_Pot_A_08_Respawn
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  x100: Bomb
+  x100: LargeWeapon
+  normal (x1): Arrow, Beam, Body, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+CATCH IN A BOTTLE: no
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Weak         2 = 0.5 hearts
+
+```
+
+</TabItem>
+</Tabs>
+
+
+
+
+<Details summary="Hello">
+	World
+</Details>
+
 
 TODO
 

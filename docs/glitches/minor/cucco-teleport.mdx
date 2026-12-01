@@ -25,7 +25,7 @@ It will attempt this jump to its home position three times, after which if it st
 <div class="aside">
 ```mermaid
 flowchart TD
-  A[idle] --> B[In the water] --> C[Looking for Dry Land]
+  A[idle] --> B[In the water] --> C[turning towards home]
   C --> J1[Jump 1 of 3] --> D{On dry land?}
   D -- Yes --> Z[Jumped out] --> A
   D -- No --> J2[Jump 2 of 3] --> E{On dry land?}
@@ -39,7 +39,7 @@ flowchart TD
 The sequence is:
 - "idle" - Normal state.
 - "in the water" - The cucco has entered water and wants out. It goes through a special swimming-like animation.
-- "looking for dry land" - The cucco turns to try and jump back to its home base. There's a 120 frame timer during this that counts down to the first jump state.
+- "turning towards home" - The cucco turns to try and jump back to its home base. There's a 120 frame timer during this that counts down to the first jump state.
 - "jump 1 of 3" - The cucco flies upward and then falls downward to land in a spot.
 - "jump 2 of 3" - If it isn't on safe ground, it tries a second jump.
 - "jump 3 of 3" - If it isn't on safe ground, it tries a third jump.
