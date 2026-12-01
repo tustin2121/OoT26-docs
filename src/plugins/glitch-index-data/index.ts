@@ -15,15 +15,15 @@ interface GlitchIndexData {
 }
 
 async function getMdxFiles(directory: string): Promise<string[]> {
-  const entries = await FS.readdir(directory, {withFileTypes: true});
-  const files = await Promise.all(entries.map(async (entry) => {
-	const entryPath = PATH.join(directory, entry.name);
-	if (entry.isDirectory()) {
-	  return getMdxFiles(entryPath);
-	}
-	return /\.mdx?$/.test(entry.name) ? [entryPath] : [];
-  }));
-  return files.flat();
+	const entries = await FS.readdir(directory, {withFileTypes: true});
+	const files = await Promise.all(entries.map(async (entry) => {
+		const entryPath = PATH.join(directory, entry.name);
+		if (entry.isDirectory()) {
+			return getMdxFiles(entryPath);
+		}
+		return /\.mdx?$/.test(entry.name) ? [entryPath] : [];
+	}));
+	return files.flat();
 }
 
 function parseFrontMatter(source: string): {frontMatter: Record<string, unknown>; content: string} {
@@ -65,6 +65,12 @@ export default function glitchIndexDataPlugin(context: LoadContext): Plugin {
 	  await Promise.all(files.map(async (file) => {
 		const source = await FS.readFile(file, 'utf8');
 		const {frontMatter, content} = parseFrontMatter(source);
+		
+		
+		
+		
+		
+		
 
 		const relative = PATH.relative(directory, file).replace(/\\/g, '/');
 		const relativeWithoutExtension = relative.replace(/\.mdx?$/, '');
@@ -79,7 +85,7 @@ export default function glitchIndexDataPlugin(context: LoadContext): Plugin {
 
 		const versions: Record<string, boolean> = {};
 		for (const [version, present] of Object.entries(rawVersions)) {
-		  versions[version] = present === true;
+		  versions[version] = present;
 		  versionSet.add(version);
 		}
 
