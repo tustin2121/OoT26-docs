@@ -1,0 +1,70 @@
+.img {
+	display: block;
+}
+
+.container {
+	position: relative;
+	width: 100%;
+	max-width: 560px;
+	aspect-ratio: 16 / 9;
+}
+
+.wrapper {
+	position: relative;
+}
+
+.sourceMark {
+	position: absolute;
+	right: 1rem;
+	top: 0.5rem;
+}
+
+.thumbnailButton {
+	position: relative;
+	display: block;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+}
+
+.thumbnail {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.playIcon {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	display: grid;
+	place-items: center;
+	width: 4rem;
+	height: 4rem;
+	border-radius: 100%;
+	background: #5865f2;
+	color: white;
+	font-size: 28px;
+	transform: translate(-50%, -50%);
+	transition: background 0.15s ease;
+}
+
+.thumbnailButton:hover .playIcon,
+.thumbnailButton:focus-visible .playIcon {
+	background: #7480ff;
+}
+
+.thumbnailButton:focus-visible {
+	outline: 3px solid var(--ifm-color-primary);
+	outline-offset: 3px;
+}
+
+.container iframe {
+	width: 100%;
+	height: 100%;
+	border: 0;
+}

@@ -31,6 +31,8 @@ export default function GlitchIndex(): ReactNode {
 			ver = ver[0]; 
 		}
 		if (typeof ver === 'undefined') return '';
+		if (ver === "true") return <><span className='glitch-maybe'>&#x2713;</span>{fn}</>;
+		if (ver === "false") return <><span className='glitch-maybe'>X</span>{fn}</>;
 		if (typeof ver === 'string') return <><span>{ver}</span>{fn}</>;
 		if (ver === true) return <><span className='glitch-yes'>&#x2713;</span>{fn}</>;
 		if (ver === false) return <><span className='glitch-no'>X</span>{fn}</>;
