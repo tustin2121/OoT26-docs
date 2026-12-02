@@ -9,3 +9,7 @@ Things to test:
 - Go through the Minor Glitches Documentation: https://discord.com/channels/1513960405364375593/1568770375783809104
 
 - Document Ragdoll Clip https://discord.com/channels/1513960405364375593/1513964864161452082/1569801261203722293  https://fixupx.com/orcinfo/status/2120166586707488983?a=vExQ8Ys5VMoekWfGV2E&s=46
+
+- Document Bad Bombs
+- Test if Chus can be used on KD
+- Test what happens if you get enough gs tokens to get an upgrade.
