@@ -262,14 +262,1255 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
 </Tabs>
 
 
+## Enemy Damage Tables
+
+<Details summary="Amos">
+```
+== Enemy_Amos, Enemy_Amos_AlwaysRespawn
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Beam, Body, Boomerang, Durability, Impulse, LargeWeapon, Shield, Shockwave, SmallWeapon, Spike, Undefined
+  normal (x1): Arrow, Bomb, Bottle, Fire, Hammer, Hookshot, SlingshotBullet, ThrustWeapon
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - None                       Bomb           Moderate     2 = 0.5 hearts   [GuardBreak, Bomb]
+  - Default                    Shockwave      Weak         2 = 0.5 hearts
+  - ClapAttack                 Body           Weak         2 = 0.5 hearts
+```
+</Details>
+
+<Details summary="Anubis">
+```
+== Enemy_Anubis
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+== Enemy_Anubis_MagicField
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 4 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Weak         4 = 1 heart   [#3962767906]
+```
+</Details>
+
+<Details summary="Baby Dodongo">
+```
+= Enemy_BabyDodongo
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - None                       Bomb           Moderate     2 = 0.5 hearts   [GuardBreak, Bomb]
+  - Default                    Body           Weak         2 = 0.5 hearts
+```
+</Details>
+
+<Details summary="Bari">
+```
+== Enemy_Bari
+
+HEALTH: 2
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 2, Giant 1, Kokiri 2, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Arrow, SlingshotBullet
+  normal (x1): Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Weak         2 = 0.5 hearts   [ElectricShock]
+  - Punch                      Body           Weak         2 = 0.5 hearts   [ElectricShock]
+  - CounterAttack              Body           Weak         2 = 0.5 hearts   [#3962767906, ElectricShock]
+```
+</Details>
+
+<Details summary="Beamos">
+```
+== Enemy_Beamos, Enemy_Beamos_For_High_Place
+
+HEALTH: 2
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 2, Giant 1, Kokiri 2, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - None                       Bomb           Moderate     2 = 0.5 hearts   [GuardBreak, ReleaseRestraint, #3962767906, Bomb]
+```
+</Details>
+
+<Details summary="Biri">
+```
+== Enemy_Biri
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Arrow, SlingshotBullet
+  normal (x1): Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Weak         2 = 0.5 hearts   [#3962767906, ElectricShock]
+  - CounterAttack              Body           Weak         2 = 0.5 hearts   [#3962767906, ElectricShock]
+```
+</Details>
+
+<Details summary="Bubbles">
+```
+== Enemy_Bubble_Blue, Enemy_Bubble_Green
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Boomerang, Shockwave
+  normal (x1): Arrow, Beam, Body, Bomb, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           None         0 = 0 hearts
+  - ChargeAttack               Body           Weak         2 = 0.5 hearts
 
 
-<Details summary="Hello">
-	World
+== Enemy_Bubble_Green_Big
+
+HEALTH: 8
+  hits needed (normal slash, damage x1): DekuStick 4, Hammer 3, Biggoron 2, BrokenGiant 8, Giant 2, Kokiri 8, Master 4
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Boomerang, Shockwave
+  normal (x1): Arrow, Beam, Body, Bomb, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 4 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           None         0 = 0 hearts   [#575954322, #2203057579]
+  - ChargeAttack               Body           Strong       4 = 1 heart   [#575954322, #2203057579]
+
+
+== Enemy_Bubble_Red
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Boomerang, Shockwave
+  normal (x1): Arrow, Beam, Body, Bomb, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Weak         1 = 0.25 hearts   [Fire]
+  - ChargeAttack               Body           Weak         2 = 0.5 hearts   [Fire]
+
+
+== Enemy_Bubble_White
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Boomerang, Shockwave
+  normal (x1): Arrow, Beam, Body, Bomb, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Weak         1 = 0.25 hearts
+  - ChargeAttack               Body           Weak         2 = 0.5 hearts
+```
+</Details>
+
+<Details summary="Crazy Floor Tile">
+```
+== Enemy_CrazyFloorTile
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Weak         2 = 0.5 hearts   [#3962767906]
+  - Punch                      Body           Weak         2 = 0.5 hearts   [#3962767906]
+
+```
+</Details>
+
+<Details summary="Dead Hand">
+```
+== Enemy_DeadHand
+
+HEALTH: 18
+  hits needed (normal slash, damage x1): DekuStick 9, Hammer 6, Biggoron 5, BrokenGiant 18, Giant 5, Kokiri 18, Master 9
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Body, Boomerang, Hookshot, SlingshotBullet
+  normal (x1): Arrow, Beam, Bomb, Bottle, Durability, Fire, Hammer, Impulse, LargeWeapon, Shield, Shockwave, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 8 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Moderate     8 = 2 hearts   [ReleaseRestraint]
+
+
+== Enemy_DeadHand_Hand
+
+HEALTH: 3
+  hits needed (normal slash, damage x1): DekuStick 2, Hammer 1, Biggoron 1, BrokenGiant 3, Giant 1, Kokiri 3, Master 2
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Beam, Body, Boomerang, Durability, Hookshot, Impulse, Shockwave, SlingshotBullet, Spike
+  normal (x1): Arrow, Bomb, Bottle, Fire, Hammer, LargeWeapon, Shield, SmallWeapon, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 0 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Weak         x1   [#575954322, RestraintRideOnPlayer]
+```
+</Details>
+
+<Details summary="Dekubaba">
+```
+== Enemy_Dekubaba
+
+HEALTH: 2
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 2, Giant 1, Kokiri 2, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Beam, Durability, Electric, Gust, Ice, Impulse, Shield, Spike, Undefined, Water
+  normal (x1): Arrow, Body, Bomb, Boomerang, Bottle, Fire, Hammer, Hookshot, LargeWeapon, Shockwave, SlingshotBullet, SmallWeapon, ThrustWeapon
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Weak         2 = 0.5 hearts
+
+
+== Enemy_Dekubaba_Withered
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Arrow, Beam, Durability, Electric, Gust, Ice, Impulse, Shield, Spike, ThrustWeapon, Undefined, Water
+  normal (x1): Body, Bomb, Boomerang, Bottle, Fire, Hammer, Hookshot, LargeWeapon, Shockwave, SlingshotBullet, SmallWeapon
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Weak         2 = 0.5 hearts
+
+```
+</Details>
+
+<Details summary="Dinolfos">
+```
+== Enemy_Dinolfos
+
+HEALTH: 18
+  hits needed (normal slash, damage x1): DekuStick 9, Hammer 6, Biggoron 5, BrokenGiant 18, Giant 5, Kokiri 18, Master 9
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Boomerang, Hookshot
+  normal (x1): Arrow, Beam, Body, Bomb, Bottle, Durability, Fire, Hammer, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Weak         2 = 0.5 hearts
+  - #3047349262                Body           Strong       4 = 1 heart   [GuardBreakStrong]
+  - ChargeAttack               Body           Strong       4 = 1 heart   [GuardBreakStrong]
+
+```
+</Details>
+
+<Details summary="Dodongo">
+```
+== Enemy_Dodongo
+
+HEALTH: 6
+  hits needed (normal slash, damage x1): DekuStick 3, Hammer 2, Biggoron 2, BrokenGiant 6, Giant 2, Kokiri 6, Master 3
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - None                       Bomb           Moderate     2 = 0.5 hearts   [GuardBreak, Bomb]
+  - Default                    Body           Moderate     2 = 0.5 hearts
+  - #4168386002                Fire           Strong       2 = 0.5 hearts   [#575954322, #3962767906, #2203057579, Fire]
+
+```
+</Details>
+
+<Details summary="Floormaster">
+```
+== Enemy_Floormaster, Enemy_Floormaster_Truth
+
+HEALTH: 4
+  hits needed (normal slash, damage x1): DekuStick 2, Hammer 2, Biggoron 1, BrokenGiant 4, Giant 1, Kokiri 4, Master 2
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Boomerang, Hookshot
+  normal (x1): Arrow, Beam, Body, Bomb, Bottle, Durability, Fire, Hammer, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 4 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Punch                      Body           Smash        4 = 1 heart
+
+
+== Enemy_Floormaster_Little, Enemy_Floormaster_Little_Truth
+
+HEALTH: 2
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 2, Giant 1, Kokiri 2, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Boomerang
+  normal (x1): Arrow, Beam, Body, Bomb, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 0 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Weak         x1   [#575954322, RestraintRideOnPlayer, #2467049082]
+
+```
+</Details>
+
+<Details summary="Flying Pot">
+```
+== Enemy_FlyingPot, Enemy_FlyingPot_IceCavern, Enemy_FlyingPot_ShadowTemple, Enemy_FlyingPot_SpiritTemple
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Weak         2 = 0.5 hearts   [#3962767906]
+
+```
+</Details>
+
+<Details summary="Freezard">
+```
+== Enemy_Freezard, Enemy_Freezard_Fixed
+
+HEALTH: 6
+  hits needed (normal slash, damage x1): DekuStick 3, Hammer 2, Biggoron 2, BrokenGiant 6, Giant 2, Kokiri 6, Master 3
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Hookshot, Spike
+  x99: Bomb
+  x99: Fire
+  x99: Hammer
+  normal (x1): Arrow, Beam, Body, Boomerang, Bottle, Durability, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Weak         2 = 0.5 hearts   [#575954322, #509344661, Frozen]
+  - Punch                      Body           Moderate     1 = 0.25 hearts
+
+```
+</Details>
+
+<Details summary="Gibdo">
+```
+== Enemy_Gibdo
+
+HEALTH: 12
+  hits needed (normal slash, damage x1): DekuStick 6, Hammer 4, Biggoron 3, BrokenGiant 12, Giant 3, Kokiri 12, Master 6
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Hookshot, Impulse, Undefined
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Electric, Fire, Gust, Hammer, Ice, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Water
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 0 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Punch                      Body           None         x1   [SleepParalysis]
+  - Default                    Body           None         x1   [#575954322, RestraintRideOnEnemy]
+  - Kick                       Body           None         x1   [#575954322, RestraintRideOnEnemy]
+
+```
+</Details>
+
+<Details summary="Gohma Larva">
+```
+== Enemy_Gohma_Egg
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Weak         2 = 0.5 hearts
+
+
+== Enemy_Gohma_Larva
+
+HEALTH: 2
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 2, Giant 1, Kokiri 2, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Electric, Fire, Gust, Hammer, Hookshot, Ice, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined, Water
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - ChargeAttack               Body           Weak         2 = 0.5 hearts
+
+```
+</Details>
+
+<Details summary="Guay">
+```
+== Enemy_Guay, Enemy_Guay_Boss, Enemy_Guay_Fixed, Enemy_Guay_Flock
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Weak         2 = 0.5 hearts
+
+```
+</Details>
+
+<Details summary="Iron Knuckle">
+```
+== Enemy_IronKnuckle_Black, Enemy_IronKnuckle_Silver, Enemy_IronKnuckle_White
+
+HEALTH: 34
+  hits needed (normal slash, damage x1): DekuStick 17, Hammer 12, Biggoron 9, BrokenGiant 34, Giant 9, Kokiri 34, Master 17
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Hookshot
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 12 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    LargeWeapon    Strong       12 = 3 hearts   [GuardBreakStrong]
+
+```
+</Details>
+
+<Details summary="Keese">
+```
+== Enemy_Keese, Enemy_Keese_Fire, Enemy_Keese_Ice, Enemy_Keese_Truth
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  x3: Arrow
+  normal (x1): Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Weak         2 = 0.5 hearts
+  - #2375145902                Body           Weak         2 = 0.5 hearts   [Fire]
+  - #487983361                 Body           Weak         2 = 0.5 hearts   [Frozen]
+  - #4168386002                Body           None         0 = 0 hearts   [Fire]
+  - #3218835648                Body           None         0 = 0 hearts   [Frozen]
+
+```
+</Details>
+
+<Details summary="Leever">
+```
+== Enemy_Leever, Enemy_Leever_Fixed
+
+HEALTH: 2
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 2, Giant 1, Kokiri 2, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Boomerang, Hookshot
+  normal (x1): Arrow, Beam, Body, Bomb, Bottle, Durability, Fire, Hammer, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Weak         2 = 0.5 hearts
+
+
+== Enemy_Leever_Big
+
+HEALTH: 8
+  hits needed (normal slash, damage x1): DekuStick 4, Hammer 3, Biggoron 2, BrokenGiant 8, Giant 2, Kokiri 8, Master 4
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Boomerang, Hookshot
+  normal (x1): Arrow, Beam, Body, Bomb, Bottle, Durability, Fire, Hammer, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 4 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Strong       4 = 1 heart
+
+```
+</Details>
+
+<Details summary="Like Like">
+```
+== Enemy_LikeLike
+
+HEALTH: 12
+  hits needed (normal slash, damage x1): DekuStick 6, Hammer 4, Biggoron 3, BrokenGiant 12, Giant 3, Kokiri 12, Master 6
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Boomerang, Hookshot
+  normal (x1): Arrow, Beam, Body, Bomb, Bottle, Durability, Fire, Hammer, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Weak         0 = 0 hearts   [RestraintRideOnEnemy, #575954322, #3962767906, #3040948153]
+  - Kick                       Body           Strong       0 = 0 hearts   [#575954322, #2203057579]
+
+```
+</Details>
+
+<Details summary="Lizalfos">
+```
+== Enemy_Lizalfos
+
+HEALTH: 9
+  hits needed (normal slash, damage x1): DekuStick 5, Hammer 3, Biggoron 3, BrokenGiant 9, Giant 3, Kokiri 9, Master 5
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Boomerang, Hookshot
+  normal (x1): Arrow, Beam, Body, Bomb, Bottle, Durability, Fire, Hammer, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    SmallWeapon    Moderate     2 = 0.5 hearts   [Sharp]
+
+```
+</Details>
+
+<Details summary="Moblin">
+```
+== Enemy_Moblin
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Hookshot
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - #2903538376                Body           Smash        2 = 0.5 hearts   [#575954322, #2203057579]
+  - Punch                      Body           Smash        2 = 0.5 hearts   [#2203057579]
+  - #2628021117                Body           Moderate     2 = 0.5 hearts
+
+
+== Enemy_Moblin_Club
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Hookshot
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 4 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Smash        4 = 1 heart   [#575954322, #2203057579]
+  - Punch                      Body           Smash        2 = 0.5 hearts   [#2203057579]
+  - Kick                       Body           Smash        4 = 1 heart   [#575954322, #2203057579]
+
+
+== Enemy_MoblinClub_ShockWave
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 4 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Shockwave      Smash        4 = 1 heart   [#575954322, #3962767906, #2203057579]
+
+```
+</Details>
+
+<Details summary="Octorok">
+```
+== Enemy_Octorok
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 1 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Strong       1 = 0.25 hearts   [#575954322, #2203057579]
+
+```
+</Details>
+
+<Details summary="Peahat">
+```
+== Enemy_Peahat, Enemy_Peahat_AircraftCarrier
+
+HEALTH: 6
+  hits needed (normal slash, damage x1): DekuStick 3, Hammer 2, Biggoron 2, BrokenGiant 6, Giant 2, Kokiri 6, Master 3
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Boomerang
+  normal (x1): Arrow, Beam, Body, Bomb, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+  special: IsHeadshotOnlyDamage
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 4 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Strong       4 = 1 heart   [GuardBreakStrong, #3962767906]
+  - Kick                       Body           Strong       4 = 1 heart   [#575954322, #3962767906, #2203057579]
+  - Tail                       Body           Strong       4 = 1 heart   [#575954322, #3962767906, #2203057579]
+
+
+== Enemy_Peahat_Larva, Enemy_Peahat_Larva_Independent
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Weak         2 = 0.5 hearts   [#3962767906]
+
+```
+</Details>
+
+<Details summary="Poe">
+```
+== Enemy_Poe, Enemy_Poe_Base, Enemy_Poe_Flat, Enemy_Poe_Sharp
+
+HEALTH: 3
+  hits needed (normal slash, damage x1): DekuStick 2, Hammer 1, Biggoron 1, BrokenGiant 3, Giant 1, Kokiri 3, Master 2
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no; its spirit (Obj_Spirit_Poe*) can be caught after it is defeated
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - #2293211245                Body           Weak         2 = 0.5 hearts   [#3962767906]
+
+
+== Enemy_Poe_Big, Enemy_Poe_Hyrule
+
+HEALTH: 4
+  hits needed (normal slash, damage x1): DekuStick 2, Hammer 2, Biggoron 1, BrokenGiant 4, Giant 1, Kokiri 4, Master 2
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no; its spirit (Obj_Spirit_Poe*) can be caught after it is defeated
+
+```
+</Details>
+
+<Details summary="Poe Sisters">
+```
+== Enemy_Poe_SistersBase, Enemy_Poe_Amy, Enemy_Poe_Beth, Enemy_Poe_Joelle
+
+HEALTH: 12
+  hits needed (normal slash, damage x1): DekuStick 6, Hammer 4, Biggoron 3, BrokenGiant 12, Giant 3, Kokiri 12, Master 6
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no; its spirit (Obj_Spirit_Poe*) can be caught after it is defeated
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - #2293211245                Body           Weak         2 = 0.5 hearts   [#3962767906]
+  - ChargeAttack               Body           Weak         2 = 0.5 hearts   [#3962767906]
+
+```
+</Details>
+
+<Details summary="ReDead">
+```
+== Enemy_ReDead, Enemy_ReDead_AlwaysRespawn
+
+HEALTH: 12
+  hits needed (normal slash, damage x1): DekuStick 6, Hammer 4, Biggoron 3, BrokenGiant 12, Giant 3, Kokiri 12, Master 6
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Hookshot, Impulse, Undefined
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Electric, Fire, Gust, Hammer, Ice, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Water
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 0 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Punch                      Body           None         x1   [SleepParalysis]
+  - Default                    Body           None         x1   [#575954322, RestraintRideOnEnemy]
+  - Kick                       Body           None         x1   [#575954322, RestraintRideOnEnemy]
+
+
+== Enemy_ReDead_ClimaxOnly
+
+HEALTH: 4
+  hits needed (normal slash, damage x1): DekuStick 2, Hammer 2, Biggoron 1, BrokenGiant 4, Giant 1, Kokiri 4, Master 2
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Hookshot, Impulse, Undefined
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Electric, Fire, Gust, Hammer, Ice, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Water
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 0 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Punch                      Body           None         x1   [SleepParalysis]
+  - Default                    Body           None         x1   [#575954322, RestraintRideOnEnemy]
+  - Kick                       Body           None         x1   [#575954322, RestraintRideOnEnemy]
+
+```
+</Details>
+
+<Details summary="Scrubs">
+```
+== Enemy_Scrub_Business, Enemy_Scrub_Business_Seed, Enemy_Scrub_Deku, Enemy_Scrub_Deku_Brothers
+
+HEALTH: 100
+  hits needed (normal slash, damage x1): DekuStick 50, Hammer 34, Biggoron 25, BrokenGiant 100, Giant 25, Kokiri 100, Master 50
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Electric, Gust, Ice, Water
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+
+== Enemy_Scrub_Mad
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+```
+</Details>
+
+<Details summary="Shabom">
+```
+== Enemy_Shabom, Enemy_Shabom_AlwaysRespawn, Enemy_Shabom_BigOctoChild
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): SlingshotBullet
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 1 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Moderate     1 = 0.25 hearts   [#3962767906]
+
+```
+</Details>
+
+<Details summary="Shell Blade">
+```
+== Enemy_ShellBlade
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 4 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Moderate     4 = 1 heart
+  - Kick                       Body           Moderate     4 = 1 heart
+
+```
+</Details>
+
+<Details summary="Skull Kid">
+```
+== Enemy_SkullKid
+
+HEALTH: 10
+  hits needed (normal slash, damage x1): DekuStick 5, Hammer 4, Biggoron 3, BrokenGiant 10, Giant 3, Kokiri 10, Master 5
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+```
+</Details>
+
+<Details summary="Skulltula">
+```
+== Enemy_Skulltula, Enemy_Skulltula_Truth
+
+HEALTH: 2
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 2, Giant 1, Kokiri 2, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Boomerang, Hookshot, Shockwave
+  normal (x1): Arrow, Beam, Body, Bomb, Bottle, Durability, Fire, Hammer, Impulse, LargeWeapon, Shield, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Strong       2 = 0.5 hearts   [GuardBreakStrong]
+  - CounterAttack              Body           Strong       2 = 0.5 hearts   [GuardBreakStrong]
+  - ChargeAttack               Body           Strong       2 = 0.5 hearts   [GuardBreakStrong]
+
+
+== Enemy_Skulltula_Gold, Enemy_Skullwalltula
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Moderate     2 = 0.5 hearts
+
+```
+</Details>
+
+<Details summary="Spike">
+```
+== Enemy_Spike
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Moderate     2 = 0.5 hearts   [#3962767906]
+
+```
+</Details>
+
+<Details summary="Stalchild">
+```
+== Enemy_Stalchild
+
+HEALTH: 2
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 2, Giant 1, Kokiri 2, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Boomerang, Hookshot
+  normal (x1): Arrow, Beam, Body, Bomb, Bottle, Durability, Fire, Hammer, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Punch                      Body           Weak         2 = 0.5 hearts
+  - SubPunch                   Body           Weak         2 = 0.5 hearts
+  - CounterAttack              Body           Weak         2 = 0.5 hearts
+
+
+== Enemy_Stalchild_Big
+
+HEALTH: 9
+  hits needed (normal slash, damage x1): DekuStick 5, Hammer 3, Biggoron 3, BrokenGiant 9, Giant 3, Kokiri 9, Master 5
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Boomerang, Hookshot
+  normal (x1): Arrow, Beam, Body, Bomb, Bottle, Durability, Fire, Hammer, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 4 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Punch                      Body           Weak         4 = 1 heart
+  - CounterAttack              Body           Weak         4 = 1 heart
+
+```
+</Details>
+
+<Details summary="Stalfos">
+```
+== Enemy_Stalfos, Enemy_Stalfos_AlwaysRespawn, Enemy_Stalfos_ForChild
+
+HEALTH: 18
+  hits needed (normal slash, damage x1): DekuStick 9, Hammer 6, Biggoron 5, BrokenGiant 18, Giant 5, Kokiri 18, Master 9
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Boomerang, Hookshot
+  normal (x1): Arrow, Beam, Body, Bomb, Bottle, Durability, Fire, Hammer, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - #3047349262                SmallWeapon    Strong       8 = 2 hearts   [GuardBreakStrong]
+  - #2834572380                SmallWeapon    Moderate     4 = 1 heart
+  - #3981233902                SmallWeapon    Moderate     4 = 1 heart   [ComboStart]
+  - #2293211245                SmallWeapon    Moderate     4 = 1 heart   [ComboContinue, #415778361]
+  - #4178266936                SmallWeapon    Strong       8 = 2 hearts   [ComboFinish, GuardBreakStrong]
+  - Kick                       SmallWeapon    Strong       8 = 2 hearts   [GuardBreakStrong]
+
+
+== Enemy_Stalfos_Weak
+
+HEALTH: 18
+  hits needed (normal slash, damage x1): DekuStick 9, Hammer 6, Biggoron 5, BrokenGiant 18, Giant 5, Kokiri 18, Master 9
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Boomerang, Hookshot
+  normal (x1): Arrow, Beam, Body, Bomb, Bottle, Durability, Fire, Hammer, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 1 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - #3047349262                SmallWeapon    Strong       4 = 1 heart   [GuardBreakStrong]
+  - #2834572380                SmallWeapon    Moderate     2 = 0.5 hearts
+  - #3981233902                SmallWeapon    Moderate     2 = 0.5 hearts   [ComboStart]
+  - #2293211245                SmallWeapon    Moderate     2 = 0.5 hearts   [ComboContinue, #415778361]
+  - #4178266936                SmallWeapon    Strong       4 = 1 heart   [ComboFinish, GuardBreakStrong]
+  - Kick                       SmallWeapon    Strong       4 = 1 heart   [GuardBreakStrong]
+
+```
+</Details>
+
+<Details summary="Stinger">
+```
+== Enemy_Stinger, Enemy_Stinger_UnderWater 
+
+HEALTH: 2
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 2, Giant 1, Kokiri 2, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Boomerang
+  normal (x1): Arrow, Beam, Body, Bomb, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Weak         2 = 0.5 hearts
+
+```
+</Details>
+
+<Details summary="Tailpasaran">
+```
+== Enemy_Tailpasaran
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): SlingshotBullet
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Weak         2 = 0.5 hearts   [#3962767906, ElectricShock]
+  - Punch                      Body           Weak         2 = 0.5 hearts   [#3962767906, ElectricShock]
+
+```
+</Details>
+
+<Details summary="Tektite">
+```
+== Enemy_Tektite_Blue
+
+HEALTH: 3
+  hits needed (normal slash, damage x1): DekuStick 2, Hammer 1, Biggoron 1, BrokenGiant 3, Giant 1, Kokiri 3, Master 2
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Boomerang, Hookshot
+  normal (x1): Arrow, Beam, Body, Bomb, Bottle, Durability, Fire, Hammer, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Weak         2 = 0.5 hearts
+
+
+== Enemy_Tektite_Red
+
+HEALTH: 2
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 2, Giant 1, Kokiri 2, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Boomerang, Hookshot
+  normal (x1): Arrow, Beam, Body, Bomb, Bottle, Durability, Fire, Hammer, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Weak         2 = 0.5 hearts
+
+```
+</Details>
+
+<Details summary="Jabu Tentacles">
+```
+== Enemy_Tentacle_Red
+
+HEALTH: 3
+  hits needed (normal slash, damage x1): DekuStick 2, Hammer 1, Biggoron 1, BrokenGiant 3, Giant 1, Kokiri 3, Master 2
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Arrow, Beam, Durability, Fire, Hammer, Hookshot, Impulse, Shield, Shockwave, SlingshotBullet, Spike, ThrustWeapon, Undefined
+  normal (x1): Body, Bomb, Boomerang, Bottle, LargeWeapon, SmallWeapon
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - ChargeAttack               Body           Strong       2 = 0.5 hearts   [#575954322, #2203057579, ElectricShock]
+  - CounterAttack              Body           Weak         2 = 0.5 hearts   [ElectricShock]
+  - Default                    Body           Weak         2 = 0.5 hearts   [ElectricShock]
+
+
+== Enemy_Tentacle_Blue
+
+HEALTH: 4
+  hits needed (normal slash, damage x1): DekuStick 2, Hammer 2, Biggoron 1, BrokenGiant 4, Giant 1, Kokiri 4, Master 2
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Arrow, Beam, Durability, Fire, Hammer, Hookshot, Impulse, Shield, Shockwave, SlingshotBullet, Spike, ThrustWeapon, Undefined
+  normal (x1): Body, Bomb, Boomerang, Bottle, LargeWeapon, SmallWeapon
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - ChargeAttack               Body           Strong       2 = 0.5 hearts   [#575954322, #2203057579, ElectricShock]
+  - CounterAttack              Body           Weak         2 = 0.5 hearts   [ElectricShock]
+  - Default                    Body           Weak         2 = 0.5 hearts   [ElectricShock]
+
+
+== Enemy_Tentacle_Green
+
+HEALTH: 5
+  hits needed (normal slash, damage x1): DekuStick 3, Hammer 2, Biggoron 2, BrokenGiant 5, Giant 2, Kokiri 5, Master 3
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Arrow, Beam, Durability, Fire, Hammer, Hookshot, Impulse, Shield, Shockwave, SlingshotBullet, Spike, ThrustWeapon, Undefined
+  normal (x1): Body, Bomb, Boomerang, Bottle, LargeWeapon, SmallWeapon
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - ChargeAttack               Body           Strong       2 = 0.5 hearts   [#575954322, #2203057579, ElectricShock]
+  - CounterAttack              Body           Weak         2 = 0.5 hearts   [ElectricShock]
+  - Default                    Body           Weak         2 = 0.5 hearts   [ElectricShock]
+
+```
+</Details>
+
+<Details summary="Torch Slug">
+```
+== Enemy_TorchSlug
+
+HEALTH: 8
+  hits needed (normal slash, damage x1): DekuStick 4, Hammer 3, Biggoron 2, BrokenGiant 8, Giant 2, Kokiri 8, Master 4
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Boomerang, Hookshot, SlingshotBullet
+  x100: Hammer
+  normal (x1): Arrow, Beam, Body, Bomb, Bottle, Durability, Fire, Impulse, LargeWeapon, Shield, Shockwave, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 4 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Punch                      Body           Weak         4 = 1 heart   [Fire]
+  - Default                    Body           Weak         0 = 0 hearts   [Fire]
+
+```
+</Details>
+
+<Details summary="Tricky Door">
+```
+== Enemy_TrickyDoor, Enemy_TrickyDoor_SpiritTemple
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Arrow, Beam, Body, Boomerang, Durability, Fire, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+  normal (x1): Bomb, Bottle, Hammer
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Strong       2 = 0.5 hearts   [#575954322, #3962767906, #2203057579]
+
+```
+</Details>
+
+<Details summary="Wallmaster">
+```
+== Enemy_Wallmaster
+
+HEALTH: 4
+  hits needed (normal slash, damage x1): DekuStick 2, Hammer 2, Biggoron 1, BrokenGiant 4, Giant 1, Kokiri 4, Master 2
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Boomerang, Hookshot
+  normal (x1): Arrow, Beam, Body, Bomb, Bottle, Durability, Fire, Hammer, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 0 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Liftable                   Body           Weak         x1   [#575954322, RestraintRideOnEnemy]
+
+```
+</Details>
+
+<Details summary="Wolfos">
+```
+== Enemy_Wolfos
+
+HEALTH: 9
+  hits needed (normal slash, damage x1): DekuStick 5, Hammer 3, Biggoron 3, BrokenGiant 9, Giant 3, Kokiri 9, Master 5
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Boomerang, Hookshot
+  normal (x1): Arrow, Beam, Body, Bomb, Bottle, Durability, Fire, Hammer, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Punch                      Body           Moderate     2 = 0.5 hearts   [ComboStart, Sweep]
+  - SubPunch                   Body           Moderate     2 = 0.5 hearts   [ComboFinish, Sweep, #415778361]
+
+
+== Enemy_Wolfos_White
+
+HEALTH: 18
+  hits needed (normal slash, damage x1): DekuStick 9, Hammer 6, Biggoron 5, BrokenGiant 18, Giant 5, Kokiri 18, Master 9
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Boomerang, Hookshot
+  normal (x1): Arrow, Beam, Body, Bomb, Bottle, Durability, Fire, Hammer, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 4 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Punch                      Body           None         4 = 1 heart   [ComboStart, Sweep, Frozen]
+  - SubPunch                   Body           Weak         4 = 1 heart   [ComboFinish, Sweep, #3335525470, Frozen]
+
+```
 </Details>
 
 
-TODO
 
 {/* https://discord.com/channels/1513960405364375593/1513964350652809467/1573385245669986455 */}
 {/* https://discord.com/channels/1513960405364375593/1513964350652809467/1568575471300518071 */}

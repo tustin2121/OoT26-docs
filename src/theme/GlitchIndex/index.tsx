@@ -18,44 +18,54 @@ export default function GlitchIndex(): ReactNode {
 	const data = globalData['glitch-index-data']?.default as
 		| GlitchIndexData
 		| undefined;
-
+	
 	if (!data) return null;
-
+	
+	const footnotes:string[] = [];
 	const {glitches, versions} = data;
 	function mark(ver:boolean|string) {
+		let fn = null;
+		if (Array.isArray(ver)) { 
+			footnotes.push(ver[1]);
+			fn = <sup>{footnotes.length}</sup>;
+			ver = ver[0]; 
+		}
 		if (typeof ver === 'undefined') return '';
-		if (typeof ver === 'string') return ver;
-		if (ver === true) return <span className='glitch-yes'>&#x2713;</span>;
-		if (ver === false) return <span className='glitch-no'>X</span>;
+		if (typeof ver === 'string') return <><span>{ver}</span>{fn}</>;
+		if (ver === true) return <><span className='glitch-yes'>&#x2713;</span>{fn}</>;
+		if (ver === false) return <><span className='glitch-no'>X</span>{fn}</>;
 		return '';
 	}
 
 	return (
-		<table>
-			<thead>
-				<tr>
-					<th>Glitch</th>
-					{versions.map((version) => (
-						<th key={version} style={{textAlign: 'center'}}>
-							v{version}
-						</th>
-					))}
-				</tr>
-			</thead>
-			<tbody>
-				{glitches.map((glitch) => (
-					<tr key={glitch.permalink}>
-						<td>
-							<Link to={glitch.permalink}>{glitch.title}</Link>
-						</td>
+		<>
+			<table>
+				<thead>
+					<tr>
+						<th>Glitch</th>
 						{versions.map((version) => (
-							<td key={version} style={{textAlign: 'center'}}>
-								{mark(glitch.versions[version])}
-							</td>
+							<th key={version} style={{textAlign: 'center'}}>
+								v{version}
+							</th>
 						))}
 					</tr>
-				))}
-			</tbody>
-		</table>
+				</thead>
+				<tbody>
+					{glitches.map((glitch) => (
+						<tr key={glitch.permalink}>
+							<td>
+								<Link to={glitch.permalink}>{glitch.title}</Link>
+							</td>
+							{versions.map((version) => (
+								<td key={version} style={{textAlign: 'center'}}>
+									{mark(glitch.versions[version])}
+								</td>
+							))}
+						</tr>
+					))}
+				</tbody>
+			</table>
+			{(footnotes.length)?<ol>{footnotes.map(x=><li>{x}</li>)}</ol>:null}
+		</>
 	);
 }

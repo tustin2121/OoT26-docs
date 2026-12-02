@@ -6,7 +6,7 @@ import YAML from 'yamljs';
 interface GlitchEntry {
   title: string;
   permalink: string;
-  versions: Record<string, boolean>;
+  versions: Record<string, boolean|string|[boolean, string]>;
 }
 
 interface GlitchIndexData {
@@ -49,65 +49,41 @@ function extractTitle(content: string, fallback: string): string {
 }
 
 export default function glitchIndexDataPlugin(context: LoadContext): Plugin {
-  return {
-	name: 'glitch-index-data',
-	
-	async loadContent() {
+  	return {
+		name: 'glitch-index-data',
 		
-	},
-	
-	async contentLoaded({actions}) {
-	  const directory = PATH.join(context.siteDir, 'docs', 'glitches');
-	  const files = await getMdxFiles(directory);
-	  const glitches: GlitchEntry[] = [];
-	  const versionSet = new Set<string>();
-
-	  await Promise.all(files.map(async (file) => {
-		const source = await FS.readFile(file, 'utf8');
-		const {frontMatter, content} = parseFrontMatter(source);
+		// async loadContent() {
+		// },
 		
-		
-		
-		
-		
-		
+		async contentLoaded({actions}) {
+			const directory = PATH.join(context.siteDir, 'docs', 'glitches');
+			const files = await getMdxFiles(directory);
+			const glitches: GlitchEntry[] = [];
+			const versionSet = new Set<string>();
 
-		const relative = PATH.relative(directory, file).replace(/\\/g, '/');
-		const relativeWithoutExtension = relative.replace(/\.mdx?$/, '');
-		if (/^(?:.*\/)?index$/.test(relativeWithoutExtension)) {
-		  return;
-		}
+			await Promise.all(files.map(async (file) => {
+				const path = PATH.posix.normalize(PATH.relative(directory, PATH.normalize(file)));
+				if (!path.endsWith('.mdx')) return;
+				
+				const source = await FS.readFile(file, 'utf8');
+				const { frontMatter, content } = parseFrontMatter(source);
+				
+				if (!frontMatter['versions']) return;
+				if (typeof frontMatter['versions'] !== 'object') return;
+				
+				glitches.push({
+					title: frontMatter.title as string ?? extractTitle(content, PATH.basename(path, '.mdx')),
+					permalink: `/glitches/${path.slice(0, -4)}`,
+					versions: frontMatter.versions as any,
+				});
+			}));
 
-		const rawVersions = frontMatter.versions;
-		if (!rawVersions || typeof rawVersions !== 'object' || Array.isArray(rawVersions)) {
-		  return;
-		}
+			glitches.sort((a, b) => a.title.localeCompare(b.title, undefined, {sensitivity: 'base'}));
+			const versions = [...versionSet].sort((a, b) =>
+				a.localeCompare(b, undefined, {numeric: true, sensitivity: 'base'}),
+			);
 
-		const versions: Record<string, boolean> = {};
-		for (const [version, present] of Object.entries(rawVersions)) {
-		  versions[version] = present;
-		  versionSet.add(version);
-		}
-
-		const route = relativeWithoutExtension;
-		const fallbackTitle = PATH.basename(relativeWithoutExtension);
-		const frontmatterTitle = typeof frontMatter.title === 'string'
-		  ? frontMatter.title
-		  : undefined;
-
-		glitches.push({
-		  title: frontmatterTitle || extractTitle(content, fallbackTitle),
-		  permalink: `/glitches/${route}`,
-		  versions,
-		});
-	  }));
-
-	  glitches.sort((a, b) => a.title.localeCompare(b.title, undefined, {sensitivity: 'base'}));
-	  const versions = [...versionSet].sort((a, b) =>
-		a.localeCompare(b, undefined, {numeric: true, sensitivity: 'base'}),
-	  );
-
-	  actions.setGlobalData({glitches, versions});
-	},
-  };
+			actions.setGlobalData({glitches, versions});
+		},
+	};
 }

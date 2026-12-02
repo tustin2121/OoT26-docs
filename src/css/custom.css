@@ -65,11 +65,17 @@ img.center {
 [data-theme='light'] .glitch-yes { color: black;}
 [data-theme='light'] .glitch-no  { color: #9dd3ff;}
 
-h2:has(+ .tabs-container ul.tabs) {
+h1 {
+	/* text-align: center; */
+}
+
+/* h2:has(+ .tabs-container ul.tabs) { */
+h2 {
 	position: relative;
 	padding-left: 0.5em;
 }
-h2:has(+ .tabs-container ul.tabs)::before {
+/* h2:has(+ .tabs-container ul.tabs)::before { */
+h2::before {
 	content: '';
 	position: absolute;
 	top: -6px; left: -6px; bottom: -0.3em; right: 40%;
@@ -94,4 +100,8 @@ h2 + .tabs-container .tabs__item {
 }
 h2 + .tabs-container .tabs__item:hover {
 	background-color: var(--ifm-hover-overlay);
+}
+
+pre {
+	white-space: break-spaces;
 }
