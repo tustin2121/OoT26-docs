@@ -71,17 +71,24 @@ export default function glitchIndexDataPlugin(context: LoadContext): Plugin {
 				if (!frontMatter['versions']) return;
 				if (typeof frontMatter['versions'] !== 'object') return;
 				
+				for (const v of Object.keys(frontMatter.versions)) {
+					versionSet.add(v);
+				}
+				
 				glitches.push({
 					title: frontMatter.title as string ?? extractTitle(content, PATH.basename(path, '.mdx')),
 					permalink: `/glitches/${path.slice(0, -4)}`,
 					versions: frontMatter.versions as any,
 				});
 			}));
+			
+			// console.log(glitches);
 
 			glitches.sort((a, b) => a.title.localeCompare(b.title, undefined, {sensitivity: 'base'}));
 			const versions = [...versionSet].sort((a, b) =>
 				a.localeCompare(b, undefined, {numeric: true, sensitivity: 'base'}),
 			);
+			// console.log(versions);
 
 			actions.setGlobalData({glitches, versions});
 		},
