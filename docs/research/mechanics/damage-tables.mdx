@@ -1251,8 +1251,15 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
   attack                       type           knock        damage
   - Default                    Body           Weak         2 = 0.5 hearts   [#575954322, #509344661, Frozen]
   - Punch                      Body           Moderate     1 = 0.25 hearts
-
 ```
+:::note
+Freezards have special code behavior that changes these values. 
+- Fire and Light Arrows will kill instantly (x99 dmg), while Ice and Normal arrows will do 0 damage.
+- With a `LargeSword`, a 1 dmg hit will be reduced to 0.
+- A 2 dmg hit will be reduced to 0 if it is a jump attack or charged spin attack.
+- Friendly fire does no damage.
+:::
+
 </EnemyTable>
 
 <EnemyTable name="Gibdo">
