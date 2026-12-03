@@ -1,14 +1,34 @@
 ---
 ---
+import { createSlugger } from '@docusaurus/utils/lib/slugger';
 import Details from '@theme/Details';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import { useState } from 'react';
+
+export const pushHeading = (name, level)=>{
+	// const [slug] = useState(createSlugger())
+	const slug = createSlugger();
+	const id = slug.slug(name);
+	toc.push({ value: name, id, level });
+	return id;
+};
+
+export const EnemyTable = ({ children, name })=>{ 
+	const id = pushHeading(name, 3);
+	return <Details summary={<summary id={id}>{name}</summary>}>{children}</Details>;
+};
+export const Heading = ({ title })=>{
+	// Have to use custom heading tags because the markdown tags get processed before any react tags, screwing up the table of contents.
+	pushHeading(title, 2);
+	return <h2>{title}</h2>
+};
 
 # Damage Tables
 
 The following detailed damage tables were copied from the game files as read by [Oussama's Save Editor](/research#save-editor) tool. If two enemies had the same stats, they were listed under the same table.
 
-## Item Damage
+<Heading title="Item Damage"/>
 
 <Tabs>
 <TabItem value="summary" label="Summary" default>
@@ -264,9 +284,576 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
 </Tabs>
 
 
-## Enemy Damage Tables
+{/* ## Boss Damage Tables */}
+<Heading title="Boss Damage Tables"/>
 
-<Details summary="Amos">
+<EnemyTable name="Gohma">
+```
+== Enemy_DungeonBoss_Gohma
+
+HEALTH: 21
+  hits needed (normal slash, damage x1): DekuStick 11, Hammer 7, Biggoron 6, BrokenGiant 21, Giant 6, Kokiri 21, Master 11
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Arrow, Body, Shield, Undefined
+  normal (x1): #3085222935, #364508952, Beam, Bomb, Boomerang, Bottle, Durability, Electric, Fire, Gust, Hammer, Hookshot, Ice, Impulse, LargeWeapon, Miasma, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Water
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Punch                      Body           Strong       2 = 0.5 hearts   [GuardBreakStrong]
+  - Default                    Body           Smash        2 = 0.5 hearts   [#575954322, #2203057579]
+
+
+== Enemy_DungeonBoss_Gohma_Egg
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Weak         2 = 0.5 hearts
+
+```
+</EnemyTable>
+
+<EnemyTable name="King Dodongo">
+```
+== Enemy_DungeonBoss_Dodongo
+
+HEALTH: 24
+  hits needed (normal slash, damage x1): DekuStick 12, Hammer 8, Biggoron 6, BrokenGiant 24, Giant 6, Kokiri 24, Master 12
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Fire
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Smash        2 = 0.5 hearts   [#575954322, #3962767906, #2203057579]
+  - Punch                      Body           Moderate     2 = 0.5 hearts   [#575954322]
+  - SubPunch                   Body           Moderate     2 = 0.5 hearts   [#575954322]
+
+
+== Enemy_DungeonBoss_Dodongo_SpawnBabyDodongo
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - None                       Bomb           Moderate     2 = 0.5 hearts   [GuardBreak, Bomb]
+  - Default                    Body           Weak         2 = 0.5 hearts
+
+```
+</EnemyTable>
+
+<EnemyTable name="Barinade">
+```
+== Enemy_DungeonBoss_Barinade
+
+HEALTH: 15
+  hits needed (normal slash, damage x1): DekuStick 8, Hammer 5, Biggoron 4, BrokenGiant 15, Giant 4, Kokiri 15, Master 8
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Smash        2 = 0.5 hearts   [#2203057579, #575954322, #415778361, ElectricShock]
+  - Punch                      Body           Weak         2 = 0.5 hearts   [ElectricShock]
+
+
+== Enemy_DungeonBoss_Barinade_Jellyfish
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Arrow, SlingshotBullet
+  normal (x1): Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Strong       2 = 0.5 hearts   [#575954322, #3962767906, #2203057579, ElectricShock]
+  - CounterAttack              Body           Strong       2 = 0.5 hearts   [#575954322, #3962767906, #2203057579, ElectricShock]
+
+
+== Enemy_DungeonBoss_Barinade_Beam
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Beam           Weak         2 = 0.5 hearts   [#2467049082, #575954322, #3962767906, ElectricShock]
+
+```
+</EnemyTable>
+
+<EnemyTable name="Phantom Ganon">
+```
+== Enemy_DungeonBoss_PhantomGanon
+
+HEALTH: 42
+  hits needed (normal slash, damage x1): DekuStick 21, Hammer 14, Biggoron 11, BrokenGiant 42, Giant 11, Kokiri 42, Master 21
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 12 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - ChargeAttack               ThrustWeapon   Smash        12 = 3 hearts   [#575954322, #2203057579]
+  - Default                    Body           None         0 = 0 hearts   [#1895675770]
+
+```
+</EnemyTable>
+
+<EnemyTable name="Volvagia">
+```
+== Enemy_DungeonBoss_Volvagia
+
+HEALTH: 60
+  hits needed (normal slash, damage x1): DekuStick 30, Hammer 20, Biggoron 15, BrokenGiant 60, Giant 15, Kokiri 60, Master 30
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Body, Fire, Hookshot, Shockwave
+  normal (x1): Arrow, Beam, Bomb, Boomerang, Bottle, Durability, Hammer, Impulse, LargeWeapon, Shield, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 8 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Punch                      Body           Strong       8 = 2 hearts   [#575954322, Fire]
+  - Default                    Body           Moderate     4 = 1 heart   [#575954322, Fire]
+  - ShockWaveStrong            Body           Weak         0 = 0 hearts   [#1895675770]
+
+```
+</EnemyTable>
+
+<EnemyTable name="Morpha">
+```
+== Enemy_DungeonBoss_Morpha
+
+HEALTH: 48
+  hits needed (normal slash, damage x1): DekuStick 24, Hammer 16, Biggoron 12, BrokenGiant 48, Giant 12, Kokiri 48, Master 24
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Hookshot
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 4 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Weak         4 = 1 heart
+  - Kick                       Body           Strong       8 = 2 hearts   [#575954322, #2203057579]
+
+
+== Enemy_DungeonBoss_Morpha_Tentacle
+
+HEALTH: 100
+  hits needed (normal slash, damage x1): DekuStick 50, Hammer 34, Biggoron 25, BrokenGiant 100, Giant 25, Kokiri 100, Master 50
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 8 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Strong       8 = 2 hearts   [#575954322, #2203057579]
+  - Liftable                   Body           Weak         0 = 0 hearts   [RestraintRideOnEnemy, #575954322, #3962767906, #2203057579]
+  - SubPunch                   Body           Weak         8 = 2 hearts   [#575954322]
+  - Kick                       Body           Strong       8 = 2 hearts   [#575954322, #2203057579]
+
+```
+</EnemyTable>
+
+<EnemyTable name="Amos">
+```
+== Enemy_DungeonBoss_BongoBongo
+
+HEALTH: 56
+  hits needed (normal slash, damage x1): DekuStick 28, Hammer 19, Biggoron 14, BrokenGiant 56, Giant 14, Kokiri 56, Master 28
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Hookshot
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 12 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - ChargeAttack               Body           Strong       12 = 3 hearts   [#575954322, #2203057579, #34441066]
+
+
+== Enemy_DungeonBoss_BongoBongo_LeftHand, Enemy_DungeonBoss_BongoBongo_RightHand
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 4 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Liftable                   Body           Weak         0 = 0 hearts   [#575954322, RestraintRideOnEnemy, #2203057579]
+  - Punch                      Body           Strong       8 = 2 hearts   [#575954322, #2203057579]
+  - SubPunch                   Body           Strong       4 = 1 heart   [#575954322, #2203057579]
+  - ClapAttack                 Body           Weak         8 = 2 hearts   [#575954322, RestraintRideOnEnemy, #2203057579]
+  - ChargeAttack               Body           Strong       8 = 2 hearts   [#575954322, #2203057579]
+  - Kick                       Body           Strong       4 = 1 heart   [#575954322, #2203057579]
+
+```
+</EnemyTable>
+
+<EnemyTable name="Twinrova">
+```
+== Enemy_DungeonBoss_Kotake, Enemy_DungeonBoss_Koume 
+
+HEALTH: 12
+  hits needed (normal slash, damage x1): DekuStick 6, Hammer 4, Biggoron 3, BrokenGiant 12, Giant 3, Kokiri 12, Master 6
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Arrow, Body, Bomb, Boomerang, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+  normal (x1): Beam, Bottle
+
+CATCH IN A BOTTLE: no
+
+
+== Enemy_DungeonBoss_Twinrova
+
+HEALTH: 48
+  hits needed (normal slash, damage x1): DekuStick 24, Hammer 16, Biggoron 12, BrokenGiant 48, Giant 12, Kokiri 48, Master 24
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Hookshot
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 8 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Smash        8 = 2 hearts   [#575954322, #415778361]
+
+```
+</EnemyTable>
+
+<EnemyTable name="Ganondorf">
+```
+== Enemy_DungeonBoss_Ganondorf
+
+HEALTH: 70
+  hits needed (normal slash, damage x1): DekuStick 35, Hammer 24, Biggoron 18, BrokenGiant 70, Giant 18, Kokiri 70, Master 35
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Hookshot
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Electric, Fire, Gust, Hammer, Ice, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined, Water
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 0 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           None         x0   [#1895675770]
+
+```
+</EnemyTable>
+
+<EnemyTable name="Ganon">
+```
+== Enemy_DungeonBoss_Ganon
+
+HEALTH: 36
+  hits needed (normal slash, damage x1): DekuStick 18, Hammer 12, Biggoron 9, BrokenGiant 36, Giant 9, Kokiri 36, Master 18
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 16 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - #2293211245                LargeWeapon    Strong       12 = 3 hearts   [ComboStart, Sweep, #874780278, GuardBreakStrong]
+  - #1687949444                LargeWeapon    Smash        12 = 3 hearts   [ComboFinish, Sweep, #874780278, GuardBreakStrong, #34441066]
+  - ChargeAttack               Body           Strong       12 = 3 hearts   [#874780278, #575954322, #2203057579]
+  - #3707697595                LargeWeapon    Smash        12 = 3 hearts   [ComboFinish, Sweep, #874780278, #34441066, ComboStart, GuardBreakStrong]
+  - #2834572380                LargeWeapon    Smash        16 = 4 hearts   [ComboFinish, Sweep, #874780278, #575954322, #2203057579, #34441066]
+  - #1326010328                LargeWeapon    Smash        16 = 4 hearts   [ComboFinish, Sweep, #874780278, #575954322, #34441066, #2203057579]
+  - #4203400246                LargeWeapon    Strong       16 = 4 hearts   [ComboFinish, Sweep, #874780278, #575954322, #2203057579, #34441066]
+  - #3725431830                LargeWeapon    Strong       8 = 2 hearts   [ComboStart, Sweep, #874780278, GuardBreakStrong, #415778361]
+  - #2005662026                LargeWeapon    Strong       8 = 2 hearts   [ComboStart, Sweep, #874780278, GuardBreakStrong, #415778361]
+  - #3194441538                LargeWeapon    Strong       8 = 2 hearts   [ComboStart, Sweep, #874780278, GuardBreakStrong, #415778361]
+  - #940221870                 LargeWeapon    Strong       12 = 3 hearts   [ComboStart, Sweep, #874780278, GuardBreakStrong]
+  - #2628021117                LargeWeapon    Strong       12 = 3 hearts   [ComboStart, Sweep, #874780278, GuardBreakStrong]
+  - #2732643656                LargeWeapon    Strong       12 = 3 hearts   [ComboStart, Sweep, #874780278, #2203057579, #575954322]
+  - #4180476138                Body           None         0 = 0 hearts   [#1230022712]
+  - ShockWaveSmash             Body           None         0 = 0 hearts   [#593246970]
+  - #1243640825                LargeWeapon    Strong       8 = 2 hearts   [Sweep, #874780278, GuardBreakStrong]
+  - #3827648879                Body           Weak         16 = 4 hearts   [#874780278]
+  - #2013713855                Body           Weak         16 = 4 hearts   [#874780278]
+
+
+== Enemy_DungeonBoss_Ganon_SecondHalfBattle
+
+HEALTH: 18
+  hits needed (normal slash, damage x1): DekuStick 9, Hammer 6, Biggoron 5, BrokenGiant 18, Giant 5, Kokiri 18, Master 9
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 16 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - #2293211245                LargeWeapon    Strong       12 = 3 hearts   [ComboStart, Sweep, #874780278, GuardBreakStrong]
+  - #1687949444                LargeWeapon    Smash        12 = 3 hearts   [ComboFinish, Sweep, #874780278, GuardBreakStrong, #34441066]
+  - ChargeAttack               Body           Strong       12 = 3 hearts   [#874780278, #575954322, #2203057579]
+  - #3707697595                LargeWeapon    Smash        12 = 3 hearts   [ComboFinish, Sweep, #874780278, #34441066, ComboStart, GuardBreakStrong]
+  - #2834572380                LargeWeapon    Smash        16 = 4 hearts   [ComboFinish, Sweep, #874780278, #575954322, #2203057579, #34441066]
+  - #1326010328                LargeWeapon    Smash        16 = 4 hearts   [ComboFinish, Sweep, #874780278, #575954322, #34441066, #2203057579]
+  - #4203400246                LargeWeapon    Strong       16 = 4 hearts   [ComboFinish, Sweep, #874780278, #575954322, #2203057579, #34441066]
+  - #3725431830                LargeWeapon    Strong       8 = 2 hearts   [ComboStart, Sweep, #874780278, GuardBreakStrong, #415778361]
+  - #2005662026                LargeWeapon    Strong       8 = 2 hearts   [ComboStart, Sweep, #874780278, GuardBreakStrong, #415778361]
+  - #3194441538                LargeWeapon    Strong       8 = 2 hearts   [ComboStart, Sweep, #874780278, GuardBreakStrong, #415778361]
+  - #940221870                 LargeWeapon    Strong       12 = 3 hearts   [ComboStart, Sweep, #874780278, GuardBreakStrong]
+  - #2628021117                LargeWeapon    Strong       12 = 3 hearts   [ComboStart, Sweep, #874780278, GuardBreakStrong]
+  - #2732643656                LargeWeapon    Strong       12 = 3 hearts   [ComboStart, Sweep, #874780278, #2203057579, #575954322]
+  - #4180476138                Body           None         0 = 0 hearts   [#1230022712]
+  - ShockWaveSmash             Body           None         0 = 0 hearts   [#593246970]
+  - #1243640825                LargeWeapon    Strong       8 = 2 hearts   [Sweep, #874780278, GuardBreakStrong]
+  - #3827648879                Body           Weak         16 = 4 hearts   [#874780278]
+  - #2013713855                Body           Weak         16 = 4 hearts   [#874780278]
+
+```
+</EnemyTable>
+
+
+<Heading title="Mini-Boss Damage Tables"/>
+
+<EnemyTable name="Lizalfos">
+```
+== Enemy_MiddleBoss_Lizalfos
+
+HEALTH: 9
+  hits needed (normal slash, damage x1): DekuStick 5, Hammer 3, Biggoron 3, BrokenGiant 9, Giant 3, Kokiri 9, Master 5
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Boomerang, Hookshot
+  normal (x1): Arrow, Beam, Body, Bomb, Bottle, Durability, Fire, Hammer, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    SmallWeapon    Moderate     2 = 0.5 hearts   [Sharp]
+
+```
+</EnemyTable>
+
+<EnemyTable name="Big Octo">
+```
+== Enemy_MiddleBoss_BigOcto
+
+HEALTH: 9
+  hits needed (normal slash, damage x1): DekuStick 5, Hammer 3, Biggoron 3, BrokenGiant 9, Giant 3, Kokiri 9, Master 5
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Bomb, Boomerang, Fire, SlingshotBullet
+  normal (x1): Arrow, Beam, Body, Bottle, Durability, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Smash        2 = 0.5 hearts   [#575954322, #3962767906, #2203057579]
+  - Kick                       Body           Strong       2 = 0.5 hearts   [#575954322, #2203057579]
+
+```
+</EnemyTable>
+
+<EnemyTable name="Poe Meg">
+```
+== Enemy_MiddleBoss_Poe_Meg
+
+HEALTH: 24
+  hits needed (normal slash, damage x1): DekuStick 12, Hammer 8, Biggoron 6, BrokenGiant 24, Giant 6, Kokiri 24, Master 12
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Beam, Boomerang, Durability, Impulse, Shield, Shockwave, SlingshotBullet, Spike, ThrustWeapon, Undefined
+  normal (x1): Arrow, Body, Bomb, Bottle, Fire, Hammer, Hookshot, LargeWeapon, SmallWeapon
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - #2293211245                Body           Weak         2 = 0.5 hearts   [#3962767906]
+  - ChargeAttack               Body           Weak         2 = 0.5 hearts   [#3962767906]
+
+
+== Enemy_MiddleBoss_Poe_Meg_Dummy
+
+HEALTH: 1
+  hits needed (normal slash, damage x1): DekuStick 1, Hammer 1, Biggoron 1, BrokenGiant 1, Giant 1, Kokiri 1, Master 1
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Beam, Boomerang, Durability, Impulse, Shield, Shockwave, SlingshotBullet, Spike, ThrustWeapon, Undefined
+  normal (x1): Arrow, Body, Bomb, Bottle, Fire, Hammer, Hookshot, LargeWeapon, SmallWeapon
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - #2293211245                Body           Weak         2 = 0.5 hearts   [#3962767906]
+  - ChargeAttack               Body           Weak         2 = 0.5 hearts   [#3962767906]
+
+```
+</EnemyTable>
+
+<EnemyTable name="Flare Dancer">
+```
+== Enemy_MiddleBoss_FlareDancer
+
+HEALTH: 42
+  hits needed (normal slash, damage x1): DekuStick 21, Hammer 14, Biggoron 11, BrokenGiant 42, Giant 11, Kokiri 42, Master 21
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Fire, Hookshot
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Hammer, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Bomb           Moderate     2 = 0.5 hearts   [GuardBreak, Bomb]
+
+
+== Enemy_MiddleBoss_FlareDancer_FireBody
+
+HEALTH: 5
+  hits needed (normal slash, damage x1): DekuStick 3, Hammer 2, Biggoron 2, BrokenGiant 5, Giant 2, Kokiri 5, Master 3
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Electric, Fire, Gust, Hammer, Ice, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined, Water
+  normal (x1): Hookshot
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 4 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    Body           Smash        4 = 1 heart   [Fire]
+  - ChargeAttack               Body           Smash        4 = 1 heart   [Fire]
+
+```
+</EnemyTable>
+
+<EnemyTable name="Dark Link">
+```
+== Enemy_MiddleBoss_DarkLink
+
+HEALTH: 12
+  hits needed (normal slash, damage x1): DekuStick 6, Hammer 4, Biggoron 3, BrokenGiant 12, Giant 3, Kokiri 12, Master 6
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Hookshot, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 0 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - #3981233902                SmallWeapon    Weak         x2   [ComboStart, #1025196789]
+  - #2293211245                SmallWeapon    Weak         x2   [ComboContinue, #1025196789, #415778361]
+  - #4178266936                SmallWeapon    Strong       x2   [ComboFinish, GuardBreak, GuardBreakStrong, #415778361]
+  - #4013088601                LargeWeapon    Weak         x1   [ComboStart, #643282423, #2895157401]
+  - #3430756784                LargeWeapon    Weak         x1   [ComboContinue, #643282423, #2895157401]
+  - #3331038496                LargeWeapon    Strong       x1   [ComboFinish, #643282423, #2895157401]
+  - #3047349262                SmallWeapon    Strong       x4   [#2467049082, GuardBreakStrong, #415778361]
+  - #4273935856                LargeWeapon    Weak         x2   [#643282423, #2467049082, #2895157401]
+  - #2834572380                SmallWeapon    Strong       x2   [GuardBreak, #4015065053, PlayerChargeAttack, #2467049082, #3085962749, GuardBreakStrong, #415778361]
+  - #946338519                 SmallWeapon    Strong       x2   [GuardBreak, #4015065053, PlayerChargeAttack, #2467049082, #3085962749, #2895157401]
+  - #207275159                 LargeWeapon    Strong       x1   [#643282423, #4015065053, PlayerChargeAttack, #2467049082, #3085962749, #2895157401]
+  - #3604166984                LargeWeapon    Weak         x1   [#643282423, PlayerChargeAttack, #2467049082, #2895157401]
+  - #92891696                  LargeWeapon    Weak         x1   [#2895157401]
+  - #4180476138                LargeWeapon    Weak         x1   [#643282423, PlayerChargeAttack, #2467049082, #2895157401]
+  - #712294317                 SmallWeapon    Weak         x1   [ComboStart, #2895157401]
+  - ItemJumpAttack             SmallWeapon    Weak         x2   [#2467049082, #2895157401]
+  - ChargeAttack               Body           Weak         x1   [PlayerRolling]
+  - #1335702026                SmallWeapon    Weak         x1   [ComboStart, #2895157401, Fire]
+  - #1726199609                SmallWeapon    Weak         x2   [#2467049082, #2895157401, Fire]
+  - HammerAttack               Hammer         Weak         x1   [#2467049082, #2895157401]
+  - HammerJumpAttack           Hammer         Weak         x2   [#2467049082, #2895157401]
+  - #3436014782                LargeWeapon    Strong       x2   [#643282423, #4015065053, PlayerChargeAttack, #2467049082, #3085962749, #2895157401]
+  - HammerAttackEdge           Hammer         Weak         x1   [#2467049082, HammerEdge, #2895157401]
+  - #4173580391                Hammer         Weak         x2   [#2467049082, HammerEdge, #2895157401]
+  - Bottle                     Bottle         Weak         x1   [ComboStart, #2895157401]
+  - Default                    Body           None         x0   [RestraintRideOnPlayer]
+  - #4001586584                SmallWeapon    Smash        x2
+  - CounterAttack              Body           None         x0   [#1895675770]
+
+```
+</EnemyTable>
+
+<EnemyTable name="Gerudo Thief">
+```
+== Enemy_MiddleBoss_GerudoThief, Enemy_MiddleBoss_GerudoThief_02, Enemy_MiddleBoss_GerudoThief_03, Enemy_MiddleBoss_GerudoThief_04
+
+HEALTH: 18
+  hits needed (normal slash, damage x1): DekuStick 9, Hammer 6, Biggoron 5, BrokenGiant 18, Giant 5, Kokiri 18, Master 9
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Hookshot
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 4 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - #2293211245                SmallWeapon    Weak         4 = 1 heart
+  - #940221870                 SmallWeapon    Strong       8 = 2 hearts   [#1373067240, GuardBreakStrong]
+  - #4123181442                SmallWeapon    Weak         4 = 1 heart
+  - #1687949444                SmallWeapon    Weak         4 = 1 heart   [#415778361]
+
+```
+</EnemyTable>
+
+<EnemyTable name="Nabooru">
+```
+== Enemy_MiddleBoss_IronKnuckle_Nabooru
+
+HEALTH: 40
+  hits needed (normal slash, damage x1): DekuStick 20, Hammer 14, Biggoron 10, BrokenGiant 40, Giant 10, Kokiri 40, Master 20
+
+DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
+  immune (x0): Hookshot
+  normal (x1): Arrow, Beam, Body, Bomb, Boomerang, Bottle, Durability, Fire, Hammer, Impulse, LargeWeapon, Shield, Shockwave, SlingshotBullet, SmallWeapon, Spike, ThrustWeapon, Undefined
+
+CATCH IN A BOTTLE: no
+
+ITS ATTACKS (damage to Link = base 12 x multiplier; 4 life = 1 heart):
+  attack                       type           knock        damage
+  - Default                    LargeWeapon    Strong       12 = 3 hearts   [GuardBreakStrong]
+
+```
+</EnemyTable>
+
+
+<Heading title="Enemy Damage Tables"/>
+
+<EnemyTable name="Amos">
 ```
 == Enemy_Amos, Enemy_Amos_AlwaysRespawn
 
@@ -285,9 +872,9 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
   - Default                    Shockwave      Weak         2 = 0.5 hearts
   - ClapAttack                 Body           Weak         2 = 0.5 hearts
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Anubis">
+<EnemyTable name="Anubis">
 ```
 == Enemy_Anubis
 
@@ -307,9 +894,9 @@ ITS ATTACKS (damage to Link = base 4 x multiplier; 4 life = 1 heart):
   attack                       type           knock        damage
   - Default                    Body           Weak         4 = 1 heart   [#3962767906]
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Baby Dodongo">
+<EnemyTable name="Baby Dodongo">
 ```
 = Enemy_BabyDodongo
 
@@ -326,9 +913,9 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
   - None                       Bomb           Moderate     2 = 0.5 hearts   [GuardBreak, Bomb]
   - Default                    Body           Weak         2 = 0.5 hearts
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Bari">
+<EnemyTable name="Bari">
 ```
 == Enemy_Bari
 
@@ -347,9 +934,9 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
   - Punch                      Body           Weak         2 = 0.5 hearts   [ElectricShock]
   - CounterAttack              Body           Weak         2 = 0.5 hearts   [#3962767906, ElectricShock]
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Beamos">
+<EnemyTable name="Beamos">
 ```
 == Enemy_Beamos, Enemy_Beamos_For_High_Place
 
@@ -365,9 +952,9 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
   attack                       type           knock        damage
   - None                       Bomb           Moderate     2 = 0.5 hearts   [GuardBreak, ReleaseRestraint, #3962767906, Bomb]
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Biri">
+<EnemyTable name="Biri">
 ```
 == Enemy_Biri
 
@@ -385,9 +972,9 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
   - Default                    Body           Weak         2 = 0.5 hearts   [#3962767906, ElectricShock]
   - CounterAttack              Body           Weak         2 = 0.5 hearts   [#3962767906, ElectricShock]
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Bubbles">
+<EnemyTable name="Bubbles">
 ```
 == Enemy_Bubble_Blue, Enemy_Bubble_Green
 
@@ -456,9 +1043,9 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
   - Default                    Body           Weak         1 = 0.25 hearts
   - ChargeAttack               Body           Weak         2 = 0.5 hearts
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Crazy Floor Tile">
+<EnemyTable name="Crazy Floor Tile">
 ```
 == Enemy_CrazyFloorTile
 
@@ -476,9 +1063,9 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
   - Punch                      Body           Weak         2 = 0.5 hearts   [#3962767906]
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Dead Hand">
+<EnemyTable name="Dead Hand">
 ```
 == Enemy_DeadHand
 
@@ -511,9 +1098,9 @@ ITS ATTACKS (damage to Link = base 0 x multiplier; 4 life = 1 heart):
   attack                       type           knock        damage
   - Default                    Body           Weak         x1   [#575954322, RestraintRideOnPlayer]
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Dekubaba">
+<EnemyTable name="Dekubaba">
 ```
 == Enemy_Dekubaba
 
@@ -547,9 +1134,9 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
   - Default                    Body           Weak         2 = 0.5 hearts
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Dinolfos">
+<EnemyTable name="Dinolfos">
 ```
 == Enemy_Dinolfos
 
@@ -569,9 +1156,9 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
   - ChargeAttack               Body           Strong       4 = 1 heart   [GuardBreakStrong]
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Dodongo">
+<EnemyTable name="Dodongo">
 ```
 == Enemy_Dodongo
 
@@ -590,9 +1177,9 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
   - #4168386002                Fire           Strong       2 = 0.5 hearts   [#575954322, #3962767906, #2203057579, Fire]
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Floormaster">
+<EnemyTable name="Floormaster">
 ```
 == Enemy_Floormaster, Enemy_Floormaster_Truth
 
@@ -626,9 +1213,9 @@ ITS ATTACKS (damage to Link = base 0 x multiplier; 4 life = 1 heart):
   - Default                    Body           Weak         x1   [#575954322, RestraintRideOnPlayer, #2467049082]
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Flying Pot">
+<EnemyTable name="Flying Pot">
 ```
 == Enemy_FlyingPot, Enemy_FlyingPot_IceCavern, Enemy_FlyingPot_ShadowTemple, Enemy_FlyingPot_SpiritTemple
 
@@ -642,9 +1229,9 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
   - Default                    Body           Weak         2 = 0.5 hearts   [#3962767906]
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Freezard">
+<EnemyTable name="Freezard">
 ```
 == Enemy_Freezard, Enemy_Freezard_Fixed
 
@@ -666,9 +1253,9 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
   - Punch                      Body           Moderate     1 = 0.25 hearts
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Gibdo">
+<EnemyTable name="Gibdo">
 ```
 == Enemy_Gibdo
 
@@ -688,9 +1275,9 @@ ITS ATTACKS (damage to Link = base 0 x multiplier; 4 life = 1 heart):
   - Kick                       Body           None         x1   [#575954322, RestraintRideOnEnemy]
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Gohma Larva">
+<EnemyTable name="Gohma Larva">
 ```
 == Enemy_Gohma_Egg
 
@@ -719,9 +1306,9 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
   - ChargeAttack               Body           Weak         2 = 0.5 hearts
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Guay">
+<EnemyTable name="Guay">
 ```
 == Enemy_Guay, Enemy_Guay_Boss, Enemy_Guay_Fixed, Enemy_Guay_Flock
 
@@ -735,9 +1322,9 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
   - Default                    Body           Weak         2 = 0.5 hearts
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Iron Knuckle">
+<EnemyTable name="Iron Knuckle">
 ```
 == Enemy_IronKnuckle_Black, Enemy_IronKnuckle_Silver, Enemy_IronKnuckle_White
 
@@ -755,9 +1342,9 @@ ITS ATTACKS (damage to Link = base 12 x multiplier; 4 life = 1 heart):
   - Default                    LargeWeapon    Strong       12 = 3 hearts   [GuardBreakStrong]
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Keese">
+<EnemyTable name="Keese">
 ```
 == Enemy_Keese, Enemy_Keese_Fire, Enemy_Keese_Ice, Enemy_Keese_Truth
 
@@ -779,9 +1366,9 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
   - #3218835648                Body           None         0 = 0 hearts   [Frozen]
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Leever">
+<EnemyTable name="Leever">
 ```
 == Enemy_Leever, Enemy_Leever_Fixed
 
@@ -815,9 +1402,9 @@ ITS ATTACKS (damage to Link = base 4 x multiplier; 4 life = 1 heart):
   - Default                    Body           Strong       4 = 1 heart
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Like Like">
+<EnemyTable name="Like Like">
 ```
 == Enemy_LikeLike
 
@@ -836,9 +1423,9 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
   - Kick                       Body           Strong       0 = 0 hearts   [#575954322, #2203057579]
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Lizalfos">
+<EnemyTable name="Lizalfos">
 ```
 == Enemy_Lizalfos
 
@@ -856,9 +1443,9 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
   - Default                    SmallWeapon    Moderate     2 = 0.5 hearts   [Sharp]
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Moblin">
+<EnemyTable name="Moblin">
 ```
 == Enemy_Moblin
 
@@ -905,9 +1492,9 @@ ITS ATTACKS (damage to Link = base 4 x multiplier; 4 life = 1 heart):
   - Default                    Shockwave      Smash        4 = 1 heart   [#575954322, #3962767906, #2203057579]
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Octorok">
+<EnemyTable name="Octorok">
 ```
 == Enemy_Octorok
 
@@ -924,9 +1511,9 @@ ITS ATTACKS (damage to Link = base 1 x multiplier; 4 life = 1 heart):
   - Default                    Body           Strong       1 = 0.25 hearts   [#575954322, #2203057579]
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Peahat">
+<EnemyTable name="Peahat">
 ```
 == Enemy_Peahat, Enemy_Peahat_AircraftCarrier
 
@@ -962,9 +1549,9 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
   - Default                    Body           Weak         2 = 0.5 hearts   [#3962767906]
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Poe">
+<EnemyTable name="Poe">
 ```
 == Enemy_Poe, Enemy_Poe_Base, Enemy_Poe_Flat, Enemy_Poe_Sharp
 
@@ -992,9 +1579,9 @@ DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
 CATCH IN A BOTTLE: no; its spirit (Obj_Spirit_Poe*) can be caught after it is defeated
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Poe Sisters">
+<EnemyTable name="Poe Sisters">
 ```
 == Enemy_Poe_SistersBase, Enemy_Poe_Amy, Enemy_Poe_Beth, Enemy_Poe_Joelle
 
@@ -1012,9 +1599,9 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
   - ChargeAttack               Body           Weak         2 = 0.5 hearts   [#3962767906]
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="ReDead">
+<EnemyTable name="ReDead">
 ```
 == Enemy_ReDead, Enemy_ReDead_AlwaysRespawn
 
@@ -1052,9 +1639,9 @@ ITS ATTACKS (damage to Link = base 0 x multiplier; 4 life = 1 heart):
   - Kick                       Body           None         x1   [#575954322, RestraintRideOnEnemy]
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Scrubs">
+<EnemyTable name="Scrubs">
 ```
 == Enemy_Scrub_Business, Enemy_Scrub_Business_Seed, Enemy_Scrub_Deku, Enemy_Scrub_Deku_Brothers
 
@@ -1079,9 +1666,9 @@ DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
 CATCH IN A BOTTLE: no
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Shabom">
+<EnemyTable name="Shabom">
 ```
 == Enemy_Shabom, Enemy_Shabom_AlwaysRespawn, Enemy_Shabom_BigOctoChild
 
@@ -1099,9 +1686,9 @@ ITS ATTACKS (damage to Link = base 1 x multiplier; 4 life = 1 heart):
   - Default                    Body           Moderate     1 = 0.25 hearts   [#3962767906]
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Shell Blade">
+<EnemyTable name="Shell Blade">
 ```
 == Enemy_ShellBlade
 
@@ -1119,9 +1706,9 @@ ITS ATTACKS (damage to Link = base 4 x multiplier; 4 life = 1 heart):
   - Kick                       Body           Moderate     4 = 1 heart
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Skull Kid">
+<EnemyTable name="Skull Kid">
 ```
 == Enemy_SkullKid
 
@@ -1134,9 +1721,9 @@ DAMAGE IT TAKES (multiplier per damage type, 1 = normal):
 CATCH IN A BOTTLE: no
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Skulltula">
+<EnemyTable name="Skulltula">
 ```
 == Enemy_Skulltula, Enemy_Skulltula_Truth
 
@@ -1171,9 +1758,9 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
   - Default                    Body           Moderate     2 = 0.5 hearts
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Spike">
+<EnemyTable name="Spike">
 ```
 == Enemy_Spike
 
@@ -1190,9 +1777,9 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
   - Default                    Body           Moderate     2 = 0.5 hearts   [#3962767906]
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Stalchild">
+<EnemyTable name="Stalchild">
 ```
 == Enemy_Stalchild
 
@@ -1229,9 +1816,9 @@ ITS ATTACKS (damage to Link = base 4 x multiplier; 4 life = 1 heart):
   - CounterAttack              Body           Weak         4 = 1 heart
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Stalfos">
+<EnemyTable name="Stalfos">
 ```
 == Enemy_Stalfos, Enemy_Stalfos_AlwaysRespawn, Enemy_Stalfos_ForChild
 
@@ -1275,9 +1862,9 @@ ITS ATTACKS (damage to Link = base 1 x multiplier; 4 life = 1 heart):
   - Kick                       SmallWeapon    Strong       4 = 1 heart   [GuardBreakStrong]
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Stinger">
+<EnemyTable name="Stinger">
 ```
 == Enemy_Stinger, Enemy_Stinger_UnderWater 
 
@@ -1295,9 +1882,9 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
   - Default                    Body           Weak         2 = 0.5 hearts
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Tailpasaran">
+<EnemyTable name="Tailpasaran">
 ```
 == Enemy_Tailpasaran
 
@@ -1316,9 +1903,9 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
   - Punch                      Body           Weak         2 = 0.5 hearts   [#3962767906, ElectricShock]
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Tektite">
+<EnemyTable name="Tektite">
 ```
 == Enemy_Tektite_Blue
 
@@ -1352,9 +1939,9 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
   - Default                    Body           Weak         2 = 0.5 hearts
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Jabu Tentacles">
+<EnemyTable name="Jabu Tentacles">
 ```
 == Enemy_Tentacle_Red
 
@@ -1410,9 +1997,9 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
   - Default                    Body           Weak         2 = 0.5 hearts   [ElectricShock]
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Torch Slug">
+<EnemyTable name="Torch Slug">
 ```
 == Enemy_TorchSlug
 
@@ -1432,9 +2019,9 @@ ITS ATTACKS (damage to Link = base 4 x multiplier; 4 life = 1 heart):
   - Default                    Body           Weak         0 = 0 hearts   [Fire]
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Tricky Door">
+<EnemyTable name="Tricky Door">
 ```
 == Enemy_TrickyDoor, Enemy_TrickyDoor_SpiritTemple
 
@@ -1452,9 +2039,9 @@ ITS ATTACKS (damage to Link = base 2 x multiplier; 4 life = 1 heart):
   - Default                    Body           Strong       2 = 0.5 hearts   [#575954322, #3962767906, #2203057579]
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Wallmaster">
+<EnemyTable name="Wallmaster">
 ```
 == Enemy_Wallmaster
 
@@ -1472,9 +2059,9 @@ ITS ATTACKS (damage to Link = base 0 x multiplier; 4 life = 1 heart):
   - Liftable                   Body           Weak         x1   [#575954322, RestraintRideOnEnemy]
 
 ```
-</Details>
+</EnemyTable>
 
-<Details summary="Wolfos">
+<EnemyTable name="Wolfos">
 ```
 == Enemy_Wolfos
 
@@ -1510,7 +2097,7 @@ ITS ATTACKS (damage to Link = base 4 x multiplier; 4 life = 1 heart):
   - SubPunch                   Body           Weak         4 = 1 heart   [ComboFinish, Sweep, #3335525470, Frozen]
 
 ```
-</Details>
+</EnemyTable>
 
 
 
@@ -1523,52 +2110,6 @@ https://discord.com/channels/1513960405364375593/1513964350652809467/15684563781
 
 https://discord.com/channels/1513960405364375593/1513964350652809467/1568455860643045437
 **Modern OoT — Item Damage**
-Base damage from the game dump, before enemy-specific modifiers.
-
-**Melee**
-```
-Weapon                 Hit  Jump  Spin  Full-charge
-Kokiri Sword             1     2     1            2
-Master Sword             2     4     2            4
-Biggoron's Sword         4     8     4            8
-Giant's Knife            4     8     4            8
-Broken Giant's Knife     1     2     1            2
-Deku Stick               2     4     —            —
-Megaton Hammer           3     6     —            —
-```
-Full-charge means a fully charged spin attack.
-
-**Other attacks**
-```
-Attack                              Damage
-Slingshot / Deku Seed                     1
-Normal Arrow                             2
-Fire Arrow                               2
-Ice Arrow                                4
-Light Arrow                              2*
-Boomerang                                1*
-Hookshot                                 2*
-Longshot                                 2*
-Bomb                                     2
-Bombchu                                  2
-Bomb Flower                              2
-Din's Fire                               6
-Deku Nut                                 0
-Scrub Business Seed                      0
-Bottle swing                             0
-Mirror Shield charged fire/ice beam       4
-Mirror Shield reflected Twinrova beam     4
-Mirror Shield reflected Beamos beam       2
-```
-*Enemy-specific rules can change these values. For example, Stalfos takes 0 damage from boomerang/hookshot and has a special Light Arrow exception.*
-
-• Zero damage can still cause a stun or other effect.
-• Bow and slingshot configure a 2× critical-hit multiplier; qualifying hits depend on target/runtime rules.
-• Hammer ground shockwave is separate: some enemies take 1 damage, Baby Dodongo enables instant death, and others disable shockwave damage.
-• These are decoded configuration values, not live damage measurements.
-
-
-
 
 
 https://github.com/mrissaoussama/oot26-save-editor

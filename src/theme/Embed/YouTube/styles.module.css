@@ -9,6 +9,12 @@
 	aspect-ratio: 16 / 9;
 }
 
+.sourceMark {
+	position: absolute;
+	right: 1rem;
+	top: 0.5rem;
+}
+
 .thumbnailButton {
 	position: relative;
 	display: block;

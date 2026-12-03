@@ -12,6 +12,9 @@ A list, in no particular order, of little things in the game you might not have 
 
 ## Link and the Player
 
+- Rolling is [faster](/research/mechanics/speed) than <Changed>sprinting</Changed>.
+- You can open chests <Changed>from the side</Changed> now, which is faster than opening from the front.
+- You can throw a rock at another rock and both rocks will break.
 - Link breathes through the top of his head. Which means you can stand in water up to your hat and be fine. But it also means Young Link can [drown himself by turtle-shielding in Kakariko's water features](https://www.youtube.com/watch?v=PcpuPK0Bx5A).
 - The camera is a physical object in the world, which means it can push aside foliage and resists going out of bounds.
 - Link gets magic upon receiving any magic item. This was found after the [Light Arrows Cutscene](https://www.youtube.com/watch?v=LurvrT8-oxs) and Lenses of Truth gave magic.
@@ -20,7 +23,9 @@ A list, in no particular order, of little things in the game you might not have 
 - Young Link has <Changed>no ability to walk on ice</Changed>. Adult Link has a special animation for walking on ice that Young Link lacks, though they have the same animation logic for the animation. And because animation drives Link's movement, Link is therefore stuck on the ice. {/* https://discord.com/channels/1513960405364375593/1513964864161452082/1573045983120465990 */}
 - If you collect a heart refill at the same time that you die to something, Link will still die even as it shows 1 heart filling your health meter. {/* https://discord.com/channels/1513960405364375593/1568770375783809104/1569217235774472332 */}
 - Cuccos can pick up Skultula tokens for you when thrown. {/* https://discord.com/channels/1513960405364375593/1513964864161452082/1576333810025373747 */}
-- There are far fewer timers in this game. The drowning and heat death <Changed>timers are gone</Changed>, in favor of slowly losing health when in those conditions.
+- There are far fewer timers in this game. 
+	- The drowning and heat <Changed>timers are gone</Changed>, in favor of slowly losing health when in those conditions.
+	- Many puzzles with arbitrary timers are just <Changed>no longer timed at all</Changed>.
 
 ## Items
 - Fun fact: the six Great Fairies in the game represent Din, Frore, and Nayru (obviously giving the respective spells), but also Power, Wisdom, and Courage, giving magic spin, double magic, and double defense respectively.
@@ -38,14 +43,20 @@ A list, in no particular order, of little things in the game you might not have 
 	- Forore's Wind saves the state of the Twisted Hallways in the Forest Temple. If you setup FW in the twisted room and untwist the room, the room will be twisted again when you warp. This is likely to keep the player from falling out of bounds from the side doors. (This is unchanged from the original.)
 
 ## Dungeons
+- The entire dungeon is <Changed>loaded and updating</Changed> at all times.
+	- Objects will cull / not render, but they will still continuously update, just at a reduced rate.
 - <Changed>It is easy</Changed> to tell which push-button switches require one press and which are required to be held down: The latching buttons have a square ring mechanism around them which locks into place when Link stands on the button. In-universe, this ring essentially keeps the button held down without external force.
 	- <Changed>Toggle buttons no longer exist.</Changed> In the original game, there was only one instance of this, in the Forest Temple, and it was colored red. (It also physically made no sense, as it would pop up when Link walked onto a pressed one.)
 - Eye switches can now be <Changed>hit by the hookshot</Changed>.
 	- This means that you can now do Forest, Fire, and Water temples in any order.
 - Like Likes can steal your shield <Changed>but not your tunic</Changed>. (It seems the ability to steal tunics was programmed in but dummied out late in development.)
 	- This effectively makes the replacement tunics sold in the Zora and Goron shops useless.
+- In the Fire Temple
+	- You <Changed>cannot skip</Changed> talking to the trapped Gorons before getting their keys
 
 ## Enemies
+- Generally
+	- Enemies <Changed>don't have</Changed> invincibility frames, so simultaneous damage from different sources is a viable means of speeding up fights.
 - Beamos
 	- You can hit a Beamos enemy in its eye <Changed>with a slingshot or arrow</Changed> to stun it temporarily, not unlike deku nuts did in the OG. Deku nuts still work as well.
 	- <Changed>You can reflect a Beamos's beam with the mirror shield.</Changed>
@@ -65,10 +76,15 @@ A list, in no particular order, of little things in the game you might not have 
 
 ## Sequence Braking
 
+- Save warps are <Changed>no longer a thing</Changed>. All saves are loaded in the same place they saved.
+- The only cutscenes which are skippable are the voiced cutscenes where you have no input (eg, you're not learning a song).
+- You cannot skip waking up Talon outside Hyrule Castle. If you do skip this, upon reaching Zelda, no cutscene will start, and she'll just look at Link with a generic "Can I help you?" text bubble. She also cannot be interacted with.
 - It is possible to clip through the Door of Time, but you will be <Changed>unable to pull the Master Sword</Changed> unless the door has been properly opened.
 - The Kokiri Emerald is <Changed>no longer required</Changed> to get the Ocarina of Time.
 	- And only the Spirit and Shadow Medallions are required for Light Arrows.
-
-
+- If you beat an adult dungeon as child, you will be turned adult due to being warped to an adult map. 
+	- The reverse is also true except for Dodongo's Cavern, which does not change you back to child, as you can reach that blue warp as adult without glitches.
+- All collision in this game is <Changed>two-way</Changed>, meaning you cannot easily clip back in-bounds. 
+	- In the original, all collision was one-way, so you could not walk on the ceilings of rooms.
 
 
