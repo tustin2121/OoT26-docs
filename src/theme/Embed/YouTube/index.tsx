@@ -30,7 +30,7 @@ export default function YouTubeEmbed(props: Props): ReactNode {
   return (
 	<>
 	  <Admonition type={type ?? "danger"} title={header ?? "Demonstration Video"}>
-		<div className={styles.sourceMark}><Link href={video}>Source Video</Link></div>
+		<div className={styles.sourceMark}><Link href={`https://www.youtube.com/watch?v=${video}`}>Source Video</Link></div>
 		{caption? <p>{caption}</p> : null}
 		<div className={styles.container}>
 		  {!isLoaded ? (
