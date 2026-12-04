@@ -11,6 +11,35 @@ v1.1.2:
 v1.1.3:
   label: v1.1.3
   description: Glitches in version 1.1.3 of the game.
+v?.?.?:
+  label: v?.?.?
+  description: Glitches that need to be tested or confirmed in other versions of the game.
+
+# Categories of glitches
+major:
+  label: Major Glitches
+minor:
+  label: Minor Glitches
+new-game:
+  label: New Game+
+official:
+  label: Officially recognized and fixed glitches
+
+# Related items
+hover-boots:
+  label: Hover Boots
+hookshot:
+  label: Hookshot
+bombs:
+  label: Bombs
+bottle:
+  label: Bottles
+hammer:
+  label: Megaton Hammer
+deku-stick:
+  label: Deku Stick
+deku-nuts:
+  label: Deku Nuts
 
 # Other tags
 child:
@@ -25,3 +54,10 @@ bgs:
 detrimental:
   label: Detrimental
   description: Glitches that have no known use.
+skip:
+  label: Skips
+  description: Glitches that can be used to sequence break or skip things.
+unknown:
+  label: ¯\_(ツ)_/¯
+  description: Glitches that can be used to sequence break or skip things.
+  
