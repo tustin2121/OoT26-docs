@@ -68,6 +68,7 @@ export default function glitchIndexDataPlugin(context: LoadContext): Plugin {
 				const source = await FS.readFile(file, 'utf8');
 				const { frontMatter, content } = parseFrontMatter(source);
 				
+				if (frontMatter['unlisted'] === true) return;
 				if (!frontMatter['versions']) return;
 				if (typeof frontMatter['versions'] !== 'object') return;
 				

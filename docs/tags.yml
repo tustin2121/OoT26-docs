@@ -68,3 +68,8 @@ unknown:
 combat:
   label: Combat
   description: Combat related glitches.
+fps:
+  label: Framerate Dependant
+  description: |
+    Glitches that depend on the framerate of the game, meaning that being on emulator,
+    it's likely to work differently than on console, or in laggy areas it might work different.

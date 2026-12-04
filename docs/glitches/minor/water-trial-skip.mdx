@@ -4,14 +4,40 @@ versions:
   1.1.1: true
   1.1.2: "true"
   1.1.3: "true"
-tags: [ adult, minor, skip, v1.0.0, v1.1.1, v?.?.? ]
+tags: [ adult, minor, skip, fps, hover-boots, v1.0.0, v1.1.1, v?.?.? ]
+contributors:
+  - tustin2121
+  - nozzly
 ---
+import TwitterEmbed from "@site/src/theme/Embed/Twitter";
+import DiscordEmbed from "@site/src/theme/Embed/Generic";
 
 # Water Trial Skip
+AKA the bane of Tustin2121's existence.
 
-TODO
+The Water Trial in Ganondorf's Castle has an easy skip for its second half, one that's been around since the original games. Instead of pushing blocks around, just get up on one of the blocks and hover-boots over to the hammer switch. Simple and straight forward.
 
-{/* https://discord.com/channels/1513960405364375593/1513964864161452082/1575957442754252800 */}
-{/* https://discord.com/channels/1513960405364375593/1513964864161452082/1575961483484078110 */}
+![Image of someone playing the PC port of OoT98](https://i.redd.it/hrlbafhgh0uh1.jpeg)
 
-k4erup/status/2119844058571190522?
+Well, the developers of the remake didn't like that, and so made it so there's an invisible wall on this part of the Water Trial. To remove the invisible wall, you have to push both blocks into place. The one block has to go in the hole, and the other has to go against the wall. There's check volumes in these two places to make sure blocks are occupying them.
+
+![Sloperina showing the invisible wall in the Water Trial Room](/img/HW3_-c4WwAAz5hB.webp)
+
+Eventually it was discovered that this invisible wall could still be removed without doing the whole puzzle, just not as easily as in the original game. You had to push a block into the hole and then push the other block against the wall, doing essentially half of the puzzle before the wall vanished.
+
+<TwitterEmbed video="https://x.com/k4erup/status/2119844058571190522" />
+
+Except... that doesn't work for everyone...?
+
+<DiscordEmbed video="20261127-water-trial" src="https://discord.com/channels/1513960405364375593/1513964864161452082/1575941200219865198" />
+
+Initially I thought this was a version difference, because I was running 1.1.1 and speedrunners were all running 1.0. But after a lot of investigation and some help from nozzly on the discord, it turns out the skip is framerate dependant. If the physics engine skips any frames, then the block pushed into the wall doesn't contact the trigger to take down the invisible wall. Because we're talking an overlap of millimeters here. Millionths of an in-game distance unit.
+
+<div style={{display:'grid', grid:'auto / 1fr 1fr'}}>
+  <img src="../../img/20261127-watertriial-box.webp" />
+  <img src="../../img/20261127-watertriial-clip.webp" />
+</div>
+
+"yeah this seems like it could just fail cuz of frame rate. cuz this is the contact point. like 3-4 pixels. lmao" --[nozzly 2026-11-27](https://discord.com/channels/1513960405364375593/1513964864161452082/1575961483484078110)
+
+So yeah, this trick is stupid and I hate it. --tustin2121

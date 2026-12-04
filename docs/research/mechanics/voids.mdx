@@ -36,6 +36,20 @@ TODO
 ### Map Edges
 TODO
 
+{/* 
+https://discord.com/channels/1513960405364375593/1513964864161452082/1578463257289691197
+12:29 PM
+]
+RoboRotembo
+:
+I wouldn't really say I was researching void behavior more so than just trying to get forest escape specifically consistent, but from what I can tell the voxel the fence gets updated to has either one of two issues that I don't know which it is specifically. One would be that the game cares about the line to that voxel being obstructed and will weigh that voxel less in comparison to further voxels. The other is that it's a DIRECT distance comparison to the voxels while the fence itself only cares about the X/Z plane, meaning if you're on the same Y level as a voxel but outside the fence on the X/Z plane while the one that's close to you on the X/Z plane is very high/below you, the game might choose the one that's closer to your Y value since the overall distance to the voxel itself is lower
+[
+12:31 PM
+]
+MutantAura
+:
+The current centre of the fence is point A (x1,y1,z1) and every frame the game sents out a sphere of rays around links current position. If any of these rays intersect a new point B (x2,y2,z2) that is closer to Link (x3, y3, z3) via usual 3d trig then this new point B will be the new centre.
 
+*/}
 
 

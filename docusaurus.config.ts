@@ -81,7 +81,8 @@ const config: Config = {
 				admonitions: {
 					keywords: ['quote'],
 					extendDefaults: true,
-				}
+				},
+				showLastUpdateTime: true,
 			},
 			blog: false,
 			pages: false,
