@@ -17,6 +17,10 @@ export interface Props extends ComponentProps<'video'> {
 	type?: 'note'|'info'|'tip'|'warning'|'danger';
 }
 
+const assetBaseURL = process.env.NODE_ENV === 'development' 
+	? `https://localhost:3000/`
+	: `https://tustin2121.github.io/OoT26-docs.res`;
+
 export default function DiscordEmbed(props: Props): ReactNode {
   const [isLoaded, setIsLoaded] = useState(false);
   const {

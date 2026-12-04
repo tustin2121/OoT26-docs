@@ -14,6 +14,9 @@ v1.1.3:
 v?.?.?:
   label: v?.?.?
   description: Glitches that need to be tested or confirmed in other versions of the game.
+todo:
+  label: TODO
+  description: These pages still need to be written up. Consider this a.... TO DO List! :V
 
 # Categories of glitches
 major:
@@ -30,6 +33,8 @@ hover-boots:
   label: Hover Boots
 hookshot:
   label: Hookshot
+ocarina:
+  label: Ocarina
 bombs:
   label: Bombs
 bottle:
@@ -59,5 +64,7 @@ skip:
   description: Glitches that can be used to sequence break or skip things.
 unknown:
   label: ¯\_(ツ)_/¯
-  description: Glitches that can be used to sequence break or skip things.
-  
+  description: We have no idea what causes these glitches, and don't know how to harness what they offer.
+combat:
+  label: Combat
+  description: Combat related glitches.
