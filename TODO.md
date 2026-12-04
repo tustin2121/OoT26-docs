@@ -11,5 +11,10 @@ Things to test:
 - Document Ragdoll Clip https://discord.com/channels/1513960405364375593/1513964864161452082/1569801261203722293  https://fixupx.com/orcinfo/status/2120166586707488983?a=vExQ8Ys5VMoekWfGV2E&s=46
 
 - Document Bad Bombs
+- Document how the save-load warp works
+	- The instance in forest escape where you teleport behind a wall
+	- The instance for getting up on top of rocks in Colossus https://discord.com/channels/1513960405364375593/1578256544204587018/1578268927392227433
 - Test if Chus can be used on KD
 - Test what happens if you get enough gs tokens to get an upgrade.
+- Put this video on Actor Unload in a section about actors respawning for cutscenes. https://discord.com/channels/1513960405364375593/1572647787282170106/1572703626336538738
+
