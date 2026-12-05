@@ -1,4 +1,5 @@
 import React, {type ComponentProps, type ReactNode, useState} from 'react';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Admonition from '@theme/Admonition';
 import clsx from 'clsx';
 
@@ -6,24 +7,29 @@ import styles from './styles.module.css';
 
 export interface Props extends ComponentProps<'iframe'> {
 	video: string;
+	poster?: string|boolean;
 	parent?: string;
 }
 
 export default function TwitchClipEmbed(props: Props): ReactNode {
-  const [isLoaded, setIsLoaded] = useState(false);
-  const {
-	video,
-	parent,
-	className,
-	src: _src,
-	width = 620,
-	height = 378,
-	...iframeProps
-  } = props;
-
-  const embedParent = parent ?? (
-	typeof window === 'undefined' ? 'localhost' : window.location.hostname
-  );
+	const [isLoaded, setIsLoaded] = useState(false);
+	const {
+		video,
+		parent,
+		className,
+		src: _src,
+		width = 620,
+		height = 378,
+		...iframeProps
+	} = props;
+	let { poster } = props;
+	if (poster === true) poster = `${video}`;
+	
+	const assetBaseURL = useDocusaurusContext().siteConfig.customFields?.assetBaseUrl as string;
+	
+	const embedParent = parent ?? (
+		typeof window === 'undefined' ? 'localhost' : window.location.hostname
+	);
 
 	return (
 		<div>
@@ -38,9 +44,19 @@ export default function TwitchClipEmbed(props: Props): ReactNode {
 				onClick={() => setIsLoaded(true)}
 				aria-label="Load and play Twitch clip"
 			> 
-				<span className={styles.brand} aria-hidden="true">Twitch</span>
-				<span className={styles.playIcon} aria-hidden="true">▶</span>
-				<span className={styles.brand} aria-hidden="true">Clip</span>
+				{poster? (<>
+					<img
+						className={styles.thumbnail}
+						src={`${assetBaseURL}/tv/${poster}.jpg`}
+						alt="Twitch clip video thumbnail"
+						loading="lazy"
+					/>
+					<span className={styles.playIcon} aria-hidden="true">▶</span>
+				</>) : (<>
+					<span className={styles.brand} aria-hidden="true">Twitch</span>
+					<span className={styles.playIcon} aria-hidden="true">▶</span>
+					<span className={styles.brand} aria-hidden="true">Clip</span>
+				</>)}
 			</button>
 		) : (
 			<iframe

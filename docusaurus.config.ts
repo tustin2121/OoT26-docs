@@ -47,6 +47,15 @@ const config: Config = {
 	themes: [
 		'@docusaurus/theme-mermaid',
 	],
+	
+	customFields: {
+		assetBaseUrl: process.env.NODE_ENV === 'development'
+			? `http://localhost:3003`
+			: `https://tustin2121.github.io/OoT26-docs.res`,
+	},
+	// staticDirectories: process.env.NODE_ENV === 'development'
+	// 	? ['static', 'static-res']
+	// 	: ['static'],
 
 	plugins: [
 		[ docsensePlugin as PluginModule, {

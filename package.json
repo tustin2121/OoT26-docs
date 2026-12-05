@@ -5,7 +5,11 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "update-mirrors": "node scripts/update_mirrors.mjs",
-    "start": "docusaurus start",
+    "start-doc": "docusaurus start",
+    "start-res": "http-server ./static-res -p 3003",
+    "start": "concurrently \"npm run start-doc\" \"npm run start-res\"",
+    
+    
     "build": "docusaurus build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
@@ -44,6 +48,8 @@
     "@docusaurus/types": "3.10.2",
     "@types/react": "^19.0.0",
     "@types/yamljs": "^0.2.34",
+    "concurrently": "^10.1.0",
+    "http-server": "^14.1.1",
     "typescript": "~6.0.2"
   },
   "browserslist": {

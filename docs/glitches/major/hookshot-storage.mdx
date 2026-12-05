@@ -13,18 +13,26 @@ import TechRef from '@site/src/theme/TechRef';
 
 {/* https://www.zsr.gg/oot2026/tech/hookshot-storage */}
 
-
 # Hookshot Storage
+One of the most powerful glitches in the game, patched in the Day-one patch, likely because it is crash-prone.
 
-This glitch and all of its uses are exclusive to 1.0.0.
-
-
-TODO
+This glitch and all of its uses are exclusive to 1.0.0. If you use this glitch incorrectly, your game may crash. Scenarios that are known to cause a crash:
+- Setting up storage in one map and firing it off in a different map that does not have a hookshottable target where hookshot was stored.
+- Shooting the hookshot too far into the wall where it passed by any hookshottable collision.
 
 ## How it Works
-TODO
-
 <TechRef link='findings' section='9.16' anchor="#916-hookshot-storage-100-read-live-in-lichii" />
+{/* When you shoot the hookshot, the game stores off the location Link is standing or shooting */}
+
+When you interrupt shooting the hookshot, the game stores the location it was going to shoot from in memory, and it sets the hookshot into a state where the next time the hookshot is used, it will latch on to any hookshotable collision at the stored point.
+
+The stored location of the hookshot is kept in memory independent of the map or save file. It persists through loading zones and through loading saves.
+
+You can interrupt firing the hookshot with:
+- Damage to Link from a bomb or enemy.
+- Loading a save from the menu.
+
+Once you have a hookshot position stored, you can do things like clipping through walls, hitting targets much further than the hookshot's intended range, and large flings through the air by cancelling the hookshot with the item wheel. 
 
 ## How to Avoid
 Do not interrupt the hookshot shooting animation.
@@ -46,7 +54,7 @@ AKA, "Hookshot Launch", "Wrongshot"
 
 <YouTubeEmbed video="DFfRV-bgXpA" />
 
-<TwitchClipEmbed video="NurturingBashfulMoosePeteZaroll-_jQ1sFRUn8Z2-glx" />
+<TwitchClipEmbed video="NurturingBashfulMoosePeteZaroll-_jQ1sFRUn8Z2-glx" poster={true} />
 
 {/* https://discord.com/channels/1513960405364375593/1569091389860483183/1577501570424246354 */}
 {/* NathanLoto: -you can get hookshot storage from loading a save which creates a storage point at links position rather than where you aim, you have to load the save 2 frames after releasing hookshot
