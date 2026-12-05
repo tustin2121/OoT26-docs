@@ -123,3 +123,25 @@ h2 + .tabs-container .tabs__item:hover {
 pre {
 	white-space: break-spaces;
 }
+
+table .sticky-col {
+	position: -webkit-sticky;
+	position: sticky;
+	left: 0; 
+	z-index: 1;
+	/* border: var(--ifm-table-border-width) solid var(--ifm-table-border-color); */
+	background-color: var(--ifm-background-color);
+	white-space: nowrap;
+}
+table .sticky-col::before {
+	content: '';
+	position: absolute;
+	top: 0; left: 0; bottom: 0; right: 0;
+	z-index: -1;
+	border: var(--ifm-table-border-width) solid var(--ifm-table-border-color);
+	margin: -1px;
+}
+table tr:nth-child(2n) > .sticky-col::before,
+table thead tr > .sticky-col::before {
+	background-color: color(from var(--ifm-table-stripe-background) srgb r g b) ;
+}

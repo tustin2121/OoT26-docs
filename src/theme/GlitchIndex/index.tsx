@@ -44,7 +44,7 @@ export default function GlitchIndex(): ReactNode {
 			<table>
 				<thead>
 					<tr>
-						<th>Glitch</th>
+						<th className='sticky-col'>Glitch</th>
 						{versions.map((version) => (
 							<th key={version} style={{textAlign: 'center'}}>
 								v{version}
@@ -55,7 +55,7 @@ export default function GlitchIndex(): ReactNode {
 				<tbody>
 					{glitches.map((glitch) => (
 						<tr key={glitch.permalink}>
-							<td>
+							<td className='sticky-col'>
 								<Link to={glitch.permalink}>{glitch.title}</Link>
 							</td>
 							{versions.map((version) => (
