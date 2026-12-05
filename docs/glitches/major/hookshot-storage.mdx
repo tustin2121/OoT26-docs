@@ -28,9 +28,11 @@ When you interrupt shooting the hookshot, the game stores the location it was go
 
 The stored location of the hookshot is kept in memory independent of the map or save file. It persists through loading zones and through loading saves.
 
-You can interrupt firing the hookshot with:
-- Damage to Link from a bomb or enemy.
-- Loading a save from the menu.
+You can interrupt firing the hookshot a couple of ways:
+- You can damage Link with a bomb or enemy.
+    - This stores the location of where the hookshot was going to fire from.
+- You can load a save from the pause menu the moment before you fire the hookshot.
+    - This stores Link's location, which is at the bottom of his feet.
 
 Once you have a hookshot position stored, you can do things like clipping through walls, hitting targets much further than the hookshot's intended range, and large flings through the air by cancelling the hookshot with the item wheel. 
 
