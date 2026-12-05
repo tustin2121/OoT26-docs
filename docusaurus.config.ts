@@ -64,10 +64,8 @@ const config: Config = {
 		glitchIndexDataPlugin,
 		[ `@docusaurus/plugin-client-redirects`, {
 			redirects: [
-				{
-					from: [`/research/minigame-flag`],
-					to: `/research/mechanics/minigame-flag`,
-				}
+				{ from: [`/research/minigame-flag`], to: `/research/mechanics/minigame-flag` },
+				{ from: [`/glitches/major/bomb-tpose`], to: `/glitches/minor/bomb-tpose` },
 			],
 		}],
 	],

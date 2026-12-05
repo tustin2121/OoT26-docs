@@ -73,3 +73,9 @@ fps:
   description: |
     Glitches that depend on the framerate of the game, meaning that being on emulator,
     it's likely to work differently than on console, or in laggy areas it might work different.
+softlock:
+  label: Softlock
+  description: Softlocks that can happen.
+crash:
+  label: Crash-Prone
+  description: Glitches that can cause the game to crash.
