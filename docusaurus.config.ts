@@ -75,6 +75,9 @@ const config: Config = {
 			redirects: [
 				{ from: [`/research/minigame-flag`], to: `/research/mechanics/minigame-flag` },
 				{ from: [`/glitches/major/bomb-tpose`], to: `/glitches/minor/bomb-tpose` },
+				{ from: [`/glitches/minor/haunted-wasteland-quicksand`], to: `/glitches/tiny/haunted-wasteland-quicksand` },
+				{ from: [`/glitches/minor/heart-transfer`], to: `/glitches/tiny/heart-transfer` },
+				{ from: [`/glitches/minor/spin-attack-magic`], to: `/glitches/tiny/spin-attack-magic` },
 			],
 		}],
 	],

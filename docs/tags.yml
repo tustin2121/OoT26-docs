@@ -23,6 +23,8 @@ major:
   label: Major Glitches
 minor:
   label: Minor Glitches
+tiny:
+  label: Tiny Glitches
 new-game:
   label: New Game+
 official:

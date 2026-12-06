@@ -1,0 +1,26 @@
+---
+versions:
+  1.0.0: true
+  1.1.1: true
+  1.1.2: "true"
+  1.1.3: "true"
+tags: [ child, adult, tiny, v1.0.0, v1.1.1, v?.?.? ]
+discoverer: Toti Sauce
+# contributors: [ username ]
+title: Quick Switcher Display Glitch
+description: |
+  Sometimes the item list just visually bugs out.
+---
+import DiscordEmbed from "@site/src/theme/Embed/Generic";
+
+Sometimes using an item with ammo and changing weapons at the same time causing the item wheel to render incorrectly. Seems to be FPS dependant to some extent, as it is easier to reproduce on emulator than on console.
+
+## How it Works
+
+Apparently a holdover bug from Tears of the Kingdom. In TotK, you could sometimes open the quick menu before the an item was registered as being used up, and the empty slot in the middle of your inventory causes the game to think its at the end of the list when rendering. ([Zas](https://discord.com/channels/1513960405364375593/1513964864161452082/1578859800840904965))
+
+## How to Avoid
+Visual glitch, will rerender correctly after 
+
+## How to Exploit
+Visual glitch, unlikely to be useful.
