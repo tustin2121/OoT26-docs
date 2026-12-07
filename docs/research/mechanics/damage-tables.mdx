@@ -1,7 +1,9 @@
 ---
+title: Damage Tables
 ---
 import { createSlugger } from '@docusaurus/utils/lib/slugger';
 import Details from '@theme/Details';
+import LinkableDetails from '@theme/LinkableDetails';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { useState } from 'react';
@@ -16,7 +18,7 @@ export const pushHeading = (name, level)=>{
 
 export const EnemyTable = ({ children, name })=>{ 
 	const id = pushHeading(name, 3);
-	return <Details summary={<summary id={id}>{name}</summary>}>{children}</Details>;
+	return <LinkableDetails id={id} summary={<summary id={id}>{name}</summary>}>{children}</LinkableDetails>;
 };
 export const Heading = ({ title })=>{
 	// Have to use custom heading tags because the markdown tags get processed before any react tags, screwing up the table of contents.
@@ -37,7 +39,7 @@ Thanks to [_trig](https://discord.com/channels/1513960405364375593/1513964350652
 
 Base damage from the game dump, before enemy-specific modifiers.
 
-<div style={{display:'flex', flexDirection:'row', gap:'2em', width:'100%', justifyContent:'space-evenly'}}>
+<div style={{display:'flex', flexDirection:'row', flexWrap: 'wrap', gap:'2em', width:'100%', justifyContent:'space-evenly'}}>
 <div style={{width:'min-content'}}>
 
 **Melee**

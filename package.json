@@ -7,9 +7,7 @@
     "update-mirrors": "node scripts/update_mirrors.mjs",
     "start-doc": "docusaurus start",
     "start-res": "http-server ./static-res -p 3003",
-    "start": "concurrently \"npm run start-doc\" \"npm run start-res\"",
-    
-    
+    "start": "concurrently --kill-others \"docusaurus start\" \"http-server ./static-res -p 3003\"",
     "build": "docusaurus build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",

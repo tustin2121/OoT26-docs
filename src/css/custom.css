@@ -91,6 +91,7 @@ h1 {
 h2 {
 	position: relative;
 	padding-left: 0.5em;
+	scroll-margin-top: 5em;
 }
 /* h2:has(+ .tabs-container ul.tabs)::before { */
 h2::before {
@@ -118,6 +119,10 @@ h2 + .tabs-container .tabs__item {
 }
 h2 + .tabs-container .tabs__item:hover {
 	background-color: var(--ifm-hover-overlay);
+}
+
+details > summary {
+	scroll-margin-top: 5rem;
 }
 
 pre {
