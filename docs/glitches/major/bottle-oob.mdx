@@ -13,6 +13,20 @@ This glitch relies on [Chest Minigame Storage](/glitches/major/chest-minigame) t
 
 TODO
 
+## How it Works
+<TechRef link='findings' section='9.14' anchor="#914-the-safety-section-gamesafetymgrs-setting-and-flags-v131072-from-the-disassembly-the-two-values-read-in-game-100-checked-in-game" />
+
+When you start the potion shop bottle tutorial after getting Chest Minigame Storage, GameSafetyManager has the following flags set:(0x2CE8)
+- Safety Mode Activated (flag 3)
+- Enable check area (flag 5)
+- Disable saves (flag 6)
+- Disable warps (flag 7)
+- Disable grabs (flag 10)
+- Disable boot (flag 11)
+- Save upon ending this mode (flag 13)
+
+It sets the safety event to `Market_Item_Bottle_TutorialEvent`.
+
 ## How to Avoid
 You will not come across this in normal gameplay. Requires exploiting [Chest Minigame Storage](/glitches/major/chest-minigame) to even set it up.
 

@@ -1,20 +1,21 @@
 Things to test:
 - "You can hit a Beamos enemy in its eye <Changed>with a slingshot or arrow</Changed> to stun it temporarily, not unlike deku nuts did in the OG. Deku nuts still work as well."
 	- [ ] confirm this on OoTGZ
-- Get speed values for walking, running, rolling, roll-hopping.
-- Test if the purple bars slamming shut (that zfg was playing with) (from out of bounds in Fire Temple) disable and enable saves simply by entering and leaving the room, or if it's the flare dancer fight that does it.
-- Check if adult link can walk on spider webs.
-- Can you open a boss door from the inside? (if you have the boss key already?)
+- [ ] Get speed values for walking, running, rolling, roll-hopping.
+- [ ] Test if the purple bars slamming shut (that zfg was playing with) (from out of bounds in Fire Temple) disable and enable saves simply by entering and leaving the room, or if it's the flare dancer fight that does it.
+- [X] Check if adult link can walk on spider webs.
+- [ ] Can you open a boss door from the inside? (if you have the boss key already?)
 
-- Go through the Minor Glitches Documentation: https://discord.com/channels/1513960405364375593/1568770375783809104
+- [ ] Go through the Minor Glitches Documentation: https://discord.com/channels/1513960405364375593/1568770375783809104
 
-- Document Ragdoll Clip https://discord.com/channels/1513960405364375593/1513964864161452082/1569801261203722293  https://fixupx.com/orcinfo/status/2120166586707488983?a=vExQ8Ys5VMoekWfGV2E&s=46
+- [ ] Document Ragdoll Clip https://discord.com/channels/1513960405364375593/1513964864161452082/1569801261203722293  https://fixupx.com/orcinfo/status/2120166586707488983?a=vExQ8Ys5VMoekWfGV2E&s=46
 
-- Document Bad Bombs
-- Document how the save-load warp works
-	- The instance in forest escape where you teleport behind a wall
-	- The instance for getting up on top of rocks in Colossus https://discord.com/channels/1513960405364375593/1578256544204587018/1578268927392227433
-- Test if Chus can be used on KD
-- Test what happens if you get enough gs tokens to get an upgrade.
-- Put this video on Actor Unload in a section about actors respawning for cutscenes. https://discord.com/channels/1513960405364375593/1572647787282170106/1572703626336538738
+- [ ] Document Bad Bombs
+- [ ] Document how the save-load warp works
+	- [ ] The instance in forest escape where you teleport behind a wall
+	- [ ] The instance for getting up on top of rocks in Colossus https://discord.com/channels/1513960405364375593/1578256544204587018/1578268927392227433
+- [X] Test if Chus can be used on KD
+	- Conclusion: they cannot.
+- [ ] Test what happens if you get enough gs tokens to get an upgrade.
+- [ ] Put this video on Actor Unload in a section about actors respawning for cutscenes. https://discord.com/channels/1513960405364375593/1572647787282170106/1572703626336538738
 
