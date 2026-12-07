@@ -4,8 +4,11 @@ description: |
 image: /docs/research/res/save-switch-off.webp
 ---
 import TechRef from '@site/src/theme/TechRef';
-import saveOn from './res/save-switch-on.webp';
-import saveOff from './res/save-switch-off.webp';
+import Mermaid from '@theme/Mermaid';
+
+import saveOn from '@site/res/save-switch-on.webp';
+import saveOff from '@site/res/save-switch-off.webp';
+import boobDiagram from '@site/res/boob-diagram.mmd';
 
 # The Disable Saving Flag
 AKA, "Minigame Mode", "Minigame Flag", or "Why can't I save?!"
@@ -60,41 +63,6 @@ In order to rectify this, one simply needs to enter another minigame. At the end
 
 Here's a diagram for how the [Bottle Out of Bounds](/glitches/major/bottle-oob) glitch interacts with the disable saving flag:
 
-```mermaid
-sequenceDiagram
-	actor Boob as Potion Tutorial
-	participant Saving as Disable<br/>Saving Flag
-	participant CMS as Chest<br/>Minigame
-	actor Dampe
-	
-	CMS->>Saving: Start Minigame
-	activate CMS
-	activate Saving
-	
-	Boob->>Saving: "A bug is loose!"
-	activate Boob
-	
-	CMS-xSaving: Kicked Out<br/>for Shenanigans
-	deactivate CMS
-	deactivate Saving
-	
-	Note right of Saving: Player continues<br/>on their quest
-	
-	opt Player dies or loads save
-		Boob->>Saving: "I'm still waiting<br/>on that bug!"
-		activate Saving
-		
-		Dampe->>Saving: Starts tour
-		activate Dampe
-		
-		Dampe-xSaving: Ends tour
-		deactivate Dampe
-		deactivate Saving
-	end
-	
-	Boob-xSaving: "You caught the bug!"
-	deactivate Boob
-	
-```
+<Mermaid value={boobDiagram} />
 
 <TechRef link="zsr" anchor='player-state-glitches/saving-disabled-state-lock' />

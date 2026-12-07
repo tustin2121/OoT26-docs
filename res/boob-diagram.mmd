@@ -1,0 +1,34 @@
+sequenceDiagram
+	actor Boob as Potion Tutorial
+	participant Saving as Disable<br/>Saving Flag
+	participant CMS as Chest<br/>Minigame
+	actor Dampe
+	
+	CMS->>Saving: Start Minigame
+	activate CMS
+	activate Saving
+	
+	Boob->>Saving: "A bug is loose!"
+	activate Boob
+	
+	CMS-xSaving: Kicked Out<br/>for Shenanigans
+	deactivate CMS
+	deactivate Saving
+	
+	Note right of Saving: Player continues<br/>on their quest
+	
+	opt Player dies or loads save
+		Boob->>Saving: "I'm still waiting<br/>on that bug!"
+		activate Saving
+		
+		Dampe->>Saving: Starts tour
+		activate Dampe
+		
+		Dampe-xSaving: Ends tour
+		deactivate Dampe
+		deactivate Saving
+	end
+	
+	Boob-xSaving: "You caught the bug!"
+	deactivate Boob
+	

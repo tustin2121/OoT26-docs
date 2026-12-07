@@ -1,9 +1,29 @@
 import {themes as prismThemes} from 'prism-react-renderer';
-import type {Config, PluginModule} from '@docusaurus/types';
+import type { Config, Plugin, PluginModule } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 import glitchIndexDataPlugin from './src/plugins/glitch-index-data';
 import docsensePlugin, { type DocsensePluginOptions } from './src/plugins/docusaurus-plugin/src';
+// import mermaidLoader from './src/plugins/mermaid-loader';
+
+const assetConfigPlugin = ():Plugin => ({
+	name: `asset-config-plugin`,
+	configureWebpack(config, isServer, configureWebpackUtils, content) {
+		return {
+			// plugins: [
+			// 	mermaidLoader,
+			// ],
+			module: {
+				rules: [
+					{ test: /\.mmd$/i, type: 'asset/source' },
+					// { test: /\.mmd$/i, use: [
+					// 	{ loader: 'mermaid-loader', options:{ mermaidLoader: {} } },
+					// ]},
+				]
+			}
+		};
+	},
+});
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
@@ -58,6 +78,7 @@ const config: Config = {
 	// 	: ['static'],
 
 	plugins: [
+		assetConfigPlugin,
 		[ docsensePlugin as PluginModule, {
 			docsDirs: ['docs'],
 			docsRouteBasePath: '/',
