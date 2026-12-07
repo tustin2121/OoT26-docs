@@ -32,13 +32,13 @@ Before starting a new game, you should entirely close the software. This will cl
 
 ## How to Exploit
 ### Step 1: Ganondorf
-This glitch starts at the very end of the game, right before the final fight. So you need to defeat Ganondorf and then go all the way down to the bottom of the collapsing castle.
+This glitch starts at the very end of the game, after you defeat Ganondorf, during the Collapse sequence.
 
-### Step 2: Redead Bridge
-Once you get to the final area of the castle collapse sequence, where the redeads are located on the bridge to the big door, kill all the redeads. At this point, the game will temporary save in the background.
+### Step 2: Temp Saves
+At several points along the way, the game auto-saves in the background to a temporary save location, so that if Link dies, the game has a save to load that isn't before the Ganondorf fight. The first place this was discovered using a save from after the redead bridge at the end of the sequence. But any of the locations seem to work.
 
 ### Step 3: Back in Time
-At this point, return to the title screen and/or load an autosave. The glitch is primed at this point.
+After the game saves to the temp file, return to the title screen and/or load an autosave. The glitch is primed at this point.
 
 ### Step 4: Execution
 While playing, make a hard save and then load that save. This will trigger the glitch.
@@ -48,19 +48,45 @@ Attempting to start a new game in this state will instead load a previous autosa
 :::
 
 ### The Results
-The community went about documenting all of the possible results of loading into a map from the temp-saved warp location. These results [are in this google spreadsheet](https://docs.google.com/spreadsheets/d/1rRUlhlRFeat1hX2U-A2uBH-KP9cXym2mwsXtoD4dF8Q/edit?gid=0). Most of these result in a void loop. Notable locations include:
+The community went about documenting all of the possible results of loading into a map from the temp-saved warp location. These results [are in this google spreadsheet](https://docs.google.com/spreadsheets/d/1rRUlhlRFeat1hX2U-A2uBH-KP9cXym2mwsXtoD4dF8Q/edit?gid=0). Most of these result in a void loop. 
 
-| Map | In-Bounds? | Location |
-| --- |:--:| -------- |
-| Desert Colossus | &check; | In the middle of the area |
-| Gerudo Valley | &check; | Inside the Gerudo Fortress load zone |
-| Hyrule Field | X | near Castle Town |
-| Kakariko Village | &check; | Above the Bazaar |
-| Kokiri Forest | &check; | Near the crawlspace |
-| Zora River | &check; | Just past the bombable rock |
-| Fire Temple | X | Above the Flare Dance Fight |
-| Forest Temple | X | Above the elevator near the twisted hallway |
-| Water Temple | X | Above switch room before Dark Link |
+export const IB = ()=>{return <span className='glitch-yes'>&#x2713;</span>};
+export const OB = ()=>{return <span className='glitch-no'>X</span>};
+
+Here's a table where the temporary save location is the horizontal axis and the map you later manual save in is the vertical axis. <IB/> = Loaded in-bounds, <OB/> = Loaded out of bounds, (empty) = Void Loop.
+
+|                  | Top of Tower | LS Skip | Stalfos | After Hammer | Redead Bridge |
+| ---------------- | ------------ | ------- | ------- | ------------ | ------------- |
+| Hyrule Field     | | ||| <OB/> On cliff near Castle Town |
+| Market           | | ||||
+| Hyrule Castle    | | ||||
+| Out Ganon Castle | | ||||
+| In Ganon Castle  | | ||||
+| Kokiri Forest    | | <IB/> High above middle of area ||| <IB/> Near the crawlspace |
+| Lost Woods       | | ||||
+| Sacred Grove     | | ||||
+| Gerudo Valley    | | <IB/> Other side of bridge, above child exclusion area ||| <IB/> Inside Gerudo Fortress Load Zone |
+| Gerudo Fortress  | | <IB/> High above GV load zone ||||
+| Wasteland        | | ||||
+| Desert Colossus  | | ||| <IB/> High above middle of area |
+| Kakariko Village | | ||| <IB/> Above the Bazaar |
+| Graveyard        | | ||||
+| Goron City       | | ||||
+| Death Mnt Trail  | | <OB/> ||||
+| Death Mnt Crater | | <OB/> ||||
+| Zora River       | | |<IB/> High over Cuckoo corner || <IB/> Just past the bombable rocks |
+| Zora Domain      | | ||||
+| Zora Fountain    | | ||||
+| In Deku Tree     | | ||||
+| Dodongo Cavern   | | ||||
+| Jabu Jabu Belly  | | ||||
+| Ice Cavern       | | ||||
+| Bottom of Well   | | ||||
+| Forest Temple    | | <OB/> Above Red Courtyard ||| <OB/> Above the elevator near the twisted hallway |
+| Fire Temple      | | ||| <OB/> Above the Flare Dancer fight |
+| Water Temple     | | ||| <OB/> Above the room before Dark Link |
+| Shadow Temple    | | ||||
+| Spirit Temple    | | ||||
 
 {/* 
 Fire Temple: https://discord.com/channels/1513960405364375593/1571207037168128000/1571336202739519629
