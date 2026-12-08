@@ -16,7 +16,9 @@ export default async function MermaidConvert(this:LoaderContext<Record<string,ne
 		const stem = PATH.basename(this.resourcePath, '.mmd');
 		const outPath = `assets/mmd/${stem}.png`;
 		
-		browser = await puppeteer.launch({  });
+		browser = await puppeteer.launch({ 
+			args: ['--no-sandbox'],
+		});
 		const { data } = await renderMermaid(browser, src, 'png', { 
 			backgroundColor: 'black', 
 			mermaidConfig: {theme:'redux-dark'},
