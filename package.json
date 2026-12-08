@@ -44,6 +44,7 @@
     "@docusaurus/module-type-aliases": "3.10.2",
     "@docusaurus/tsconfig": "3.10.2",
     "@docusaurus/types": "3.10.2",
+    "@mermaid-js/mermaid-cli": "^12.2.0",
     "@types/react": "^19.0.0",
     "@types/yamljs": "^0.2.34",
     "concurrently": "^10.1.0",

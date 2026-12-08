@@ -11,6 +11,7 @@ Things to test:
 - [X] Test if Chus can be used on KD
 	- Conclusion: they cannot.
 - [ ] Test what happens if you get enough gs tokens to get an upgrade.
+- [ ] Test fighting Twinrova as child with both shields
 
 Documentation:
 - [X] Get speed values for walking, running, rolling, roll-hopping.

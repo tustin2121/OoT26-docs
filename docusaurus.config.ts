@@ -10,12 +10,23 @@ const assetConfigPlugin = ():Plugin => ({
 	name: `asset-config-plugin`,
 	configureWebpack(config, isServer, configureWebpackUtils, content) {
 		return {
-			// plugins: [
-			// 	mermaidLoader,
-			// ],
 			module: {
 				rules: [
-					{ test: /\.mmd$/i, type: 'asset/source' },
+					{ 
+						test: /\.mmd$/i, 
+						type: 'asset/resource', 
+						use:[
+							{ loader: require.resolve(`./src/plugins/mermaid-to-png.mts`) },
+						],
+						generator: {
+							filename: `assets/mmd/[name][ext]`,
+						},
+					},
+					{ 
+						test: /\.mmd$/i, 
+						type: 'asset/source',
+						resourceQuery: /raw/,
+					},
 					// { test: /\.mmd$/i, use: [
 					// 	{ loader: 'mermaid-loader', options:{ mermaidLoader: {} } },
 					// ]},
