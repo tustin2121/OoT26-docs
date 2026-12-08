@@ -1,6 +1,6 @@
 Things to test:
-- [ ] Document every Temp save location in Collapse:
-	- [ ] Put Marker on every location, so can test SLT in other maps
+- [X] Document every Temp save location in Collapse:
+	- [X] Put Marker on every location, so can test SLT in other maps
 - [ ] Test if the purple bars slamming shut (that zfg was playing with) (from out of bounds in Fire Temple) disable and enable saves simply by entering and leaving the room, or if it's the flare dancer fight that does it.
 - [X] Check if adult link can walk on spider webs.
 - [ ] Can you open a boss door from the inside? (if you have the boss key already?)
@@ -13,7 +13,7 @@ Things to test:
 - [ ] Test what happens if you get enough gs tokens to get an upgrade.
 
 Documentation:
-- [ ] Get speed values for walking, running, rolling, roll-hopping.
+- [X] Get speed values for walking, running, rolling, roll-hopping.
 - [ ] Go through the Minor Glitches Documentation: https://discord.com/channels/1513960405364375593/1568770375783809104
 - [ ] Document Ragdoll Clip https://discord.com/channels/1513960405364375593/1513964864161452082/1569801261203722293  https://fixupx.com/orcinfo/status/2120166586707488983?a=vExQ8Ys5VMoekWfGV2E&s=46
 - [ ] Put this video on Actor Unload in a section about actors respawning for cutscenes. https://discord.com/channels/1513960405364375593/1572647787282170106/1572703626336538738
