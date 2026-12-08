@@ -3,15 +3,24 @@
 import YouTubeEmbed from '@site/src/theme/Embed/YouTube';
 
 # Link's Speed
+These movement speeds are averaged over a short period of time (like a single animation cycle) to represent the moment-to-moment speed of various animations. These are not averages over a lengthy period of time.
 
-Link's average movement.
-- "Jump/Roll" = doing a perfectly timed Forward Jump Rolling method. First number is when rolling, second is when hopping.
-- While holding item overhead, reduce speeds by 0.1m/s.
-- ZL Movement applies to holding shield and aiming weapons
-- Link seems to gain a marginal speed increase (~0.2m/s walking, 0.05m/s running) when moving perpendicular to the camera's view angle.
+- Link's movement is driven by his animation, so these values are measuring the root movement of the animations.
+- The speed value read for these is a function of the X/Z plane change over time. 
+	- Which likely makes Uphill and Downhill inaccurate. Further testing will have to get the physics velocity vector's components from memory.
+- The "Forward Jump Roll" movement method is an oscillation between "Rolling" and "ZL Forward Hop" speeds, doing animation cancelling precisely to maximize the time using both values. It is not listed here as a single movement speed because that would be average movement over a longer period of time and requiring strict execution.
+- While holding item overhead, reduce ground speeds by 0.1m/s.
+- The ZL movements are movement while targeting, both just holding the shield and aiming weapons.
+- "Uphill" and "Downhill" not measured for hops because it's air movement. Because you're falling for longer, Downhill is naturally faster for air movement.
+- Link seems to gain a marginal speed increase (~0.2m/s walking, 0.05m/s running) when moving perpendicular to the camera's view angle. (Further testing needed.)
+- Child Link has no animations for Walking on Ice and therefore has 0 movement speed on ice.
 - Epona's speeds oscillate with its animation cycle.
-- "Flat Ground" tested at Gerudo Fortress Archery Range.
-- "Uphill" and "Downhill" tested at Death Mountain Trail's upper section.
+- Testing:
+	- "Flat Ground" tested at Gerudo Fortress Archery Range.
+	- "Uphill" and "Downhill" tested at Death Mountain Trail's upper section.
+	- "Swimming" tested at Lake Hylia
+	- "* on Ice" tested at Ice Cavern final puzzle room.
+	- "Tightrope Walking" tested on Deku Tree's spider web floor, 1st floor
 
 <div style={{display:'flex', flexDirection:'row', flexWrap: 'wrap', width:'100%', justifyContent:'space-between', alignItems:'flex-start'}}>
 <div style={{width:'min-content', whiteSpace:'nowrap'}}>
@@ -26,20 +35,34 @@ Link's average movement.
 | ZL Backwalk     | 3.6 m/s     | | |
 | ZL Side-walk    | 3.6 m/s     | | |
 | ZL Forward Walk | 3.5 m/s     | | |
+| Swimming        |      | | |
+| Walking on Ice  | 0 m/s *     | | |
+| Running on Ice  | 0 m/s *     | | |
+| Rolling on Ice  |      | | |
+| Tightrope Walk  |      | | |
+| Tightrope Run   |      | | |
+| Tightrope Roll  |      | | |
 
 </div>
 <div style={{width:'min-content', whiteSpace:'nowrap'}}>
 
 | Adult          | Flat | Downhill | Uphill |
 |----------------|-------------|----------|--------|
-| Walking        | 5.2 m/s     | 5.0 m/s | 4.5 m/s |
-| Running        | 6.3 m/s     | 6.0 m/s | 5.5 m/s |
-| Rolling        | 6.6 m/s     | | |
-| Forward Hop    | 5.2 m/s     | | |
-| ZL Forward Hop | 6.5 m/s     | | |
-| ZL Backwalk    | 3.55 m/s    | | |
-| ZL Sideways    | 3.55 m/s    | | |
-| ZL Forward     | 3.5 m/s     | | |
+| Walking         | 5.2 m/s     | 5.0 m/s | 4.5 m/s |
+| Running         | 6.3 m/s     | 6.0 m/s | 5.5 m/s |
+| Rolling         | 6.6 m/s     | | |
+| Forward Hop     | 5.2 m/s     | | |
+| ZL Forward Hop  | 6.5 m/s     | | |
+| ZL Backwalk     | 3.55 m/s    | | |
+| ZL Sideways     | 3.55 m/s    | | |
+| ZL Forward Walk | 3.5 m/s     | | |
+| Swimming        |      | | |
+| Walking on Ice  |      | | |
+| Running on Ice  |      | | |
+| Rolling on Ice  |      | | |
+| Tightrope Walk  |      | | |
+| Tightrope Run   |      | | |
+| Tightrope Roll  |      | | |
 
 </div>
 </div>
@@ -52,16 +75,8 @@ Link's average movement.
 | Climb Hop Impulse | 5.8 m/s | 7.7 m/s || Whip Boost     | 15.1-16.4 m/s |
 
 
-
-
-
-
-
-
-
-
-
 <YouTubeEmbed video="p4W5ufBA8fg" caption="Comparison video by NotableCass" />
 
 <YouTubeEmbed video="FCRc8Qrt5f8" caption="Comparison video by NotableCass" />
 
+{/* Insert Ice walking video here. */}
