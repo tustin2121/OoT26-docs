@@ -30,7 +30,7 @@ export default async function MermaidConvert(this:LoaderContext<Record<string,ne
 		// await FS.writeFile(outPath, data);
 		this.emitFile(outPath, data as Buffer<ArrayBufferLike>);
 		
-		callback(null, `export default __webpack_public_path__ + ${outPath};`,);
+		callback(null, src);
 	} catch (ex) {
 		callback(ex instanceof Error ? ex : new Error(String(ex)));
 	} finally {
