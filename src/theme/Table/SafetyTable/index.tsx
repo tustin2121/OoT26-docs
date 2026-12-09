@@ -1,6 +1,8 @@
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
-import useGlobalData from '@docusaurus/useGlobalData';
+
+
+
 
 interface SafetyData {
 	func: string;
@@ -29,7 +31,7 @@ const DATA:SafetyData[] = [
 	{ func:'Common_ShutterEnemy', flags: 0x28C8, desc:'Locked in with enemy' },
 	{ func:'Common_DisableWarp',  flags: 0x28C8, desc:'After boss fight blue warp' },
 	{ func:'Get_StoneOfForest',   flags: 0x2CE8, desc:'Gohma' },
-	{ func:'SafeOfSpirit',   flags: 0x2CE8, desc:'Twinrova' },
+	{ func:'SageOfSpirit',   flags: 0x2CE8, desc:'Twinrova' },
 	{ func:'MiniGame',            flags: 0x04C8, desc:'Chest Minigame' },
 	{ func:'Market_Item_Bottle_TutorialEvent',   flags: 0x2CE8, desc:'Bottle Tutorial' },
 	{ func:'Defeat_Ganon',        flags: 0x2CE8, },

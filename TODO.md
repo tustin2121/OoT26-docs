@@ -11,8 +11,10 @@ Things to test:
 - [X] Test if Chus can be used on KD
 	- Conclusion: they cannot.
 - [ ] Test what happens if you get enough gs tokens to get an upgrade.
+	- [ ] "Changed checks for when bombchu are allowed to be given to you"
 	- [ ] 1.1 vs 1.0
 - [X] Test fighting Twinrova as child with both shields
+- [ ] Test ragdolling
 
 Documentation:
 - [X] Get speed values for walking, running, rolling, roll-hopping.
