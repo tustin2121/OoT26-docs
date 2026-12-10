@@ -1,0 +1,57 @@
+---
+versions:
+  1.0.0: true
+  1.1.1: true
+  1.1.2: "true"
+  1.1.3: true
+# 1.1.4: false
+tags: [ adult, major, hammer, load, v1.0.0, v1.1.3 ]
+discoverer: Torje
+contributors: [ Toti Sauce ]
+slug: /glitches/infinite-swing-glitch
+title: Infinite Swing Glitch (ISG)
+description: |
+  Loading a save while swinging the hammer or deku stick will make the next attack do double damage.
+---
+import DiscordEmbed from '@site/src/theme/Embed/Generic';
+import YouTubeEmbed from '@site/src/theme/Embed/YouTube';
+
+
+# How it Works
+If you load a save while you're swinging your hammer, after the load, the hammer will have a constantly active hurtbox. If you swing the hammer, the hurtbox will end at the end of the swing and end the glitch.
+
+There is code in the game specifically to stop the sword from having this effect, to patch the original game's Infinite Sword Glitch. ([jakezsr](https://discord.com/channels/1513960405364375593/1580618266655858728/1580636617855475795)) But that code isn't present for the item slot, so any swingable item slot item (hammer, deku sticks) can have ISG apply to them.
+
+You can use a few techniques to take out the hammer without swinging it, including...
+- Cancelling the hammer swing with an item swap, [JSC-style](/glitches/jump-slash-cancel)
+- Rolling and pressing the hammer button at the same time ([jakezsr](https://discord.com/channels/1513960405364375593/1580618266655858728/1580633915813666887))
+- Backhopping and pressing the hammer button at the same time.
+- Cancelling a roll-swing with a backflip ([Toti Sauce](https://discord.com/channels/1513960405364375593/1580618266655858728/1580634242700939358))
+- [Pulling the ocarina](https://www.youtube.com/watch?v=AoJVTN8TJLc).
+
+The game limits per-enemy how many times a single swing can hit, so your attack will not repeatedly hit like in the original game. The hammer has to be put away and taken back out for another hit to register.
+
+If you use a Deku Stick, the stick will break when it hits something, unlike in original OoT. However, the stick breaking resets the above one-hit-per-swing rule, thus allowing things like the Bongo one-cycle embedded below. You must quick draw (roll while pulling out the stick) in order to perform this multi-stick hit.
+
+The damage done by the infinite hitbox is the last amount of damage done by the item currently being held. Unlike original OoT, it does not transfer damage types to other items. ([jakezsr](https://discord.com/channels/1513960405364375593/1580618266655858728/1580653401220325492))
+
+Like other load glitches, this effect isn't tied to the save file and will not carry over a game reboot.
+
+# How to Avoid
+Don't use animation cancels.
+
+# How to Exploit
+
+## Double Damage
+This glitch was first experienced by runners practicing Iron Knuckle Fights sometimes doing double damage with the hammer. No one knew why for a couple weeks.
+
+<DiscordEmbed video="28dmgkill_1_edit" src="https://discord.com/channels/1513960405364375593/1513964864161452082/1573786564390293574" />
+<DiscordEmbed video="20261203154013-01M8YXJX767QWMRP0V8ZQ7JQMG" src="https://discord.com/channels/1513960405364375593/1513964350652809467/1578164943054831747" />
+
+It was later discovered that the loading a save game while swinging the hammer would produce double damage on the next swing. This stacked on top of double damage from jump slash. Any hammer swing can be used to store the double damage, and any hammer swing use up the stored double damage. (You cannot stack doublings with multiple save-loads, we've tried.)
+
+Then, we discovered that this was caused by the hammer's hurtbox being continually active after the load.
+
+## ISG is Back!
+
+<YouTubeEmbed video="aYqZxW-biFU" caption="Bongo-Bongo 1-Cycle using 13 sticks with ISG" />

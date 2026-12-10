@@ -117,6 +117,7 @@ const config: Config = {
 				{ from: [`/glitches/major/jsc`], to: `/glitches/jump-slash-cancel` },
 				{ from: [`/glitches/major/chest-minigame`], to: `/glitches/chest-minigame-storage` },
 				{ from: [`/glitches/major/bottle-oob`], to: `/glitches/bottle-oob` },
+				{ from: [`/glitches/hammer-double-damage`], to: `/glitches/infinite-swing-glitch` },
 			],
 		}],
 	],
