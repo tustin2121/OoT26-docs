@@ -13,12 +13,12 @@ title: Infinite Swing Glitch (ISG)
 description: |
   Loading a save while swinging the hammer or deku stick will make their hurtboxes stay active until the next swing.
 ---
+import TechRef from '@site/src/theme/TechRef';
 import DiscordEmbed from '@site/src/theme/Embed/Generic';
 import YouTubeEmbed from '@site/src/theme/Embed/YouTube';
 
-
 ## How it Works
-If you load a save while you're swinging your hammer, after the load, the hammer will have a constantly active hurtbox. If you swing the hammer, the hurtbox will end at the end of the swing and end the glitch.
+If you load a save while you're swinging your hammer, after the load, the hammer will have a constantly active hurtbox. If you swing the hammer, the hammer will do double damage (presumably two hurtboxes overlapping) and then the glitch ends.
 
 There is code in the game specifically to stop the sword from having this effect, to patch the original game's Infinite Sword Glitch. ([jakezsr](https://discord.com/channels/1513960405364375593/1580618266655858728/1580636617855475795)) But that code isn't present for the item slot, so any swingable item slot item (hammer, deku sticks) can have ISG apply to them.
 
@@ -37,12 +37,14 @@ The damage done by the infinite hitbox is the last amount of damage done by the 
 
 Like other load glitches, this effect isn't tied to the save file and will not carry over a game reboot.
 
-# How to Avoid
+## How to Avoid
 Don't use animation cancels.
 
-# How to Exploit
+## How to Exploit
 
-## Double Damage
+<TechRef link="zsr" anchor="tech/isg" />
+
+### Double Damage
 This glitch was first experienced by runners practicing Iron Knuckle Fights sometimes doing double damage with the hammer. No one knew why for a couple weeks.
 
 <DiscordEmbed video="28dmgkill_1_edit" src="https://discord.com/channels/1513960405364375593/1513964864161452082/1573786564390293574" />
@@ -52,6 +54,6 @@ It was later discovered that the loading a save game while swinging the hammer w
 
 Then, we discovered that this was caused by the hammer's hurtbox being continually active after the load.
 
-## ISG is Back!
+### ISG is Back!
 
 <YouTubeEmbed video="aYqZxW-biFU" caption="Bongo-Bongo 1-Cycle using 13 sticks with ISG" />
