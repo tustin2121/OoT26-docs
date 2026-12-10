@@ -5,6 +5,12 @@ versions:
   1.1.2: true
   1.1.3: false
 tags: [ child, major, v1.0.0, v1.1.1, v1.1.2 ]
+# discoverer: username
+# contributors: [ username ]
+slug: /glitches/chest-minigame-storage
+title: Chest Minigame Storage
+description: |
+  AKA, "Chest Storage"
 ---
 import YouTubeEmbed from '@site/src/theme/Embed/YouTube';
 import TechRef from '@site/src/theme/TechRef';
@@ -16,12 +22,12 @@ The treasure chest game is a shop in Castle Town that is only open at night. In 
 
 In this game, the treasure chest minigame has special handling for if the player dies while playing the game. This is because the game generally doesn't disallow items to be used except in the Hall of Fallen Foes. So the player is free to screw around however. If the player dies, the proprietor of the game yells at Link and brings him back to the start of the game without Link actually suffering a death.
 
-This unique trait means that this minigame can be used to escape situations that would otherwsie be inescapable, such as other minigames or the [bottle tutorial](/glitches/major/bottle-oob).
+This unique trait means that this minigame can be used to escape situations that would otherwsie be inescapable, such as other minigames or the [bottle tutorial](/glitches/bottle-oob).
 
 Interestingly, none of the other minigames seem to care if you die during them -- you simply die like normal and reload from the save before the game started -- so the Chest Minigame is unique in that respect.
 
 
-This was fixed in 1.1.3 by shrinking the talk radius of the shop owner to only encompass the carpet in front of the desk. Additionally, a "cannot exit right now" leaving radius was put around the treasure chest shop ([Piggachew](https://discord.com/channels/1513960405364375593/1572647787282170106/1578266320976351233)), so even if the door was removed via [Actor Unload](/glitches/bgs-child/actor-unload), you still cannot get far.
+This was fixed in 1.1.3 by shrinking the talk radius of the shop owner to only encompass the carpet in front of the desk. Additionally, a "cannot exit right now" leaving radius was put around the treasure chest shop ([Piggachew](https://discord.com/channels/1513960405364375593/1572647787282170106/1578266320976351233)), so even if the door was removed via [Actor Unload](/glitches/actor-unload), you still cannot get far.
 
 ## How it Works
 <TechRef link='findings' section='9.14' anchor="#914-the-safety-section-gamesafetymgrs-setting-and-flags-v131072-from-the-disassembly-the-two-values-read-in-game-100-checked-in-game" />

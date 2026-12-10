@@ -106,17 +106,31 @@ const config: Config = {
 		[ `@docusaurus/plugin-client-redirects`, {
 			redirects: [
 				{ from: [`/research/minigame-flag`], to: `/research/mechanics/minigame-flag` },
-				{ from: [`/glitches/major/bomb-tpose`], to: `/glitches/minor/bomb-tpose` },
-				{ from: [`/glitches/minor/haunted-wasteland-quicksand`], to: `/glitches/tiny/haunted-wasteland-quicksand` },
-				{ from: [`/glitches/minor/heart-transfer`], to: `/glitches/tiny/heart-transfer` },
-				{ from: [`/glitches/minor/spin-attack-magic`], to: `/glitches/tiny/spin-attack-magic` },
+				{ from: [`/glitches/major/bomb-tpose`], to: `/glitches/bomb-tpose` },
+				{ from: [`/glitches/minor/haunted-wasteland-quicksand`], to: `/glitches/haunted-wasteland-quicksand` },
+				{ from: [`/glitches/minor/spin-attack-magic`], to: `/glitches/spin-attack-magic` },
+				
+				{ from: ['/glitches/minor/heart-transfer', `/glitches/tiny/heart-transfer`], to: `/glitches/load-transfer` },
+				{ from: [`/glitches/new-game/kokiri-shop`], to: `/glitches/kokiri-shop-sold-out` },
+				{ from: [`/glitches/minor/silver-scale`], to: `/glitches/upgrade-overwrite` },
+				{ from: [`/glitches/minor/hover-jump`], to: `/glitches/hover-boots-jump` },
+				{ from: [`/glitches/major/jsc`], to: `/glitches/jump-slash-cancel` },
+				{ from: [`/glitches/major/chest-minigame`], to: `/glitches/chest-minigame-storage` },
+				{ from: [`/glitches/major/bottle-oob`], to: `/glitches/bottle-oob` },
 			],
 		}],
 	],
 
 	presets: [
 		[ 'classic', {
-			docs: {
+			docs: { 
+				// include: ['**/*.{md,mdx,tsx}'],
+				// exclude: [
+				// 	'**/_*.{js,jsx,ts,tsx,md,mdx}',
+				// 	'**/_*/**',
+				// 	'**/*.test.{js,jsx,ts,tsx}',
+				// 	'**/__tests__/**',
+				// ],
 				routeBasePath: '/',
 				sidebarPath: './sidebars.ts',
 				editUrl: 'https://github.com/tustin2121/OoT26-docs/edit/master/',

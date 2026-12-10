@@ -81,3 +81,9 @@ softlock:
 crash:
   label: Crash-Prone
   description: Glitches that can cause the game to crash.
+load:
+  label: Load Glitch
+  description: |
+    Glitches which arise from loading a save file while you're doing something else.
+    The thing you're doing will often carry over to the freshly loaded save file.
+  

@@ -78,7 +78,7 @@ export default function glitchIndexDataPlugin(context: LoadContext): Plugin {
 				
 				glitches.push({
 					title: frontMatter.title as string ?? extractTitle(content, PATH.basename(path, '.mdx')),
-					permalink: `/glitches/${path.slice(0, -4)}`,
+					permalink: frontMatter.slug as string ?? `/glitches/${path.slice(0, -4)}`,
 					versions: frontMatter.versions as any,
 				});
 			}));
