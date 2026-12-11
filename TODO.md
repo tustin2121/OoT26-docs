@@ -15,10 +15,16 @@ Things to test:
 	- [ ] 1.1 vs 1.0
 - [X] Test fighting Twinrova as child with both shields
 - [ ] Test ragdolling
+- [X] Test running man's safety flags and any flags it sets with disabling loading zones in hyrule field.
+	- Can clear the minigame with the cucoo minigame in Lon Lon? But it doesn't clear loading zones?
+	- Falling in the GV river forfeits the race?
+
 
 Documentation:
 - [X] Get speed values for walking, running, rolling, roll-hopping.
 	- [X] Test speeds for swimming, ice walking, tight-rope walking
+- [ ] Phillip Skip
+	- [ ] Save system talk to the mechanics page.
 - [ ] Go through the Minor Glitches Documentation: https://discord.com/channels/1513960405364375593/1568770375783809104
 - [ ] Document Ragdoll Clip https://discord.com/channels/1513960405364375593/1513964864161452082/1569801261203722293  https://fixupx.com/orcinfo/status/2120166586707488983?a=vExQ8Ys5VMoekWfGV2E&s=46
 - [ ] Put this video on Actor Unload in a section about actors respawning for cutscenes. https://discord.com/channels/1513960405364375593/1572647787282170106/1572703626336538738

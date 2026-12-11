@@ -1,0 +1,75 @@
+---
+versions:
+#   1.0.0: true
+  1.1.1: true
+#   1.1.2: false
+#   1.1.3: false
+tags: [ child, adult, major, v1.1.1, unknown, v?.?.? ]
+discoverer: phillip1872r
+# contributors: [ username ]
+slug: /glitches/phillip-skip
+title: Phillip Skip
+description: |
+  A hypothetical glitch where you just warp randomly to a default map after going to the bathroom for five-to-ten minutes.
+unlisted: true  # Built-in, remove to list page
+---
+
+On December 1st, 2026, at 16:36 UTC, a user named phillip1872r entered the discord server and wrote [his first message](https://discord.com/channels/1513960405364375593/1513964864161452082/1577362753818066975).
+
+![](/img/phillip-skip-first-msg.png)
+
+Thus began a day and a half of scrambling to try and find this thing he experienced. 
+
+Phillip is an OoT98 speedrunner, as he spoke about doing HESSes up DMT. He was playing OoT26 casually for the first time. He had bought the game a when it first came out, loaded it up and got past the intro, then saved there and hadn't had the chance to play it until December 1st. He loaded up that fresh save file on his console, which he has kept offline because he was interested in potentially speedrunning the game and knew better than to let Nintendo update it. So even though 1.1.3 had dropped earlier that day, he was playing on 1.1.1.
+
+In this casual playthrough, he had just beaten Dodongo's Cavern and had been directed to go see the great fairy at the top of Death Mountain. On his way up the mountain, he stopped by the cow grotto, checking in on the cow for a moment, before heading the rest of the way up the mountain. When he tells it, he never mentions anything about an eruption happening. Once he was at the top of the mountain, he ran by Keapora and blew up the bombable wall. He ran about halfway down the hallway into the fairy fountain, just before you could really hear the music, the paused the game and saved.
+
+He went away from the console for about 5-10 minutes at this time, leaving the game running on the right-most menu. When he returned, he went to press B to cancel out of the menu, but was too used to other console at that moment and thus accidentally hit A instead, making another manual save. Once he actually unpaused, something strange happened: Link turned around and walked away as the screen faded to black, as if Link was walking through a load zone. When Link reappeared, he was adult and standing at the bottom of Death Mountain Trail, as if he just came in from Kakariko. This warp looked not unlike what you would see on SloperinaGZ if you warped to another map, but he was on console playing casually and hadn't even looked into the speedrunning scene yet. (Also, Sloperina makes sure to change Link's equipment on warp, but he had child's equipment, not unlike when the game warps you to an adult map and isn't expecting you to change age.) 
+{/* TODO: link "Puberty Skip" here. */}
+
+After this happened, he loaded his manual save again and tried to reproduce it, but failed to do so. He perhaps didn't know about the clip capture button on his Switch 2, so he didn't think to capture a clip to share. When he couldn't reproduce it himself, he came into the discord to ask about it. And he continued playing his casual playthrough. By the time we were all asking him questions, he had gotten magic and went to Castle Town to collect the Great Spin from the fairy outside the castle. He made another manual save at some point later, presumably unaware that you were allowed only one manual save in this game. He later provided this screenshot to us, captured via the Windows Snipping Tool as he ran the game through his capture card:
+
+![](/img/phillip-skip-ss.png)
+
+He kept playing the game casually as he was talking to us, getting up to Zora's domain before realizing that he no longer had any saves from when the glitch happened.
+
+
+As phillip himself [summed it up later](https://discord.com/channels/1513960405364375593/1513964864161452082/1577585503581110343):
+> I got the bottle and visited the house on the other side of the village. After that, I opened the gate and headed up towards Darunia.
+> 
+> I obtained Saria’s Song, got the Goron Bracelet and completed Dodongo’s Cavern (DC) 100%, collecting everything inside.
+> 
+> Afterwards, I headed further up the mountain to get Din’s Fire. On the way, I destroyed two boulders with a single bomb.
+> 
+> I then entered a grotto, explored it briefly and eventually unlocked the Great Fairy’s Fountain to obtain Din’s Fire.
+> 
+> After walking a little further into the hallway, I went AFK. I saved my game, came back approximately 5–10 minutes later and saved again because I wanted to close the menu.
+> 
+> After closing the menu, Link moved in a small half-circle towards the left and backwards. Not 100% a turn Almost immediately, the screen went black and I spawned outside.
+> 
+> I’m not entirely sure whether I had already seen the initial cutscene, so that part was a little confusing.
+But I was in the weird adult state
+
+We grilled him repeatedly on all of these facts, and his story remained consistent. Except he didn't have any other proof of the glitch happening. In trying to reproduce the glitch, we explored / discovered the following:
+- The area where the warp happened has several overlapping Areas on it with different functions. That spot in particular is between culling the mountain's eruption and loading the fairy fountain's atmosphere and music. ([Tustin2121](https://discord.com/channels/1513960405364375593/1513964864161452082/1577377505629839463), [Tustin2121](https://discord.com/channels/1513960405364375593/1513964864161452082/1577518548945866983))
+- We tried to see if there was some [potential of a memory leak](https://discord.com/channels/1513960405364375593/1513964864161452082/1577564557814005770) that could have been exacerbated by the AFK period. There did seem to be a slow memory leak when tested on recomp, but the game seemed to do a large garbage collection after it reached a certain threshold. There's no out-of-memory blood moon anymore in this game. ([Tustin2121](https://discord.com/channels/1513960405364375593/1513964864161452082/1577532255725686936), )
+- We looked into the eruption area and how it worked and why it might not have triggered. ([Tustin2121](https://discord.com/channels/1513960405364375593/1513964864161452082/1577406506863694056), [RoboRotembo](https://discord.com/channels/1513960405364375593/1513964864161452082/1577452254628417676), [oussama](https://discord.com/channels/1513960405364375593/1513964864161452082/1577465587842424963))
+- There is some sort of glitch with grottos where if you leave a certain glitchy way (nothing a casual would do on their playthrough) the grotto can disable all interactions with NPCs and/or triggers. ([Brando](https://discord.com/channels/1513960405364375593/1513964864161452082/1577580021932097586))
+- We analyzed the save system's quirks to explain the gaps shown in the screenshot ([Xin](https://discord.com/channels/1513960405364375593/1513964864161452082/1577542622090756217))
+{/* TODO Link save system */}
+- People have played through from a fresh file to see if anything might have helped cause the glitch.
+- We questioned and discussed his behavior for if he's a troll ([Brando](https://discord.com/channels/1513960405364375593/1513964864161452082/1577548288062656614), [varnish017](https://discord.com/channels/1513960405364375593/1513964864161452082/1577553644243521599), [RoboRotembo](https://discord.com/channels/1513960405364375593/1513964864161452082/1577556781024936036)) but he seems genuine and [aware](https://discord.com/channels/1513960405364375593/1513964864161452082/1577443538126504118) of how outlandish his claim is.
+
+
+## How it Works
+
+
+
+
+## How to Avoid
+You just naturally avoid it by playing the game.
+
+## How to Exploit
+If you know, let us know. For all we know it's a troll.
+
+
