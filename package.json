@@ -38,6 +38,7 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "remark-gfm": "^4.0.1",
+    "rsuite-table": "^5.19.3",
     "yamljs": "^0.3.0"
   },
   "devDependencies": {

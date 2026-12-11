@@ -28,12 +28,17 @@ const SAFETY_FLAGS = {
 
 const DATA:SafetyData[] = [
 	// { func:'0x00000000',          flags: 0x0040,  },
-	{ func:'Common_ShutterEnemy', flags: 0x28C8, desc:'Locked in with enemy' },
+	{ func:'Common_ShutterEnemy', flags: 0x28C8, desc:'Locked in with enemy' }, // lizalfos in Dc count
 	{ func:'Common_DisableWarp',  flags: 0x28C8, desc:'After boss fight blue warp' },
 	{ func:'Get_StoneOfForest',   flags: 0x2CE8, desc:'Gohma' },
-	{ func:'SageOfSpirit',   flags: 0x2CE8, desc:'Twinrova' },
-	{ func:'MiniGame',            flags: 0x04C8, desc:'Chest Minigame' },
+	{ func:'SageOfSpirit',        flags: 0x2CE8, desc:'Twinrova' },
+	{ func:'MiniGame',            flags: 0x04C8, desc:'Chest Minigame, Bombchu game' },
+	{ func:'MiniGame_TimeStop',   flags: 0x14C8, desc:'Shooting Gallery' },
 	{ func:'Market_Item_Bottle_TutorialEvent',   flags: 0x2CE8, desc:'Bottle Tutorial' },
+	{ func:'Get_StoneOfWater_MiddleBoss',        flags: 0x2CE8, desc:'Miniboss' },
+	{ func:'Get_StoneOfFire',    flags: 0x2CE8, desc:'KD' },
+	{ func:'Get_StoneOfWater',    flags: 0x2CE8, desc:'Baranade' },
+	{ func:'DoorOfTime',          flags: 0x2CE8, desc:'Ocarina of Time Cutscene' },
 	{ func:'Defeat_Ganon',        flags: 0x2CE8, },
 ];
 

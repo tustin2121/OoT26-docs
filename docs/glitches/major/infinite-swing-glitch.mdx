@@ -17,6 +17,13 @@ import TechRef from '@site/src/theme/TechRef';
 import DiscordEmbed from '@site/src/theme/Embed/Generic';
 import YouTubeEmbed from '@site/src/theme/Embed/YouTube';
 
+When you load a save while swinging the hammer, a deku stick, or a bottle, the hitbox on that item will persist through the load and remain active until your next swing. This has two effects:
+- When you next swing the item, it will do twice as much damage as normally expected.
+- If you pull the item out without swinging it, it can passively hit any given object *once* with the stored attack. Groups of enemies fall as you walk by.
+    - Hitting a given object repeatedly requires you to refresh the hitbox, usually by putting the item away and pulling it back out again.
+
+<DiscordEmbed video="2026121021105900_c" src="https://discord.com/channels/1513960405364375593/1580618266655858728/1580634537401131090" />
+
 ## How it Works
 If you load a save while you're swinging your hammer, after the load, the hammer will have a constantly active hurtbox. If you swing the hammer, the hammer will do double damage (presumably two hurtboxes overlapping) and then the glitch ends.
 
@@ -27,18 +34,26 @@ You can use a few techniques to take out the hammer without swinging it, includi
 - Rolling and pressing the hammer button at the same time ([jakezsr](https://discord.com/channels/1513960405364375593/1580618266655858728/1580633915813666887))
 - Backhopping and pressing the hammer button at the same time.
 - Cancelling a roll-swing with a backflip ([Toti Sauce](https://discord.com/channels/1513960405364375593/1580618266655858728/1580634242700939358))
-- [Pulling the ocarina](https://www.youtube.com/watch?v=AoJVTN8TJLc).
+- Pulling the ocarina.
 
-The game limits per-enemy how many times a single swing can hit, so your attack will not repeatedly hit like in the original game. The hammer has to be put away and taken back out for another hit to register.
+<YouTubeEmbed video="AoJVTN8TJLc" src="https://www.youtube.com/watch?v=AoJVTN8TJLc" caption="Pulling the ocarina." />
+
+:::warning
+The game limits how many times a given hitbox can hit an enemy or object. This is how the game makes it so you don't one-shot every enemy with a single sword swing. So your attack will not repeatedly hit a given enemy or object, like in the original game.
+:::
+
+In order to do multiple hits on a single enemy, the hammer has to be put away and taken back out for another hit to register.
 
 If you use a Deku Stick, the stick will break when it hits something, unlike in original OoT. However, the stick breaking resets the above one-hit-per-swing rule, thus allowing things like the Bongo one-cycle embedded below. You must quick draw (roll while pulling out the stick) in order to perform this multi-stick hit.
+
+<DiscordEmbed video="20261210-12-17-52-rockroom" src="https://discord.com/channels/1513960405364375593/1580618266655858728/1580634825692291072" />
 
 The damage done by the infinite hitbox is the last amount of damage done by the item currently being held. Unlike original OoT, it does not transfer damage types to other items. ([jakezsr](https://discord.com/channels/1513960405364375593/1580618266655858728/1580653401220325492))
 
 Like other load glitches, this effect isn't tied to the save file and will not carry over a game reboot.
 
 ## How to Avoid
-Don't use animation cancels.
+Don't load a save while swinging a hammer or deku stick.
 
 ## How to Exploit
 
@@ -56,4 +71,7 @@ Then, we discovered that this was caused by the hammer's hurtbox being continual
 
 ### ISG is Back!
 
+This glitch was named "Infinite Swing Glitch" to match the previous acronym "ISG" for "Infinite Sword Glitch" in OoT98; because OoT26's version of the glitch explicitly forbids the sword from using it, but allows other items to be swung, this word swap was needed.
+
 <YouTubeEmbed video="aYqZxW-biFU" caption="Bongo-Bongo 1-Cycle using 13 sticks with ISG" />
+<DiscordEmbed video="20261210184521-01M9GMB63JH4ZE4ANT4T2TYHE9" src="https://discord.com/channels/1513960405364375593/1580618266655858728/1580657192049320041" />
