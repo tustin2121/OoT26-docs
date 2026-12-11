@@ -9,4 +9,65 @@ This category of glitches arises from equipping a two-handed weapon (Biggoron's 
 
 Most prominent of these are glitches that arise for some reason when Link dies and gets revived by a fairy. Link's ragdoll and the Biggoron's Sword do not interact well in these situations and things go haywire for a while.
 
+
+## Definitions
+
+As defined by [Deku Link](https://discord.com/channels/1513960405364375593/1570073463614472336/1580757148185526283), corrected with new info.
+
+**"Body" vs "Soul"**: Link's model is the "body", and this glitch separates it from the "soul", where the game thinks Link is in the physics world.
+
+**Geddan Setup**: Stand against a wall as child at low health with a two-handed sword.  Body separates from soul.
+
+**Gedan Boost**: While your body is separated from your soul, take damage and Link launches from his soul's location to his body's location.  [On 1.0.0](/research/changelog), can build enough speed to clip through a wall.
+
+**Ragdoll Death Glitch**: If you stay in the Geddan Setup for long enough for your body to touch the bottom of the map, you activate the ragdoll death glitch which remains active until you title screen or become adult.  When active, dying causes Link to downwarp to the bottom of the map, void out, then respawn where you initially died.
+
+**Actor Delete**: With the Ragdoll Death Glitch active, die.  If Link falls forward and touches certain actors, [they can be deleted](/glitches/actor-unload).
+
+**Ragdoll Death Launch**: With the Ragdoll Death Glitch active, take damage while running or rolling. If done right, your body will ragdoll out of control towards a certain focal point. The focal point seems to be related to previous places you have ragdolled before (or 0,0,0 if you haven't ragdolled yet this play session). Survives loads. Seems to be much more powerful on 1.0.0 with minor clip potential.
+
+
+## Ragdoll Types
+Thanks to [NovaOOT](https://discord.com/channels/1513960405364375593/1513964864161452082/1571647469593559141) for finding this information.
+
+- **Rolling_Strong**:
+	- Enemy_DungeonBoss_Ganon: sword swings, punches, charge
+	- Enemy_DungeonBoss_BongoBongo: charge, punches
+	- Enemy_DungeonBoss_BongoBongo_LeftHand / _RightHand: kick, arm sweeps
+	- Enemy_MiddleBoss_DarkLink: fully charged spin attack, some sword hits
+	- Enemy_Moblin_Club: club smash
+	- Enemy_MoblinClub_ShockWave: the smash's shockwave
+	- Enemy_DungeonBoss_Twinrova: body contact
+- **Rolling_Medium**:
+	- Item_Bomb, Item_Bombchu, Obj_BombFlower, Npc_Hylia_ImperialSoldier_Bomb
+	- Enemy_Amos, Enemy_BabyDodongo, Enemy_Beamos, Enemy_Bubble (all colours), Enemy_CrazyFloorTile, Enemy_Dodongo, Enemy_Floormaster, Enemy_Freezard, Enemy_IronKnuckle (Black, Silver, White, Nabooru), Enemy_Leever_Big, Enemy_LikeLike
+	- Enemy_MiddleBoss_BigOcto, Enemy_MiddleBoss_FlareDancer, Enemy_MiddleBoss_GerudoThief, Enemy_Moblin, Enemy_Octorok, Enemy_Peahat, Enemy_ShellBlade, Enemy_Skulltula, Enemy_Stalfos, Enemy_Tentacle (all colours), Enemy_TrickyDoor, 
+	- Barinade, King Dodongo, Ganondorf, Gohma, Morpha, Phantom Ganon, Volvagia, Dark Link, 
+	- Ganondorf and Phantom Ganon light balls and shockwaves
+	- Ganon's shock squirts and thunder
+	- Volvagia's fire breath
+	- King Dodongo's fire
+	- Twinrova's guard-break blasts and fire and ice fields, beams reflected off the Mirror Shield
+	-  horses, Gorons, Skull Kids, Npc_Kokiri_006, Ruto, Npc_Hylia_RunningMan_Child
+	- Fire Temple lava and moving floors, 
+	- Forest Temple falling ceiling
+	- Ganon's Castle barrier and broken floor
+	- falling and rolling rocks, moving spikes, fire, pots, liftable rocks
+- **Rolling_RestraintThrown**:
+	- Enemy_LikeLiEnemy_DungeonBoss_BongoBongo
+- **ImmediateDown**:
+	- Enemy_Wallmaster: (event Enemy_Wallmaster_ReturnToEntrance)
+	- Enemy_DungeonBoss_BongoBongo: (BongoBongoClapEnd)
+- **Pressed** (Crushed?) 
+	- havent found anything specific labeled with it
+- **DownLand** (Fall Damage):
+	- RagdollPlayerDownLand
+- **DeadStand** 
+	- Normal death while standing
+- **DeadDown** 
+	- Death while falling over, swimming, underwater
+- **AirDead** 
+	- Dies midair
+
+
 <DocCardList />

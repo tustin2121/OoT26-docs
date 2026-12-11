@@ -28,6 +28,7 @@ Documentation:
 - [ ] Go through the Minor Glitches Documentation: https://discord.com/channels/1513960405364375593/1568770375783809104
 - [ ] Document Ragdoll Clip https://discord.com/channels/1513960405364375593/1513964864161452082/1569801261203722293  https://fixupx.com/orcinfo/status/2120166586707488983?a=vExQ8Ys5VMoekWfGV2E&s=46
 - [ ] Put this video on Actor Unload in a section about actors respawning for cutscenes. https://discord.com/channels/1513960405364375593/1572647787282170106/1572703626336538738
+- [ ] Document Play with Dog Delay https://discord.com/channels/1513960405364375593/1572120580268753006/1572120580268753006
 
 Other: 
 - [ ] confirm this on OoTGZ "You can hit a Beamos enemy in its eye <Changed>with a slingshot or arrow</Changed> to stun it temporarily, not unlike deku nuts did in the OG. Deku nuts still work as well."
