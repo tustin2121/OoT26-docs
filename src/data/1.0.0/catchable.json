@@ -1,0 +1,20 @@
+{
+	"Animal_Butterfly": "capture component",
+	"Animal_ButterflyToFairy": "capture component",
+	"Animal_Fish_Blue": "bottle target, in-bottle item",
+	"Animal_Insect": "bottle target, in-bottle item",
+	"Obj_BlueFire_A_03": "bottle target",
+	"Obj_BlueFire_A_04": "bottle target",
+	"Obj_BlueFire_A_05": "bottle target",
+	"Obj_Fairy": "bottle target, capture component",
+	"Obj_FairySpirit": "bottle target, capture component",
+	"Obj_Fairy_FromButterfly": "bottle target, capture component",
+	"Obj_Fairy_HidingHole_FairyFountain": "bottle target, capture component",
+	"Obj_Spirit_Poe": "bottle target",
+	"Obj_Spirit_PoeFlat": "bottle target",
+	"Obj_Spirit_PoeFlat_Event": "bottle target",
+	"Obj_Spirit_PoeHyrule": "bottle target",
+	"Obj_Spirit_PoeSharp": "bottle target",
+	"Obj_Spirit_PoeSharp_Event": "bottle target",
+	"Obj_Spirit_Poe_Big": "bottle target"
+}
