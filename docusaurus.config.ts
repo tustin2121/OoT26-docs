@@ -4,6 +4,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 
 import glitchIndexDataPlugin from './src/plugins/glitch-index-data';
 import docsensePlugin, { type DocsensePluginOptions } from './src/plugins/docusaurus-plugin/src';
+import { CustomizedSidebarItemsGenerator } from './src/plugins/sidebar-generator';
 // import mermaidLoader from './src/plugins/mermaid-loader';
 
 const assetConfigPlugin = ():Plugin => ({
@@ -144,6 +145,7 @@ const config: Config = {
 				remarkPlugins: [
 					// TODO https://github.com/ipikuka/remark-flexible-toc ?
 				],
+				sidebarItemsGenerator: CustomizedSidebarItemsGenerator,
 			},
 			blog: false,
 			pages: false,

@@ -150,3 +150,14 @@ table tr:nth-child(2n) > .sticky-col::before,
 table thead tr > .sticky-col::before {
 	background-color: color(from var(--ifm-table-stripe-background) srgb r g b) ;
 }
+
+section.footnotes {
+	font-size: small;
+	margin-top: 2rem;
+}
+section.footnotes h2 {
+	font-size: 1rem;
+}
+section.footnotes p {
+	margin: 0
+}
