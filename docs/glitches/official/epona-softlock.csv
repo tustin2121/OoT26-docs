@@ -1,0 +1,157 @@
+date,time,frame,source,map,x,y,z,link_state,type,hash,name,old,new,note
+
+// Talk to Ingo, get into horse racing
+15/12/2026 00:28:58,11098.59,262172,game,HyruleField_Adult,-79.70,150.59,229.39,EvtTalk,Bool,0x8811e37d,Get_Epona_Ingo_IsTalkAboutLonLonRanch,0,1,
+15/12/2026 00:29:25,11125.50,263722,game,HyruleField_Adult,-87.79,150.60,235.45,EvtTalk,Bool,0x09f80812,HavePlayedEvent.Npc_Hylia_Ingo_002_Adult_D_T,0,1,
+15/12/2026 00:29:25,11125.50,263722,game,HyruleField_Adult,-87.79,150.60,235.45,EvtTalk,Bool,0x47693791,LonLonRanch_GambleRace_NearChair,0,1,
+
+// Try to mount Epona without song
+15/12/2026 00:29:51,11151.63,265240,game,HyruleField_Adult,-101.94,152.39,262.92,EvtTalk,Bool,0x9f7690f3,Horse_IsRide,0,1,
+15/12/2026 00:29:52,11152.93,265314,game,HyruleField_Adult,-102.93,152.26,262.18,EvtTalk,Bool,0x9f7690f3,Horse_IsRide,1,0,
+15/12/2026 00:29:59,11159.58,265694,game,HyruleField_Adult,-100.16,150.59,264.22,Wait,Bool,0xef9c359d,HavePlayedEvent.Get_Epona_HorseRidingPlaying_FallOffFromEpona,0,1,
+
+// Get on another horse, talk to Ingo
+15/12/2026 00:30:14,11175.02,266601,game,HyruleField_Adult,-112.12,152.41,249.43,Wait,Bool,0x9f7690f3,Horse_IsRide,0,1,
+15/12/2026 00:30:24,11184.65,267106,game,HyruleField_Adult,-89.12,152.42,235.41,EvtTalk,Bool,0x4b1d3174,HaveTalked_Special.Get_Epona_HorseRidingPlaying_Npc_Hylia_Ingo_002_Adult_Talk_Event79,0,1,
+15/12/2026 00:30:24,11184.65,267106,game,HyruleField_Adult,-89.12,152.42,235.41,EvtTalk,Bool,0x699df6b8,MiniGame_Unlock_GambleRace,0,1,
+15/12/2026 00:30:24,11184.65,267106,game,HyruleField_Adult,-89.12,152.42,235.41,EvtTalk,Bool,0x9f639dda,Npc_Hylia_Ingo_Adult_ByTheWay,0,1,
+
+// Get into the gamble race
+15/12/2026 00:31:12,11232.95,269907,game,HyruleField_Adult,-84.38,152.42,230.13,EvtHorseWait,Bool,0xf1826d42,HavePlayedEvent.Dm_LonLon_0020,0,1,
+15/12/2026 00:31:12,11232.95,269907,game,HyruleField_Adult,-84.38,152.42,230.13,EvtHorseWait,Bool,0xd8b22cc7,LonLonRanch_GambleRaceAfterFirstDemo,0,1,
+15/12/2026 00:31:16,11236.91,270122,game,HyruleField_Adult,-84.38,152.42,230.13,HorseWait,Bool,0x3bc72d9e,HavePlayedEvent.Npc_Hylia_Ingo_002_Adult_C1_T,0,1,
+15/12/2026 00:31:16,11236.91,270122,game,HyruleField_Adult,-84.38,152.42,230.13,HorseWait,Bool,0x47693791,LonLonRanch_GambleRace_NearChair,1,0,
+
+// After the race
+15/12/2026 00:31:39,11259.92,271239,game,HyruleField_Adult,-91.58,152.35,222.15,HorseCourbette,Bool,0x136a394b,LonLonRanch_HavePlayedGambleRace,0,1,
+15/12/2026 00:31:41,11261.56,271321,game,HyruleField_Adult,-91.86,150.83,221.08,DismountHorse,Bool,0x9f7690f3,Horse_IsRide,1,0,
+15/12/2026 00:31:54,11274.51,272088,game,HyruleField_Adult,-77.29,150.59,229.56,EvtTalk,Bool,0xf70b83b6,HaveTalked_Special.Get_Epona_Sub_Get_Epona_GambleRaceAfter_Event103,0,1,
+15/12/2026 00:31:55,11276.39,272201,game,HyruleField_Adult,-77.29,150.59,229.56,EvtTalk,Bool,0x88e7338c,LonLonRanch_GambleRaceLoseOtherThanEpona,0,1,
+15/12/2026 00:31:55,11276.45,272204,game,HyruleField_Adult,-77.29,150.59,229.56,EvtTalk,Bool,0x2edc90ef,HavePlayedEvent.Sub_Get_Epona_GambleRace_End,0,1,
+15/12/2026 00:31:59,11280.32,272412,game,HyruleField_Adult,-69.77,150.53,220.20,EvtTalk,Bool,0x90505106,HavePlayedEvent.Npc_Hylia_Malon_Adult_C0_N,0,1,
+
+// Talk to Malon after gamble race
+15/12/2026 00:33:17,11357.80,276985,game,HyruleField_Adult,-67.54,150.60,211.52,EvtTalk,Enum,0x92431c55,Step_Get_Epona,Ready,GuideToLonLonRanchAdult,
+15/12/2026 00:33:17,11357.84,276987,game,HyruleField_Adult,-67.54,150.60,211.52,EvtTalk,Bool,0xe585fd8c,HavePlayedEvent.Npc_Hylia_Malon_Adult_C0_T,0,1,
+
+---
+
+// Warp directly to Lon Lon Child
+15/12/2026 00:33:43,11384.46,278512,game,HyruleField_Adult,-67.21,150.60,210.46,EvtWait,String,0x3ad1fd51,Sequence_ReservedEventStarterName,,FindCuccoStartPos,
+15/12/2026 00:33:43,11384.46,278512,game,HyruleField_Adult,-67.21,150.60,210.46,EvtWait,String,0xa242ccc2,Sequence_ReservedBootEventName,,OcarinaWarp_Arrive,
+15/12/2026 00:33:43,11384.46,278512,game,HyruleField_Adult,-67.21,150.60,210.46,EvtWait,String,0xee27bf71,Sequence_ReservedNextBanc,,HyruleField_Child,
+15/12/2026 00:33:43,11384.46,278512,game,HyruleField_Adult,-67.21,150.60,210.46,EvtWait,String,0x0b570ab2,Sequence_ReservedNextStartPosName,,FindCuccoStartPos,
+15/12/2026 00:33:43,11384.46,278512,sloperinaGZ,HyruleField_Adult,-67.21,150.60,210.46,EvtWait,String,0x3ad1fd51,Sequence_ReservedEventStarterName,FindCuccoStartPos,,
+15/12/2026 00:33:44,11384.98,278544,game,HyruleField_Child,-67.21,150.60,210.45,Wait,area,0x1d6189da,Sequence_CurrentBanc,HyruleField_Adult,HyruleField_Child,entrance FindCuccoStartPos; arrival event OcarinaWarp_Arrive; starter FindCuccoStartPos
+15/12/2026 00:33:44,11385.41,278570,game,HyruleField_Child,-67.21,150.60,210.45,Wait,Bool,0xcea220d3,Sequence_IsChildhood,0,1,
+15/12/2026 00:33:49,11390.44,278848,game,HyruleField_Child,-54.91,150.70,199.01,Wait,Bool,0xa4cead89,Npc_Ingo_Act_Farmear_Now,0,1,
+15/12/2026 00:33:50,11391.23,278882,game,HyruleField_Child,-54.91,150.70,199.01,Wait,String,0xa242ccc2,Sequence_ReservedBootEventName,OcarinaWarp_Arrive,,
+15/12/2026 00:33:50,11391.23,278882,game,HyruleField_Child,-54.91,150.70,199.01,Wait,String,0xee27bf71,Sequence_ReservedNextBanc,HyruleField_Child,,
+15/12/2026 00:33:50,11391.23,278882,game,HyruleField_Child,-54.91,150.70,199.01,Wait,String,0x0b570ab2,Sequence_ReservedNextStartPosName,FindCuccoStartPos,,
+
+// Misplaced Market Cutscene
+15/12/2026 00:34:08,11409.07,279874,game,HyruleField_Child,-85.11,150.60,235.27,DemoOcarinamove_ed,Bool,0x4c71b9d9,HyruleCastle_MalonArea,0,1,
+15/12/2026 00:34:19,11420.30,280494,game,HyruleField_Child,-91.24,150.60,244.11,DemoOcarinamove_ed,String,0xa130b479,Npc_Hylia_RunningMan_Child_ASCommand,,Run,
+15/12/2026 00:34:36,11436.85,281449,game,HyruleField_Child,-91.06,150.60,243.94,EvtTalk,Bool,0x291f87b2,IsMalonAppear_Market,1,0,
+15/12/2026 00:34:38,11439.43,281603,game,HyruleField_Child,-91.06,150.60,243.94,EvtTalk,Enum,0x92431c55,Step_Get_Epona,GuideToLonLonRanchAdult,GuideToLonLonRanch,
+15/12/2026 00:34:39,11439.48,281606,game,HyruleField_Child,-91.06,150.60,243.94,Wait,Bool,0xd60293c6,HavePlayedEvent.Npc_Hylia_Malon_Child_C3_T,0,1,
+15/12/2026 00:34:39,11439.64,281614,game,HyruleField_Child,-91.06,150.60,243.94,Wait,Bool,0x2b50c14a,HavePlayedEvent.Npc_Hylia_Malon_Child_C0_N,0,1,
+
+// Talk to Malon at Lon Lon Child
+15/12/2026 00:34:54,11454.65,282464,game,HyruleField_Child,-91.06,150.60,243.94,EvtTalk,Bool,0xf800e596,IsNpc_Hylia_Malon_Child_Talk_00_Played,0,1,
+15/12/2026 00:34:54,11454.65,282464,game,HyruleField_Child,-91.06,150.60,243.94,EvtTalk,Enum,0x92431c55,Step_Get_Epona,GuideToLonLonRanch,ReadyForGetEponaSong,
+15/12/2026 00:34:57,11458.36,282684,game,HyruleField_Child,-91.06,150.60,243.94,EvtTalk,Bool,0x548128dd,IsTalk_MalonInLonLonRanch,0,1,
+15/12/2026 00:34:58,11458.58,282697,game,HyruleField_Child,-91.06,150.60,243.94,EvtTalk,Bool,0x63ccae30,Forbid_MelodyGet_Epona,1,0,
+15/12/2026 00:34:58,11458.58,282697,game,HyruleField_Child,-91.06,150.60,243.94,EvtTalk,Bool,0xf3b9d4d8,HavePlayedEvent.Npc_Hylia_Malon_Child_C0_T,0,1,
+15/12/2026 00:34:58,11458.58,282697,game,HyruleField_Child,-91.06,150.60,243.94,EvtTalk,Bool,0x10d47e08,IsNpc_Hylia_Malon_Child_Talk_02_Played,0,1,
+
+// Get Epona's Song
+15/12/2026 00:35:27,11487.55,284369,game,HyruleField_Child,-90.65,150.60,246.35,DemoOcarinaCorrect,String,0x58e02405,UI_MessageTargetActorName,,Item_Melody_EponaSong,
+15/12/2026 00:35:27,11487.55,284369,game,HyruleField_Child,-90.65,150.60,246.35,DemoOcarinaCorrect,Bool,0xb492ac33,IsGet.Item_Melody_EponaSong,0,1,
+15/12/2026 00:37:21,11601.74,290745,game,HyruleField_Child,-90.65,150.60,246.35,C03,Bool,0xf4e14ac4,HavePlayedGetEvent.Item_Melody_EponaSong,0,1,
+15/12/2026 00:37:39,11620.12,291829,game,HyruleField_Child,-92.77,150.60,241.69,EvtWait,Bool,0x63ccae30,Forbid_MelodyGet_Epona,0,1,
+15/12/2026 00:37:39,11620.12,291829,game,HyruleField_Child,-92.77,150.60,241.69,EvtWait,Enum,0x92431c55,Step_Get_Epona,ReadyForGetEponaSong,AfterGetEponaSong,
+15/12/2026 00:37:39,11620.19,291832,game,HyruleField_Child,-92.77,150.60,241.69,EvtWait,Bool,0xdb8433f7,HavePlayedEvent.Dm_MelodyGet_Epona,0,1,
+15/12/2026 00:37:39,11620.19,291832,game,HyruleField_Child,-92.77,150.60,241.69,EvtWait,Bool,0xd192f348,HavePlayedEvent.Get_EponaSong,0,1,
+
+---
+
+// Warp to Market
+15/12/2026 00:45:24,12085.37,319578,game,HyruleField_Adult,-67.21,150.60,210.46,EvtWait,String,0x3ad1fd51,Sequence_ReservedEventStarterName,,GameOverRespawn,
+15/12/2026 00:45:24,12085.37,319578,game,HyruleField_Adult,-67.21,150.60,210.46,EvtWait,String,0xa242ccc2,Sequence_ReservedBootEventName,,OcarinaWarp_Arrive,
+15/12/2026 00:45:24,12085.37,319578,game,HyruleField_Adult,-67.21,150.60,210.46,EvtWait,String,0xee27bf71,Sequence_ReservedNextBanc,,Market_Child,
+15/12/2026 00:45:24,12085.37,319578,game,HyruleField_Adult,-67.21,150.60,210.46,EvtWait,String,0x0b570ab2,Sequence_ReservedNextStartPosName,,GameOverRespawn,
+15/12/2026 00:45:24,12085.37,319578,sloperinaGZ,HyruleField_Adult,-67.21,150.60,210.46,EvtWait,String,0x3ad1fd51,Sequence_ReservedEventStarterName,GameOverRespawn,,
+15/12/2026 00:45:25,12085.85,319608,game,Market_Child,-67.21,150.60,210.45,Wait,area,0x1d6189da,Sequence_CurrentBanc,HyruleField_Adult,Market_Child,entrance GameOverRespawn; arrival event OcarinaWarp_Arrive; starter GameOverRespawn
+15/12/2026 00:45:25,12085.85,319608,game,Market_Child,-67.21,150.60,210.45,Wait,Bool,0x82cce1c8,Sequence_IsAnotherLoadArea,0,1,
+15/12/2026 00:45:25,12086.10,319623,game,Market_Child,-67.21,150.60,210.45,Wait,Bool,0xcea220d3,Sequence_IsChildhood,0,1,
+15/12/2026 00:45:33,12093.81,320043,game,Market_Child,-13.66,100.09,6.75,Wait,Bool,0x64d0868a,Npc_Hylia_065_Child_ArrivedAction2,0,1,
+15/12/2026 00:45:34,12095.29,320063,game,Market_Child,-13.66,100.09,6.75,Wait,String,0xa242ccc2,Sequence_ReservedBootEventName,OcarinaWarp_Arrive,,
+15/12/2026 00:45:34,12095.29,320063,game,Market_Child,-13.66,100.09,6.75,Wait,String,0xee27bf71,Sequence_ReservedNextBanc,Market_Child,,
+15/12/2026 00:45:34,12095.29,320063,game,Market_Child,-13.66,100.09,6.75,Wait,String,0x0b570ab2,Sequence_ReservedNextStartPosName,GameOverRespawn,,
+
+// Leave to Hyrule Field
+15/12/2026 00:47:31,12211.80,325879,game,Market_Child,-1.92,102.12,71.81,EvtWait,String,0x3ad1fd51,Sequence_ReservedEventStarterName,,HyruleField_FrontOfMarket,
+15/12/2026 00:47:31,12211.80,325879,game,Market_Child,-1.92,102.12,71.81,EvtWait,String,0xa242ccc2,Sequence_ReservedBootEventName,,Dm_SY_BancChangeArrive,
+15/12/2026 00:47:31,12211.80,325879,game,Market_Child,-1.92,102.12,71.81,EvtWait,String,0xee27bf71,Sequence_ReservedNextBanc,,HyruleField_Child,
+15/12/2026 00:47:31,12211.80,325879,game,Market_Child,-1.92,102.12,71.81,EvtWait,String,0x0b570ab2,Sequence_ReservedNextStartPosName,,HyruleField_FrontOfMarket,
+15/12/2026 00:47:32,12212.49,325921,game,HyruleField_Child,-1.92,102.12,71.82,Wait,area,0x1d6189da,Sequence_CurrentBanc,Market_Child,HyruleField_Child,entrance HyruleField_FrontOfMarket; arrival event Dm_SY_BancChangeArrive; starter HyruleField_FrontOfMarket
+15/12/2026 00:47:35,12216.42,326103,game,HyruleField_Child,-0.04,150.66,32.16,Wait,Bool,0x98a32ef7,SubEvent_RunnningRace_BancChangeGoAreaIn,1,0,
+15/12/2026 00:47:36,12216.73,326109,game,HyruleField_Child,-0.04,150.61,32.17,Move,String,0xa130b479,Npc_Hylia_RunningMan_Child_ASCommand,,Run,
+15/12/2026 00:47:36,12217.47,326129,game,HyruleField_Child,-0.04,150.61,32.86,Move,String,0x3ad1fd51,Sequence_ReservedEventStarterName,HyruleField_FrontOfMarket,,
+15/12/2026 00:47:36,12217.47,326129,game,HyruleField_Child,-0.04,150.61,32.86,Move,String,0xa242ccc2,Sequence_ReservedBootEventName,Dm_SY_BancChangeArrive,,
+15/12/2026 00:47:36,12217.47,326129,game,HyruleField_Child,-0.04,150.61,32.86,Move,String,0xee27bf71,Sequence_ReservedNextBanc,HyruleField_Child,,
+15/12/2026 00:47:36,12217.47,326129,game,HyruleField_Child,-0.04,150.61,32.86,Move,String,0x0b570ab2,Sequence_ReservedNextStartPosName,HyruleField_FrontOfMarket,,
+
+// Enter Lon Lon
+15/12/2026 00:47:57,12238.11,327160,game,HyruleField_Child,-38.18,148.58,131.98,Move,Bool,0xa4cead89,Npc_Ingo_Act_Farmear_Now,0,1,
+15/12/2026 00:48:08,12248.85,327726,game,HyruleField_Child,-59.99,150.02,184.42,Move,Bool,0x493997f2,IsArrived_LonLonRanch_AfterMalonAppear,0,1,
+15/12/2026 00:48:08,12248.85,327726,game,HyruleField_Child,-59.99,150.02,184.42,Move,Bool,0x291f87b2,IsMalonAppear_Market,1,0,
+15/12/2026 00:48:19,12259.86,328279,game,HyruleField_Child,-85.80,150.60,235.16,Move,Bool,0x4c71b9d9,HyruleCastle_MalonArea,0,1,
+15/12/2026 00:48:19,12260.28,328302,game,HyruleField_Child,-86.76,150.60,237.06,Move,Bool,0x2b50c14a,HavePlayedEvent.Npc_Hylia_Malon_Child_C0_N,0,1,
+
+// Talk to Malon
+15/12/2026 00:52:04,12484.82,341678,game,HyruleField_Child,-90.27,150.60,244.06,EvtTalk,Bool,0xf800e596,IsNpc_Hylia_Malon_Child_Talk_00_Played,0,1,
+15/12/2026 00:52:04,12484.82,341678,game,HyruleField_Child,-90.27,150.60,244.06,EvtTalk,Enum,0x92431c55,Step_Get_Epona,GuideToLonLonRanchAdult,ReadyForGetEponaSong,
+15/12/2026 00:52:18,12498.85,342496,game,HyruleField_Child,-90.27,150.60,244.06,EvtTalk,Bool,0x548128dd,IsTalk_MalonInLonLonRanch,0,1,
+15/12/2026 00:52:18,12499.30,342520,game,HyruleField_Child,-90.27,150.60,244.06,EvtTalk,Bool,0x63ccae30,Forbid_MelodyGet_Epona,1,0,
+15/12/2026 00:52:18,12499.30,342520,game,HyruleField_Child,-90.27,150.60,244.06,EvtTalk,Bool,0xf3b9d4d8,HavePlayedEvent.Npc_Hylia_Malon_Child_C0_T,0,1,
+15/12/2026 00:52:18,12499.30,342520,game,HyruleField_Child,-90.27,150.60,244.06,EvtTalk,Bool,0x10d47e08,IsNpc_Hylia_Malon_Child_Talk_02_Played,0,1,
+
+// Warp to Adult Lon Lon
+15/12/2026 01:01:14,13034.59,374354,game,HyruleField_Child,-89.93,150.60,243.08,EvtWait,String,0x3ad1fd51,Sequence_ReservedEventStarterName,,HyruleField_FrontOfMarket,
+15/12/2026 01:01:14,13034.59,374354,game,HyruleField_Child,-89.93,150.60,243.08,EvtWait,String,0xa242ccc2,Sequence_ReservedBootEventName,,Dm_SY_BancChangeArrive,
+15/12/2026 01:01:14,13034.59,374354,game,HyruleField_Child,-89.93,150.60,243.08,EvtWait,String,0xee27bf71,Sequence_ReservedNextBanc,,HyruleField_Adult,
+15/12/2026 01:01:14,13034.59,374354,game,HyruleField_Child,-89.93,150.60,243.08,EvtWait,String,0x0b570ab2,Sequence_ReservedNextStartPosName,,HyruleField_FrontOfMarket,
+15/12/2026 01:01:14,13034.97,374377,game,HyruleField_Child,-89.93,150.60,243.08,Wait,String,0xa130b479,Npc_Hylia_RunningMan_Child_ASCommand,Run,,
+15/12/2026 01:01:14,13035.09,374385,game,HyruleField_Adult,-89.93,150.60,243.08,Wait,area,0x1d6189da,Sequence_CurrentBanc,HyruleField_Child,HyruleField_Adult,entrance HyruleField_FrontOfMarket; arrival event Dm_SY_BancChangeArrive; starter HyruleField_FrontOfMarket
+15/12/2026 01:01:14,13035.09,374385,game,HyruleField_Adult,-89.93,150.60,243.08,Wait,Bool,0x82cce1c8,Sequence_IsAnotherLoadArea,1,0,
+15/12/2026 01:01:15,13035.55,374412,game,HyruleField_Adult,-89.93,150.60,243.08,Wait,Bool,0xcea220d3,Sequence_IsChildhood,1,0,
+15/12/2026 01:01:20,13041.19,374676,game,HyruleField_Adult,-0.05,150.47,33.03,Move,String,0x3ad1fd51,Sequence_ReservedEventStarterName,HyruleField_FrontOfMarket,,
+15/12/2026 01:01:20,13041.19,374676,game,HyruleField_Adult,-0.05,150.47,33.03,Move,String,0xa242ccc2,Sequence_ReservedBootEventName,Dm_SY_BancChangeArrive,,
+15/12/2026 01:01:20,13041.19,374676,game,HyruleField_Adult,-0.05,150.47,33.03,Move,String,0xee27bf71,Sequence_ReservedNextBanc,HyruleField_Adult,,
+15/12/2026 01:01:20,13041.19,374676,game,HyruleField_Adult,-0.05,150.47,33.03,Move,String,0x0b570ab2,Sequence_ReservedNextStartPosName,HyruleField_FrontOfMarket,,
+15/12/2026 01:01:27,13047.93,374985,game,HyruleField_Adult,-7.31,149.81,66.62,Move,Bool,0xa4cead89,Npc_Ingo_Act_Farmear_Now,1,0,
+
+// Talk to Malon again
+15/12/2026 01:02:45,13126.11,379377,game,HyruleField_Adult,-66.76,150.60,210.21,EvtTalk,Enum,0x92431c55,Step_Get_Epona,ReadyForGetEponaSong,GuideToLonLonRanchAdult,
+
+// Warp directly to Lon Lon Child again
+15/12/2026 01:04:55,13255.70,386667,game,HyruleField_Adult,-67.02,150.60,209.75,EvtWait,String,0x3ad1fd51,Sequence_ReservedEventStarterName,,FindCuccoStartPos,
+15/12/2026 01:04:55,13255.70,386667,game,HyruleField_Adult,-67.02,150.60,209.75,EvtWait,String,0xa242ccc2,Sequence_ReservedBootEventName,,OcarinaWarp_Arrive,
+15/12/2026 01:04:55,13255.70,386667,game,HyruleField_Adult,-67.02,150.60,209.75,EvtWait,String,0xee27bf71,Sequence_ReservedNextBanc,,HyruleField_Child,
+15/12/2026 01:04:55,13255.70,386667,game,HyruleField_Adult,-67.02,150.60,209.75,EvtWait,String,0x0b570ab2,Sequence_ReservedNextStartPosName,,FindCuccoStartPos,
+15/12/2026 01:04:55,13255.70,386667,sloperinaGZ,HyruleField_Adult,-67.02,150.60,209.75,EvtWait,String,0x3ad1fd51,Sequence_ReservedEventStarterName,FindCuccoStartPos,,
+15/12/2026 01:04:55,13256.23,386699,game,HyruleField_Child,-67.02,150.60,209.75,Wait,area,0x1d6189da,Sequence_CurrentBanc,HyruleField_Adult,HyruleField_Child,entrance FindCuccoStartPos; arrival event OcarinaWarp_Arrive; starter FindCuccoStartPos
+15/12/2026 01:04:56,13256.75,386717,game,HyruleField_Child,-67.02,150.60,209.75,Wait,Bool,0xcea220d3,Sequence_IsChildhood,0,1,
+15/12/2026 01:05:02,13262.66,386993,game,HyruleField_Child,-54.91,150.70,199.01,Wait,Bool,0xa4cead89,Npc_Ingo_Act_Farmear_Now,0,1,
+15/12/2026 01:05:02,13262.73,386995,game,HyruleField_Child,-54.91,150.70,199.01,Wait,Bool,0x63ccae30,Forbid_MelodyGet_Epona,0,1,
+15/12/2026 01:05:03,13263.57,387020,game,HyruleField_Child,-54.91,150.70,199.01,Wait,String,0xa242ccc2,Sequence_ReservedBootEventName,OcarinaWarp_Arrive,,
+15/12/2026 01:05:03,13263.57,387020,game,HyruleField_Child,-54.91,150.70,199.01,Wait,String,0xee27bf71,Sequence_ReservedNextBanc,HyruleField_Child,,
+15/12/2026 01:05:03,13263.57,387020,game,HyruleField_Child,-54.91,150.70,199.01,Wait,String,0x0b570ab2,Sequence_ReservedNextStartPosName,FindCuccoStartPos,,
+15/12/2026 01:05:11,13271.64,387386,game,HyruleField_Child,-59.25,150.70,197.61,DemoOcarinamove_ed,String,0xa130b479,Npc_Hylia_RunningMan_Child_ASCommand,,Walk,
+15/12/2026 01:05:34,13294.69,388610,game,HyruleField_Child,-82.61,150.60,230.43,DemoOcarinamove_ed,Bool,0x64d0868a,Npc_Hylia_065_Child_ArrivedAction2,1,0,
+15/12/2026 01:05:47,13308.31,389394,game,HyruleField_Child,-82.61,150.60,230.43,DemoOcarinamove_ed,String,0xa130b479,Npc_Hylia_RunningMan_Child_ASCommand,Walk,Run,
+
+
+

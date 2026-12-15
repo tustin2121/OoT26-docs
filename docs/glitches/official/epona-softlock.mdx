@@ -10,13 +10,36 @@ tags: [ child, adult, major, official, softlock, v1.0.0, v1.1.1 ]
 slug: /glitches/epona-softlock
 title: Epona Softlock
 description: |
-  The firet offically recognized bug fix, fixing something that was plaguing casual players.
+  The first officially recognized bug fix, fixing something that was plaguing casual players.
 ---
+import epona1 from '@site/res/0400486024dec000_2026-12-15_01-36-35-500.png';
+import epona2 from '@site/res/0400486024dec000_2026-12-15_01-36-46-041.png';
 
 There were multiple reports from casual players saying that if they became adult before getting Epona's song, that they were locked out of ever getting it. Young Malon would act as if the player already had the song and wouldn't react to the player pulling the ocarina.
 
 ## How it Works
-More research in to this to be done.
+The quest "Malon's Friend" is tracked by the story flag `Step_Get_Epona`. It has the following states:
+- `Ready` - (Quest not yet added to Threads of Time)
+- `GuideToLonLonRanch` - Talked to child Malon after getting Zelda's Lullaby
+- `GuideToLonLonRanchAdult` - Talked to adult Malon after losing to Talon in a gambling race.
+- `ReadyForGetEponaSong` - Child Malon has introduced Link to Epona and recommends pulling out the Ocarina.
+- `AfterGetEponaSong` - Link has learned Epona's Song
+- `ReadyForGambleRace` - Adult Link has tamed adult Epona. (TODO confirm)
+- `AfterTalkMalon` - Talked with adult Malon after taming Epona (TODO confirm)
+- `GambleRacePlaying` - Playing the gambling race (TODO confirm)
+- `AfterWonGambleRace` - Trapped in Ingo Ranch by Ingo.
+- `Complete` - Epona has escaped Lon Lon
+
+The problem lies in the `GuideToLonLonRanchAdult` state. Adult Malon seems to be bugged a little if you lose the race to Talon, as she will stand around in the same spot in Ingo Ranch, night and day, repeating the same warning about not challenging Ingo to a race. And every time she does this, she sets `Step_Get_Epona` to `GuideToLonLonRanchAdult`.
+
+<img src={epona1} />
+<img src={epona2} />
+
+If the player meets Epona but doesn't learn Epona's song, the quest is now vulnerable to this softlock, as talking with adult Malon will move the quest backwards from `ReadyForGetEponaSong` to `GuideToLonLonRanchAdult`. But the cutscene that plays with child Malon introducing Link to Epona seems to be checking another flag, probably `IsNpc_Hylia_Malon_Child_Talk_02_Played`. This flag is set by the introduction cutscene but isn't tied to the quest status flag. 
+
+There's also another flag, `Forbid_MelodyGet_Epona`, that is tied to the quest status flag. It seems like the game has a failsafe that runs only in child hyrule field which sets `Forbid_MelodyGet_Epona` to `false` if `Step_Get_Epona` is set to `ReadyForGetEponaSong`, and sets it to `true` otherwise. So when the player has talked to the bugged adult Malon as and returns to Lon Lon as child, the `Forbid_MelodyGet_Epona` is set, thus preventing Malon from responding to Link pulling out the Ocarina.
+
+A potential fix for this would be to check if `IsNpc_Hylia_Malon_Child_Talk_02_Played` is true and force advance `Step_Get_Epona` to `ReadyForGetEponaSong` if it is less than that. Simply setting the quest state like this is enough to clear the softlock and allow Malon to teach the song.
 
 ## How to Avoid
 Make sure to get Epona's song before going adult. 

@@ -3206,11 +3206,7 @@
 				"AttackParams[0].AttackIdentifier": "",
 				"AttackParams[0].AttackIdentifierHash": 0,
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					575954322,
-					3962767906,
-					2203057579
-				],
+				"AttackParams[0].DamageAttributres": [ 575954322, 3962767906, 2203057579 ],
 				"AttackParams[0].DamageElements": [
 					"Fire"
 				],
@@ -3243,11 +3239,7 @@
 				"AttackParams[0].AttackIdentifier": "",
 				"AttackParams[0].AttackIdentifierHash": 0,
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					575954322,
-					3962767906,
-					2203057579
-				],
+				"AttackParams[0].DamageAttributres": [ 575954322, 3962767906, 2203057579 ],
 				"AttackParams[0].DamageElements": [
 					"Fire"
 				],
@@ -3280,11 +3272,7 @@
 				"AttackParams[0].AttackIdentifier": "",
 				"AttackParams[0].AttackIdentifierHash": 0,
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					575954322,
-					874780278,
-					2203057579
-				],
+				"AttackParams[0].DamageAttributres": [ 575954322, 874780278, 2203057579 ],
 				"AttackParams[0].DamageElements": [],
 				"AttackParams[0].DamageIntensity": "Smash",
 				"AttackParams[0].DamageMultiplier": 1.0,
@@ -3473,11 +3461,7 @@
 				"AttackParams[0].AttackIdentifier": "",
 				"AttackParams[0].AttackIdentifierHash": 0,
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					575954322,
-					874780278,
-					2203057579
-				],
+				"AttackParams[0].DamageAttributres": [ 575954322, 874780278, 2203057579 ],
 				"AttackParams[0].DamageElements": [],
 				"AttackParams[0].DamageIntensity": "Smash",
 				"AttackParams[0].DamageMultiplier": 1.0,
@@ -3508,11 +3492,7 @@
 				"AttackParams[0].AttackIdentifier": "",
 				"AttackParams[0].AttackIdentifierHash": 0,
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					874780278,
-					575954322,
-					2203057579
-				],
+				"AttackParams[0].DamageAttributres": [ 874780278, 575954322, 2203057579 ],
 				"AttackParams[0].DamageElements": [],
 				"AttackParams[0].DamageIntensity": "Smash",
 				"AttackParams[0].DamageMultiplier": 1.0,
@@ -3618,11 +3598,7 @@
 				"AttackParams[0].AttackIdentifier": "",
 				"AttackParams[0].AttackIdentifierHash": 0,
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					575954322,
-					3962767906,
-					1890536236
-				],
+				"AttackParams[0].DamageAttributres": [ 575954322, 3962767906, 1890536236 ],
 				"AttackParams[0].DamageElements": [
 					"Fire"
 				],
@@ -3655,11 +3631,7 @@
 				"AttackParams[0].AttackIdentifier": "ヴァルバジアの火の息の燃焼フィールド",
 				"AttackParams[0].AttackIdentifierHash": "ヴァルバジアの火の息の燃焼フィールド",
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					575954322,
-					3962767906,
-					509344661
-				],
+				"AttackParams[0].DamageAttributres": [ 575954322, 3962767906, 509344661 ],
 				"AttackParams[0].DamageElements": [
 					"Fire"
 				],
@@ -11611,11 +11583,7 @@
 				"AttackParams[2].AttackIdentifier": "",
 				"AttackParams[2].AttackIdentifierHash": 0,
 				"AttackParams[2].AttackType": 4168386002,
-				"AttackParams[2].DamageAttributres": [
-					575954322,
-					3962767906,
-					2203057579
-				],
+				"AttackParams[2].DamageAttributres": [ 575954322, 3962767906, 2203057579 ],
 				"AttackParams[2].DamageElements": [
 					"Fire"
 				],
@@ -12014,11 +11982,7 @@
 				"AttackParams[0].AttackIdentifier": "",
 				"AttackParams[0].AttackIdentifierHash": 0,
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					2203057579,
-					575954322,
-					415778361
-				],
+				"AttackParams[0].DamageAttributres": [ 2203057579, 575954322, 415778361 ],
 				"AttackParams[0].DamageElements": [
 					"ElectricShock"
 				],
@@ -12447,11 +12411,7 @@
 				"AttackParams[0].AttackIdentifier": "",
 				"AttackParams[0].AttackIdentifierHash": 0,
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					2467049082,
-					575954322,
-					3962767906
-				],
+				"AttackParams[0].DamageAttributres": [ 2467049082, 575954322, 3962767906 ],
 				"AttackParams[0].DamageElements": [
 					"ElectricShock"
 				],
@@ -12505,11 +12465,7 @@
 				"AttackParams[0].AttackIdentifier": "",
 				"AttackParams[0].AttackIdentifierHash": 0,
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					575954322,
-					3962767906,
-					2203057579
-				],
+				"AttackParams[0].DamageAttributres": [ 575954322, 3962767906, 2203057579 ],
 				"AttackParams[0].DamageElements": [
 					"ElectricShock"
 				],
@@ -12532,11 +12488,7 @@
 				"AttackParams[1].AttackIdentifier": "",
 				"AttackParams[1].AttackIdentifierHash": 0,
 				"AttackParams[1].AttackType": "CounterAttack",
-				"AttackParams[1].DamageAttributres": [
-					575954322,
-					3962767906,
-					2203057579
-				],
+				"AttackParams[1].DamageAttributres": [ 575954322, 3962767906, 2203057579 ],
 				"AttackParams[1].DamageElements": [
 					"ElectricShock"
 				],
@@ -12808,11 +12760,7 @@
 				"AttackParams[0].AttackIdentifier": "",
 				"AttackParams[0].AttackIdentifierHash": 0,
 				"AttackParams[0].AttackType": "ChargeAttack",
-				"AttackParams[0].DamageAttributres": [
-					575954322,
-					2203057579,
-					34441066
-				],
+				"AttackParams[0].DamageAttributres": [ 575954322, 2203057579, 34441066 ],
 				"AttackParams[0].DamageElements": [],
 				"AttackParams[0].DamageIntensity": "Strong",
 				"AttackParams[0].DamageMultiplier": 1.0,
@@ -14158,11 +14106,7 @@
 				"AttackParams[0].AttackIdentifier": "",
 				"AttackParams[0].AttackIdentifierHash": 0,
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					575954322,
-					3962767906,
-					2203057579
-				],
+				"AttackParams[0].DamageAttributres": [ 575954322, 3962767906, 2203057579 ],
 				"AttackParams[0].DamageElements": [],
 				"AttackParams[0].DamageIntensity": "Smash",
 				"AttackParams[0].DamageMultiplier": 1.0,
@@ -15057,11 +15001,7 @@
 				"AttackParams[2].AttackIdentifier": "",
 				"AttackParams[2].AttackIdentifierHash": 0,
 				"AttackParams[2].AttackType": "ChargeAttack",
-				"AttackParams[2].DamageAttributres": [
-					874780278,
-					575954322,
-					2203057579
-				],
+				"AttackParams[2].DamageAttributres": [ 874780278, 575954322, 2203057579 ],
 				"AttackParams[2].DamageElements": [],
 				"AttackParams[2].DamageIntensity": "Strong",
 				"AttackParams[2].DamageMultiplier": 0.75,
@@ -15919,11 +15859,7 @@
 				"AttackParams[2].AttackIdentifier": "",
 				"AttackParams[2].AttackIdentifierHash": 0,
 				"AttackParams[2].AttackType": "ChargeAttack",
-				"AttackParams[2].DamageAttributres": [
-					874780278,
-					575954322,
-					2203057579
-				],
+				"AttackParams[2].DamageAttributres": [ 874780278, 575954322, 2203057579 ],
 				"AttackParams[2].DamageElements": [],
 				"AttackParams[2].DamageIntensity": "Strong",
 				"AttackParams[2].DamageMultiplier": 0.75,
@@ -32717,11 +32653,7 @@
 				"AttackParams[0].AttackIdentifier": "",
 				"AttackParams[0].AttackIdentifierHash": 0,
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					575954322,
-					3962767906,
-					2203057579
-				],
+				"AttackParams[0].DamageAttributres": [ 575954322, 3962767906, 2203057579 ],
 				"AttackParams[0].DamageElements": [],
 				"AttackParams[0].DamageIntensity": "Smash",
 				"AttackParams[0].DamageMultiplier": 1.0,
@@ -33306,11 +33238,7 @@
 				"AttackParams[7].AttackIdentifier": "プレイヤーのジャンプ攻撃",
 				"AttackParams[7].AttackIdentifierHash": "プレイヤーのジャンプ攻撃",
 				"AttackParams[7].AttackType": 4273935856,
-				"AttackParams[7].DamageAttributres": [
-					643282423,
-					2467049082,
-					2895157401
-				],
+				"AttackParams[7].DamageAttributres": [ 643282423, 2467049082, 2895157401 ],
 				"AttackParams[7].DamageElements": [],
 				"AttackParams[7].DamageIntensity": "Weak",
 				"AttackParams[7].DamageMultiplier": 2.0,
@@ -38815,11 +38743,7 @@
 				"AttackParams[0].AttackIdentifier": "",
 				"AttackParams[0].AttackIdentifierHash": 0,
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					575954322,
-					3962767906,
-					2203057579
-				],
+				"AttackParams[0].DamageAttributres": [ 575954322, 3962767906, 2203057579 ],
 				"AttackParams[0].DamageElements": [],
 				"AttackParams[0].DamageIntensity": "Smash",
 				"AttackParams[0].DamageMultiplier": 1.0,
@@ -39799,11 +39723,7 @@
 				"AttackParams[1].AttackIdentifier": "ピーハットのブレード",
 				"AttackParams[1].AttackIdentifierHash": "ピーハットのブレード",
 				"AttackParams[1].AttackType": "Kick",
-				"AttackParams[1].DamageAttributres": [
-					575954322,
-					3962767906,
-					2203057579
-				],
+				"AttackParams[1].DamageAttributres": [ 575954322, 3962767906, 2203057579 ],
 				"AttackParams[1].DamageElements": [],
 				"AttackParams[1].DamageIntensity": "Strong",
 				"AttackParams[1].DamageMultiplier": 1.0,
@@ -39824,11 +39744,7 @@
 				"AttackParams[2].AttackIdentifier": "ピーハットのブレード",
 				"AttackParams[2].AttackIdentifierHash": "ピーハットのブレード",
 				"AttackParams[2].AttackType": "Tail",
-				"AttackParams[2].DamageAttributres": [
-					575954322,
-					3962767906,
-					2203057579
-				],
+				"AttackParams[2].DamageAttributres": [ 575954322, 3962767906, 2203057579 ],
 				"AttackParams[2].DamageElements": [],
 				"AttackParams[2].DamageIntensity": "Strong",
 				"AttackParams[2].DamageMultiplier": 1.0,
@@ -40250,11 +40166,7 @@
 				"AttackParams[1].AttackIdentifier": "ピーハットのブレード",
 				"AttackParams[1].AttackIdentifierHash": "ピーハットのブレード",
 				"AttackParams[1].AttackType": "Kick",
-				"AttackParams[1].DamageAttributres": [
-					575954322,
-					3962767906,
-					2203057579
-				],
+				"AttackParams[1].DamageAttributres": [ 575954322, 3962767906, 2203057579 ],
 				"AttackParams[1].DamageElements": [],
 				"AttackParams[1].DamageIntensity": "Strong",
 				"AttackParams[1].DamageMultiplier": 1.0,
@@ -40275,11 +40187,7 @@
 				"AttackParams[2].AttackIdentifier": "ピーハットのブレード",
 				"AttackParams[2].AttackIdentifierHash": "ピーハットのブレード",
 				"AttackParams[2].AttackType": "Tail",
-				"AttackParams[2].DamageAttributres": [
-					575954322,
-					3962767906,
-					2203057579
-				],
+				"AttackParams[2].DamageAttributres": [ 575954322, 3962767906, 2203057579 ],
 				"AttackParams[2].DamageElements": [],
 				"AttackParams[2].DamageIntensity": "Strong",
 				"AttackParams[2].DamageMultiplier": 1.0,
@@ -59802,11 +59710,7 @@
 				"AttackParams[0].AttackIdentifier": "",
 				"AttackParams[0].AttackIdentifierHash": 0,
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					575954322,
-					3962767906,
-					2203057579
-				],
+				"AttackParams[0].DamageAttributres": [ 575954322, 3962767906, 2203057579 ],
 				"AttackParams[0].DamageElements": [],
 				"AttackParams[0].DamageIntensity": "Strong",
 				"AttackParams[0].DamageMultiplier": 1.0,
@@ -60213,11 +60117,7 @@
 				"AttackParams[0].AttackIdentifier": "",
 				"AttackParams[0].AttackIdentifierHash": 0,
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					575954322,
-					3962767906,
-					2203057579
-				],
+				"AttackParams[0].DamageAttributres": [ 575954322, 3962767906, 2203057579 ],
 				"AttackParams[0].DamageElements": [],
 				"AttackParams[0].DamageIntensity": "Strong",
 				"AttackParams[0].DamageMultiplier": 1.0,
@@ -61809,11 +61709,7 @@
 				"AttackParams[0].AttackIdentifier": "ディンの炎",
 				"AttackParams[0].AttackIdentifierHash": "ディンの炎",
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					2467049082,
-					2895157401,
-					3085962749
-				],
+				"AttackParams[0].DamageAttributres": [ 2467049082, 2895157401, 3085962749 ],
 				"AttackParams[0].DamageElements": [
 					"Fire"
 				],
@@ -62804,11 +62700,7 @@
 				"AttackParams[0].AttackIdentifier": "",
 				"AttackParams[0].AttackIdentifierHash": 0,
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					509344661,
-					2895157401,
-					3085962749
-				],
+				"AttackParams[0].DamageAttributres": [ 509344661, 2895157401, 3085962749 ],
 				"AttackParams[0].DamageElements": [
 					"DekuNut"
 				],
@@ -62844,11 +62736,7 @@
 				"AttackParams[0].AttackIdentifier": "ツインローバのガードブレイクする攻撃",
 				"AttackParams[0].AttackIdentifierHash": "ツインローバのガードブレイクする攻撃",
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					2467049082,
-					1373067240,
-					575954322
-				],
+				"AttackParams[0].DamageAttributres": [ 2467049082, 1373067240, 575954322 ],
 				"AttackParams[0].DamageElements": [
 					"Fire"
 				],
@@ -62908,11 +62796,7 @@
 				"AttackParams[0].AttackIdentifier": "ツインローバのガードブレイクする攻撃",
 				"AttackParams[0].AttackIdentifierHash": "ツインローバのガードブレイクする攻撃",
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					2467049082,
-					1373067240,
-					575954322
-				],
+				"AttackParams[0].DamageAttributres": [ 2467049082, 1373067240, 575954322 ],
 				"AttackParams[0].DamageElements": [
 					"Frozen"
 				],
@@ -75751,11 +75635,7 @@
 				"AttackParams[0].AttackIdentifier": "火柱攻撃",
 				"AttackParams[0].AttackIdentifierHash": "火柱攻撃",
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					575954322,
-					3766490831,
-					509344661
-				],
+				"AttackParams[0].DamageAttributres": [ 575954322, 3766490831, 509344661 ],
 				"AttackParams[0].DamageElements": [
 					"Fire"
 				],
@@ -77323,11 +77203,7 @@
 				"AttackParams[0].AttackIdentifier": "火柱攻撃",
 				"AttackParams[0].AttackIdentifierHash": "火柱攻撃",
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					575954322,
-					3766490831,
-					509344661
-				],
+				"AttackParams[0].DamageAttributres": [ 575954322, 3766490831, 509344661 ],
 				"AttackParams[0].DamageElements": [
 					"Fire"
 				],
@@ -77371,11 +77247,7 @@
 				"AttackParams[0].AttackIdentifier": "火柱攻撃",
 				"AttackParams[0].AttackIdentifierHash": "火柱攻撃",
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					575954322,
-					3766490831,
-					509344661
-				],
+				"AttackParams[0].DamageAttributres": [ 575954322, 3766490831, 509344661 ],
 				"AttackParams[0].DamageElements": [
 					"Fire"
 				],
@@ -80070,11 +79942,7 @@
 				"AttackParams[0].AttackIdentifier": "",
 				"AttackParams[0].AttackIdentifierHash": 0,
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					575954322,
-					3962767906,
-					2203057579
-				],
+				"AttackParams[0].DamageAttributres": [ 575954322, 3962767906, 2203057579 ],
 				"AttackParams[0].DamageElements": [],
 				"AttackParams[0].DamageIntensity": "Strong",
 				"AttackParams[0].DamageMultiplier": 1.0,
@@ -81099,11 +80967,7 @@
 				"AttackParams[1].AttackIdentifier": "",
 				"AttackParams[1].AttackIdentifierHash": 0,
 				"AttackParams[1].AttackType": "ChargeAttack",
-				"AttackParams[1].DamageAttributres": [
-					575954322,
-					3962767906,
-					2203057579
-				],
+				"AttackParams[1].DamageAttributres": [ 575954322, 3962767906, 2203057579 ],
 				"AttackParams[1].DamageElements": [
 					"ElectricShock"
 				],
@@ -93518,11 +93382,7 @@
 				"AttackParams[0].AttackIdentifier": "",
 				"AttackParams[0].AttackIdentifierHash": 0,
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					575954322,
-					3962767906,
-					2203057579
-				],
+				"AttackParams[0].DamageAttributres": [ 575954322, 3962767906, 2203057579 ],
 				"AttackParams[0].DamageElements": [],
 				"AttackParams[0].DamageIntensity": "Strong",
 				"AttackParams[0].DamageMultiplier": 1.0,
@@ -93556,11 +93416,7 @@
 				"AttackParams[0].AttackIdentifier": "",
 				"AttackParams[0].AttackIdentifierHash": 0,
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					575954322,
-					3962767906,
-					2203057579
-				],
+				"AttackParams[0].DamageAttributres": [ 575954322, 3962767906, 2203057579 ],
 				"AttackParams[0].DamageElements": [],
 				"AttackParams[0].DamageIntensity": "Strong",
 				"AttackParams[0].DamageMultiplier": 1.0,
@@ -95372,11 +95228,7 @@
 				"AttackParams[7].AttackIdentifier": "プレイヤーのジャンプ攻撃",
 				"AttackParams[7].AttackIdentifierHash": "プレイヤーのジャンプ攻撃",
 				"AttackParams[7].AttackType": 4273935856,
-				"AttackParams[7].DamageAttributres": [
-					643282423,
-					2467049082,
-					2895157401
-				],
+				"AttackParams[7].DamageAttributres": [ 643282423, 2467049082, 2895157401 ],
 				"AttackParams[7].DamageElements": [],
 				"AttackParams[7].DamageIntensity": "Weak",
 				"AttackParams[7].DamageMultiplier": 2.0,
@@ -96502,11 +96354,7 @@
 				"AttackParams[7].AttackIdentifier": "プレイヤーのジャンプ攻撃",
 				"AttackParams[7].AttackIdentifierHash": "プレイヤーのジャンプ攻撃",
 				"AttackParams[7].AttackType": 4273935856,
-				"AttackParams[7].DamageAttributres": [
-					643282423,
-					2467049082,
-					2895157401
-				],
+				"AttackParams[7].DamageAttributres": [ 643282423, 2467049082, 2895157401 ],
 				"AttackParams[7].DamageElements": [],
 				"AttackParams[7].DamageIntensity": "Weak",
 				"AttackParams[7].DamageMultiplier": 2.0,
@@ -97605,11 +97453,7 @@
 				"AttackParams[7].AttackIdentifier": "プレイヤーのジャンプ攻撃",
 				"AttackParams[7].AttackIdentifierHash": "プレイヤーのジャンプ攻撃",
 				"AttackParams[7].AttackType": 4273935856,
-				"AttackParams[7].DamageAttributres": [
-					643282423,
-					2467049082,
-					2895157401
-				],
+				"AttackParams[7].DamageAttributres": [ 643282423, 2467049082, 2895157401 ],
 				"AttackParams[7].DamageElements": [],
 				"AttackParams[7].DamageIntensity": "Weak",
 				"AttackParams[7].DamageMultiplier": 2.0,
@@ -98894,11 +98738,7 @@
 				"AttackParams[7].AttackIdentifier": "プレイヤーのジャンプ攻撃",
 				"AttackParams[7].AttackIdentifierHash": "プレイヤーのジャンプ攻撃",
 				"AttackParams[7].AttackType": 4273935856,
-				"AttackParams[7].DamageAttributres": [
-					643282423,
-					2467049082,
-					2895157401
-				],
+				"AttackParams[7].DamageAttributres": [ 643282423, 2467049082, 2895157401 ],
 				"AttackParams[7].DamageElements": [],
 				"AttackParams[7].DamageIntensity": "Weak",
 				"AttackParams[7].DamageMultiplier": 2.0,
@@ -99887,11 +99727,7 @@
 				"AttackParams[7].AttackIdentifier": "プレイヤーのジャンプ攻撃",
 				"AttackParams[7].AttackIdentifierHash": "プレイヤーのジャンプ攻撃",
 				"AttackParams[7].AttackType": 4273935856,
-				"AttackParams[7].DamageAttributres": [
-					643282423,
-					2467049082,
-					2895157401
-				],
+				"AttackParams[7].DamageAttributres": [ 643282423, 2467049082, 2895157401 ],
 				"AttackParams[7].DamageElements": [],
 				"AttackParams[7].DamageIntensity": "Weak",
 				"AttackParams[7].DamageMultiplier": 2.0,
@@ -101042,11 +100878,7 @@
 				"AttackParams[0].AttackIdentifier": "",
 				"AttackParams[0].AttackIdentifierHash": 0,
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					509344661,
-					2895157401,
-					3085962749
-				],
+				"AttackParams[0].DamageAttributres": [ 509344661, 2895157401, 3085962749 ],
 				"AttackParams[0].DamageElements": [
 					"DekuNut"
 				],
@@ -101356,11 +101188,7 @@
 				"AttackParams[0].AttackIdentifier": "",
 				"AttackParams[0].AttackIdentifierHash": 0,
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[0].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[0].DamageElements": [
 					"Fire"
 				],
@@ -101383,11 +101211,7 @@
 				"AttackParams[1].AttackIdentifier": "",
 				"AttackParams[1].AttackIdentifierHash": 0,
 				"AttackParams[1].AttackType": "Default",
-				"AttackParams[1].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[1].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[1].DamageElements": [
 					"Fire"
 				],
@@ -101410,11 +101234,7 @@
 				"AttackParams[2].AttackIdentifier": "",
 				"AttackParams[2].AttackIdentifierHash": 0,
 				"AttackParams[2].AttackType": "Default",
-				"AttackParams[2].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[2].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[2].DamageElements": [
 					"Fire"
 				],
@@ -101437,11 +101257,7 @@
 				"AttackParams[3].AttackIdentifier": "",
 				"AttackParams[3].AttackIdentifierHash": 0,
 				"AttackParams[3].AttackType": "Default",
-				"AttackParams[3].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[3].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[3].DamageElements": [
 					"Fire"
 				],
@@ -101464,11 +101280,7 @@
 				"AttackParams[4].AttackIdentifier": "",
 				"AttackParams[4].AttackIdentifierHash": 0,
 				"AttackParams[4].AttackType": "Default",
-				"AttackParams[4].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[4].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[4].DamageElements": [
 					"Fire"
 				],
@@ -101491,11 +101303,7 @@
 				"AttackParams[5].AttackIdentifier": "",
 				"AttackParams[5].AttackIdentifierHash": 0,
 				"AttackParams[5].AttackType": "Default",
-				"AttackParams[5].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[5].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[5].DamageElements": [
 					"Fire"
 				],
@@ -101518,11 +101326,7 @@
 				"AttackParams[6].AttackIdentifier": "",
 				"AttackParams[6].AttackIdentifierHash": 0,
 				"AttackParams[6].AttackType": "Default",
-				"AttackParams[6].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[6].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[6].DamageElements": [
 					"Fire"
 				],
@@ -101545,11 +101349,7 @@
 				"AttackParams[7].AttackIdentifier": "",
 				"AttackParams[7].AttackIdentifierHash": 0,
 				"AttackParams[7].AttackType": "Default",
-				"AttackParams[7].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[7].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[7].DamageElements": [
 					"Fire"
 				],
@@ -101572,11 +101372,7 @@
 				"AttackParams[8].AttackIdentifier": "",
 				"AttackParams[8].AttackIdentifierHash": 0,
 				"AttackParams[8].AttackType": "Default",
-				"AttackParams[8].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[8].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[8].DamageElements": [
 					"Fire"
 				],
@@ -101599,11 +101395,7 @@
 				"AttackParams[9].AttackIdentifier": "",
 				"AttackParams[9].AttackIdentifierHash": 0,
 				"AttackParams[9].AttackType": "Default",
-				"AttackParams[9].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[9].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[9].DamageElements": [
 					"Fire"
 				],
@@ -101626,11 +101418,7 @@
 				"AttackParams[10].AttackIdentifier": "",
 				"AttackParams[10].AttackIdentifierHash": 0,
 				"AttackParams[10].AttackType": "Default",
-				"AttackParams[10].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[10].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[10].DamageElements": [
 					"Fire"
 				],
@@ -101653,11 +101441,7 @@
 				"AttackParams[11].AttackIdentifier": "",
 				"AttackParams[11].AttackIdentifierHash": 0,
 				"AttackParams[11].AttackType": "Default",
-				"AttackParams[11].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[11].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[11].DamageElements": [
 					"Fire"
 				],
@@ -101680,11 +101464,7 @@
 				"AttackParams[12].AttackIdentifier": "",
 				"AttackParams[12].AttackIdentifierHash": 0,
 				"AttackParams[12].AttackType": "Default",
-				"AttackParams[12].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[12].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[12].DamageElements": [
 					"Fire"
 				],
@@ -101707,11 +101487,7 @@
 				"AttackParams[13].AttackIdentifier": "",
 				"AttackParams[13].AttackIdentifierHash": 0,
 				"AttackParams[13].AttackType": "Default",
-				"AttackParams[13].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[13].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[13].DamageElements": [
 					"Fire"
 				],
@@ -101734,11 +101510,7 @@
 				"AttackParams[14].AttackIdentifier": "",
 				"AttackParams[14].AttackIdentifierHash": 0,
 				"AttackParams[14].AttackType": "Default",
-				"AttackParams[14].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[14].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[14].DamageElements": [
 					"Fire"
 				],
@@ -101761,11 +101533,7 @@
 				"AttackParams[15].AttackIdentifier": "",
 				"AttackParams[15].AttackIdentifierHash": 0,
 				"AttackParams[15].AttackType": "Default",
-				"AttackParams[15].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[15].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[15].DamageElements": [
 					"Fire"
 				],
@@ -101788,11 +101556,7 @@
 				"AttackParams[16].AttackIdentifier": "",
 				"AttackParams[16].AttackIdentifierHash": 0,
 				"AttackParams[16].AttackType": "Default",
-				"AttackParams[16].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[16].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[16].DamageElements": [
 					"Fire"
 				],
@@ -101815,11 +101579,7 @@
 				"AttackParams[17].AttackIdentifier": "",
 				"AttackParams[17].AttackIdentifierHash": 0,
 				"AttackParams[17].AttackType": "Default",
-				"AttackParams[17].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[17].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[17].DamageElements": [
 					"Fire"
 				],
@@ -101842,11 +101602,7 @@
 				"AttackParams[18].AttackIdentifier": "",
 				"AttackParams[18].AttackIdentifierHash": 0,
 				"AttackParams[18].AttackType": "Default",
-				"AttackParams[18].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[18].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[18].DamageElements": [
 					"Fire"
 				],
@@ -101888,11 +101644,7 @@
 				"AttackParams[0].AttackIdentifier": "ツインローバのガードブレイクする攻撃",
 				"AttackParams[0].AttackIdentifierHash": "ツインローバのガードブレイクする攻撃",
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					2467049082,
-					1373067240,
-					575954322
-				],
+				"AttackParams[0].DamageAttributres": [ 2467049082, 1373067240, 575954322 ],
 				"AttackParams[0].DamageElements": [
 					"Fire"
 				],
@@ -101952,11 +101704,7 @@
 				"AttackParams[0].AttackIdentifier": "ツインローバのガードブレイクする攻撃",
 				"AttackParams[0].AttackIdentifierHash": "ツインローバのガードブレイクする攻撃",
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					2467049082,
-					1373067240,
-					575954322
-				],
+				"AttackParams[0].DamageAttributres": [ 2467049082, 1373067240, 575954322 ],
 				"AttackParams[0].DamageElements": [
 					"Frozen"
 				],
@@ -102189,11 +101937,7 @@
 				"AttackParams[0].AttackIdentifier": "",
 				"AttackParams[0].AttackIdentifierHash": 0,
 				"AttackParams[0].AttackType": "Default",
-				"AttackParams[0].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[0].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[0].DamageElements": [
 					"Frozen"
 				],
@@ -102216,11 +101960,7 @@
 				"AttackParams[1].AttackIdentifier": "",
 				"AttackParams[1].AttackIdentifierHash": 0,
 				"AttackParams[1].AttackType": "Default",
-				"AttackParams[1].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[1].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[1].DamageElements": [
 					"Frozen"
 				],
@@ -102243,11 +101983,7 @@
 				"AttackParams[2].AttackIdentifier": "",
 				"AttackParams[2].AttackIdentifierHash": 0,
 				"AttackParams[2].AttackType": "Default",
-				"AttackParams[2].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[2].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[2].DamageElements": [
 					"Frozen"
 				],
@@ -102270,11 +102006,7 @@
 				"AttackParams[3].AttackIdentifier": "",
 				"AttackParams[3].AttackIdentifierHash": 0,
 				"AttackParams[3].AttackType": "Default",
-				"AttackParams[3].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[3].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[3].DamageElements": [
 					"Frozen"
 				],
@@ -102297,11 +102029,7 @@
 				"AttackParams[4].AttackIdentifier": "",
 				"AttackParams[4].AttackIdentifierHash": 0,
 				"AttackParams[4].AttackType": "Default",
-				"AttackParams[4].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[4].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[4].DamageElements": [
 					"Frozen"
 				],
@@ -102324,11 +102052,7 @@
 				"AttackParams[5].AttackIdentifier": "",
 				"AttackParams[5].AttackIdentifierHash": 0,
 				"AttackParams[5].AttackType": "Default",
-				"AttackParams[5].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[5].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[5].DamageElements": [
 					"Frozen"
 				],
@@ -102351,11 +102075,7 @@
 				"AttackParams[6].AttackIdentifier": "",
 				"AttackParams[6].AttackIdentifierHash": 0,
 				"AttackParams[6].AttackType": "Default",
-				"AttackParams[6].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[6].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[6].DamageElements": [
 					"Frozen"
 				],
@@ -102378,11 +102098,7 @@
 				"AttackParams[7].AttackIdentifier": "",
 				"AttackParams[7].AttackIdentifierHash": 0,
 				"AttackParams[7].AttackType": "Default",
-				"AttackParams[7].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[7].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[7].DamageElements": [
 					"Frozen"
 				],
@@ -102405,11 +102121,7 @@
 				"AttackParams[8].AttackIdentifier": "",
 				"AttackParams[8].AttackIdentifierHash": 0,
 				"AttackParams[8].AttackType": "Default",
-				"AttackParams[8].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[8].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[8].DamageElements": [
 					"Frozen"
 				],
@@ -102432,11 +102144,7 @@
 				"AttackParams[9].AttackIdentifier": "",
 				"AttackParams[9].AttackIdentifierHash": 0,
 				"AttackParams[9].AttackType": "Default",
-				"AttackParams[9].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[9].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[9].DamageElements": [
 					"Frozen"
 				],
@@ -102459,11 +102167,7 @@
 				"AttackParams[10].AttackIdentifier": "",
 				"AttackParams[10].AttackIdentifierHash": 0,
 				"AttackParams[10].AttackType": "Default",
-				"AttackParams[10].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[10].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[10].DamageElements": [
 					"Frozen"
 				],
@@ -102486,11 +102190,7 @@
 				"AttackParams[11].AttackIdentifier": "",
 				"AttackParams[11].AttackIdentifierHash": 0,
 				"AttackParams[11].AttackType": "Default",
-				"AttackParams[11].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[11].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[11].DamageElements": [
 					"Frozen"
 				],
@@ -102513,11 +102213,7 @@
 				"AttackParams[12].AttackIdentifier": "",
 				"AttackParams[12].AttackIdentifierHash": 0,
 				"AttackParams[12].AttackType": "Default",
-				"AttackParams[12].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[12].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[12].DamageElements": [
 					"Frozen"
 				],
@@ -102540,11 +102236,7 @@
 				"AttackParams[13].AttackIdentifier": "",
 				"AttackParams[13].AttackIdentifierHash": 0,
 				"AttackParams[13].AttackType": "Default",
-				"AttackParams[13].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[13].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[13].DamageElements": [
 					"Frozen"
 				],
@@ -102567,11 +102259,7 @@
 				"AttackParams[14].AttackIdentifier": "",
 				"AttackParams[14].AttackIdentifierHash": 0,
 				"AttackParams[14].AttackType": "Default",
-				"AttackParams[14].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[14].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[14].DamageElements": [
 					"Frozen"
 				],
@@ -102594,11 +102282,7 @@
 				"AttackParams[15].AttackIdentifier": "",
 				"AttackParams[15].AttackIdentifierHash": 0,
 				"AttackParams[15].AttackType": "Default",
-				"AttackParams[15].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[15].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[15].DamageElements": [
 					"Frozen"
 				],
@@ -102621,11 +102305,7 @@
 				"AttackParams[16].AttackIdentifier": "",
 				"AttackParams[16].AttackIdentifierHash": 0,
 				"AttackParams[16].AttackType": "Default",
-				"AttackParams[16].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[16].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[16].DamageElements": [
 					"Frozen"
 				],
@@ -102648,11 +102328,7 @@
 				"AttackParams[17].AttackIdentifier": "",
 				"AttackParams[17].AttackIdentifierHash": 0,
 				"AttackParams[17].AttackType": "Default",
-				"AttackParams[17].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[17].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[17].DamageElements": [
 					"Frozen"
 				],
@@ -102675,11 +102351,7 @@
 				"AttackParams[18].AttackIdentifier": "",
 				"AttackParams[18].AttackIdentifierHash": 0,
 				"AttackParams[18].AttackType": "Default",
-				"AttackParams[18].DamageAttributres": [
-					575954322,
-					2467049082,
-					3962767906
-				],
+				"AttackParams[18].DamageAttributres": [ 575954322, 2467049082, 3962767906 ],
 				"AttackParams[18].DamageElements": [
 					"Frozen"
 				],

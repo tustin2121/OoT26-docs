@@ -43,6 +43,7 @@ const DATA:SafetyData[] = [
 	{ func:'Get_StoneOfFire',     flags: 0x2CE8, desc:'KD' },
 	{ func:'Get_StoneOfWater',    flags: 0x2CE8, desc:'Baranade' },
 	{ func:'DoorOfTime',          flags: 0x2CE8, desc:'Ocarina of Time Cutscene' },
+	{ func:'Get_Epona',           flags: 0x3CE8, desc:`Ingo's Horseriding` },
 	{ func:'Defeat_Ganon',        flags: 0x2CE8, },
 ];
 
