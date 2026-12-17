@@ -1,0 +1,176 @@
+---
+title: Unofficial Patch Notes 1.1.1
+link: https://rentry.co/ootremakev111PatchNotes
+---
+
+:::info
+This is a mirror of the unofficial patch notes, last mirrored on Thu, 17 Dec 2026 22:31 GMT. Click [here](https://rentry.co/ootremakev111PatchNotes) for the original.
+:::
+
+---
+
+# OoT Switch 2 Remake — Unofficial Patch Notes (`v1.0.0` → `v1.1.1`)
+
+### Bug & Glitch Fixes
+- **Infinite / Free Deku Stick Desync:** On `v1.0.0`, if a Deku Stick burns up or breaks after your sub-weapon hand slot desynced/swapped away, it failed to deduct a stick from inventory. `v1.1.1` forces `-1` Deku Stick anyway. *(Also cleans up ghost sheathed swords on Link's back.)*
+- **1-Frame Pick-Up Target Swap:** Removed a redundant second target scan after `canAddToPouch` when pressing `A`, fixing a 1-frame mismatch when two pickups overlap.
+- **Stuck Hookshot Softlock:** Hookshot now immediately retracts if the physics body you latched onto despawns mid-pull.
+- **Master Quest Scene Loading:** Exempted `HyruleCastle` and `GanonCastle` from getting `_MQ` mistakenly appended on MQ transitions.
+- **Navi Hints:** `Value1` Navi hints can now trigger while climbing/ledge-hanging; `NaviHint_Rematch` got its own explicit gate.
+
+### Map, Collision & Actor Patches
+- **3 Secret Invisible Walls (Hardcoded in C++):** Added a player-only invisible box actor spawned in 3 spots:
+  - **Child Market (Bombchu Bowling):** Floating `3.5 m` above the doorway/roof (`-17.78, 108.05, 4.07`).
+  - **Child Market (Plaza Stall):** Wedged beside a vendor booth (`4.51, 99.97, 19.81`).
+  - **Adult Lon Lon Ranch:** Upper wall `~4.8 m` up near the interior rafters (`-52.40, 156.80, 189.90`).
+- **3 Void-Out Safe Position Blacklists:** Standing in these zones no longer overwrites your void-out respawn spot:
+  - **Water Temple** central tower/water column (`X -11..15, Y 82..99, Z -15..6`)
+  - **Crumbling Ganon's Castle** (2 zones around `Y 219..228`)
+
+### Map, Collision & Actor Patches (cont.)
+- **All 8 Cucco Variants:** Updated every Cucco pack + C++ aggro, slope, interrupt, and forced-drop/release states (`FallLiftedCuccoWhenInArea`). **Re-test Cucco carry/clip tech between `v1.0.0` and `v1.1.1`.**
+- **Jabu-Jabu's Belly Elevators:** Added a `45°` downward-crush contact-angle check to both elevator lifts to prevent bad crush/clip states along edges.
+- **Boss Arenas & Water:** Minor static collision tweaks to **Phantom Ganon's room** (`+50 B`), **Final Ganon's arena** (`+4 B`), Lake Hylia water planes, and Ganon's hit calc (`+44 B`).
+- **Roll-Bonk & Fall-to-Roll:** Reworked dynamic-actor roll-bonk filtering and moved Fall-to-Roll landing selection into `Fall::childFinished`.
+- **Minor Script / World Tweaks:** Tiny `-34 B` EventFlow updates to **Dampe's Digging Tour** (plus removed an unused hide config) and **Ingo's Horse Race**, plus minor streaming/fog/culling tweaks (`Market_Adult`, `SacredForestMeadow_Child`, `WaterTemple`, `HyruleField_Child`, `KakarikoVillage_Adult`, `LostWood_Child`).
+
+### Zelda Notes App Integration 
+Added in `v1.1.0` for Switch 2 Zelda Notes. These grew many functions in size **without changing any gameplay rules, timers, or glitches**:
+- **Menu & Data:** Added `ZeldaNotes` menu flow, navigation markers, location reporting, and `+26 KB` of tracking flags.
+- **Stat Logging Hooks:** Added `PlayLog` counters to **Bottles** (fill/empty/sell), **Pouch/Rupees/Small Keys**, **Deku Stick ignition/sheathing**, **Ocarina songs**, **Thrown objects**, and **Deaths**.
+- **Bosses & 13 Cutscenes (`.110`):** Added boss phase/voice tracking (`Phantom Ganon`, `Ganondorf`, `Ganon`) and daily-screenshot / Voice Memory triggers to the 5 Medallion Awakenings, Dodongo, Goron, Jabu-Jabu, Zelda meet, Boss Rush, and Ganon Escape.
+
+### Confirmed Unchanged (No Stealth Nerfs)
+Verified **100% identical gameplay** on: sidehops, backflips, jumps, ledge/clamber (`0.2 m`), fall damage, Hookshot aim, bottle catching, age-snapshot/bottle swap, Farore's Wind, save/restart, shield guards, Iron Knuckle timers, and Epona speeds
+
+
+-
+-
+-
+-
+-
+-
+-
+
+
+
+
+
+
+
+Switch 2 OoT Remake — v1.0.0 (Cartridge) vs. v1.1.1 ([v131072]) Complete Binary & RomFS Patch Catalog
+Verified Binary Fingerprints:
+v1.0.0 (Product.100, [v0]): exefs/main Build ID 33fa6c2c23848282a77e8b88a0a93f4887c55920 -> Flat image unpacked & SHA-256 segment-verified at C:\CODING\Switch2Emu\projects\ckarnell-data\flat_v100\main.mem (81,985,536 B, .text = 0x0..0x3be6850, 247,006 .eh_frame_hdr FDEs).
+v1.1.1 (Product.111, [v131072] / 0x20000): exefs/main Build ID e0f3ccfaf50065ae4ea01eb5aeb13b1a45da3348 -> Canonical decomp flat image at C:\CODING\Switch2Emu\projects\ckarnell-data\flat\main.mem (82,444,288 B, .text = 0x0..0x3c461d0, 247,517 .eh_frame_hdr FDEs, net +511 functions).
+Instant Side-by-Side Forensics CLI & Machine-Readable JSONs:
+python -u C:\CODING\Switch2Emu\diagnostics\ootr_disasm_v100.py lookup \<symbol_or_0x71...>
+python -u C:\CODING\Switch2Emu\diagnostics\ootr_disasm_v100.py compare \<v111_0x71...> [max_insns]
+python -u C:\CODING\Switch2Emu\diagnostics\ootr_disasm_v100.py disasm100 \<v100_0x71...> [insn_count]
+Full .eh_frame FDE code diff JSON: C:\CODING\Switch2Emu\projects\ckarnell-data\flat_v100\exact_patch_diff_100_vs_111.json (238,110 / 247,517 = 96.20% proven identical/PGO-only; 634 real semantic gameplay/physics patches distilled after stripping PGO register-allocation churn + new 1.1.0 ZeldaNotes integration).
+Full SHA-256 RomFS tree diff JSON: C:\CODING\Switch2Emu\projects\ckarnell-data\flat_v100\romfs_diff_100_vs_111.json (184,330 identical SHA-256 files; only ~75 non-VFX/non-culling/non-localization gameplay data files changed).
+1. Top Speedrun-Relevant C++ Gameplay Patches (v1.0.0 Unpatched -> v1.1.1 Patched)
+A. Bottle Swap, Pouch Duplication & Inventory Write Guards (src/item/* + src/system/pouch* + src/player/bottle.cpp)
+PlayingInfoMgr::vf30 (src/item/bottle_swap.cpp:62): v1.0.0 0x7103245b50 (25,536 B) -> v1.1.1 0x71032a4c40 (25,548 B, +13 conditional branches)
+PouchContentComponent::update (src/system/pouch_content_bottle_event.cpp:150): v1.0.0 0x7102e34310 (3,036 B) -> v1.1.1 0x7102e88f70 (3,376 B, +85 insns, +5 BL, +13 if branches)
+PouchContentComponent::pushToPouch (src/system/pouch_content_push.cpp:39): v1.0.0 0x7102e34ef0 (496 B) -> v1.1.1 0x7100c6f620 (572 B, +19 insns, +2 BL)
+canAddToPouch (src/item/pouch_can_add.cpp:78): v1.0.0 0x710047e7c0 (1,784 B) -> v1.1.1 0x7100a74ea0 (2,252 B, +117 insns, +4 BL, +14 if branches)
+game::Pouch::clearBottle (src/item/pouch_clear_bottle.cpp:91): v1.0.0 0x71033479a0 (1,000 B) -> v1.1.1 0x71033a7280 (1,088 B, +22 insns, +3 BL)
+game::Pouch::setBottleContent (src/item/pouch_set_bottle_content.cpp:34): v1.0.0 0x7103344d30 (1,440 B) -> v1.1.1 0x71033a45a0 (1,492 B, +13 insns, +2 BL)
+addPouchContent (src/item/pouch_add.cpp:691): v1.0.0 0x71011378f0 (21,272 B) -> v1.1.1 0x710110d570 (21,348 B, +19 insns, +2 BL)
+game::pouch::removeContent (src/item/pouch_remove.cpp:227): v1.0.0 0x71033456f0 (6,092 B) -> v1.1.1 0x71033a4fa0 (6,120 B, +7 insns, +1 BL)
+isPouchContentDefaultAutoGet (src/item/pouch_content_ref.cpp:13): v1.0.0 0x7100c5fdd0 (196 B) -> v1.1.1 0x7100789050 (336 B, +35 insns, +2 BL)
+player::BottleCatchCheck (src/player/bottle.cpp:189): v1.0.0 0x71006de190 (928 B) -> v1.1.1 0x7100609c00 (928 B, -1 BL, +1 if)
+B. Deku Stick Ignition, Chemical Fire Storage & Equipment Messaging (src/player/deku_stick_ignite_message.cpp + src/game/*)
+ainb::OneShotSendMessageRequestPerformIgniteUseDekuStick::exec (src/player/deku_stick_ignite_message.cpp:31): v1.0.0 0x71028dab70 (340 B, 5 BLs) -> v1.1.1 0x710292cd60 (384 B, 7 BLs, +11 insns, +2 BLs)
+requestChemicalIgnite (src/game/chemical_component.cpp:432): v1.0.0 0x7102d8abe0 (160 B) -> v1.1.1 0x7102ddf540 (216 B, +14 insns, +1 if)
+updateChemicalComponent (src/game/chemical_component_update.cpp:574): v1.0.0 0x7102d85f40 (10,664 B) -> v1.1.1 0x7102dda8a0 (10,404 B, -65 insns, +2 BL, -6 vcalls)
+game::chm::stepChemicalObjects (src/game/chemical/chemical_object.cpp:1989): v1.0.0 0x7100713180 (5,012 B) -> v1.1.1 0x710072c1a0 (4,824 B, -42 insns)
+game::EquipmentUser::receiveMessage (src/game/equipment_user.cpp:2324): v1.0.0 0x7102da53c0 (6,560 B) -> v1.1.1 0x7102df9950 (6,888 B, +82 insns, +4 BL, +14 if branches)
+game::DynamicEquipmentSheathedState::enter (src/game/dynamic_equipment_states.cpp:505): v1.0.0 0x7100a71ab0 (1,788 B) -> v1.1.1 0x71008d58e0 (1,728 B, +1 BL, -3 if)
+player_sheathe_wanted (src/player/hand_item_gates.cpp:390): v1.0.0 0x71005638e0 (788 B) -> v1.1.1 0x71004a8260 (852 B, +16 insns, +4 if)
+C. Void-Out Safe Position Storage, Wrong-Warp / Banc Change & Save-Restart (src/player/event_vote_timers.cpp + src/system/*)
+player::updateSafePos (src/player/event_vote_timers.cpp:880): v1.0.0 0x71006de940 (1,788 B) -> v1.1.1 0x710060a3a0 (2,452 B, +664 B / +166 insns, +1 BL, +39 if branches!)
+player::getRideSafePos (src/player/event_vote_timers.cpp:950): v1.0.0 0x7102e2b180 (304 B) -> v1.1.1 0x7102e7fe80 (292 B)
+player::updatePlayerStatusAndRestartPos (src/system/save_restart.cpp:119): v1.0.0 0x71006dc650 (1,936 B) -> v1.1.1 0x71006080c0 (1,928 B, +1 BL)
+ainb::QueryBancChangeEventRequestArg::update (src/system/scene_change.cpp:56): v1.0.0 0x710296cee0 (5,848 B) -> v1.1.1 0x71029bf380 (6,032 B, +46 insns, +8 if branches)
+SeqMainLocalModule_cf31571495c4::vf138 (src/system/scene_change.cpp:257): v1.0.0 0x71032a4980 -> v1.1.1 0x7103303ca0 (+1 BL)
+ainb::OneShotSetFaroreWindPoint::exec (src/player/farore_wind.cpp:153): v1.0.0 0x71028e2d70 (3,476 B) -> v1.1.1 0x7102935030 (3,504 B, +7 insns)
+D. Movement, Rolling, Ledge/Clamber Clips, Hookshot & Cucco/Throwables (src/player/* + src/object/*)
+ainb::ExecutePlayerRolling::getResult (src/player/roll.cpp:476): v1.0.0 0x71006cce70 (2,804 B) -> v1.1.1 0x71006aa120 (3,116 B, +312 B / +78 insns, +1 BL, +1 vcall, +13 if branches!)
+player::rejectLedgeResult (src/player/wall_info.cpp:213): v1.0.0 0x7100f1cd20 (420 B) -> v1.1.1 0x7100f2d780 (512 B, +23 insns, +2 BL, +3 if branches)
+ainb::ExecutePlayerClamber::update (src/player/clamber.cpp:304): v1.0.0 0x7100a30fb0 (4,208 B) -> v1.1.1 0x7100e63fd0 (4,336 B, +32 insns, +4 if branches)
+player::updateAirApexAndFallStart (src/player/ledge_hang.cpp:257): v1.0.0 0x7100580480 (2,032 B) -> v1.1.1 0x71005fcea0 (2,068 B, +9 insns)
+ainb::ExecutePlayerFall::update (src/player/fall.cpp:314): v1.0.0 0x7100d32d20 (4,012 B) -> v1.1.1 0x710092c6d0 (4,092 B, +20 insns, +4 if branches) & ExecutePlayerFall::leave (0x710093ecb0, +8 insns) & SelectorPlayerSchedulerFall::start (0x71007f3080, -14 insns)
+ainb::ExecutePlayerJump::startJump (src/player/jump_node.cpp:458): v1.0.0 0x7100928b30 (900 B) -> v1.1.1 0x710093b000 (876 B, -6 insns)
+ainb::ExecutePlayerSideStep::enter (src/player/side_step.cpp:287): v1.0.0 0x71007ead20 (4,408 B) -> v1.1.1 0x7100800b70 (4,376 B, -8 insns)
+HookAim::update (src/player/hookshot_aim.cpp:867, 0x7102e38600), calcFreeAimCast (src/player/hookshot_aim.cpp:319, 0x7102b8fa80, +18 insns), game::shoot::StateHookStings::update (src/object/hook_stings.cpp:144, 0x7103050640, +15 insns, +3 BL, +3 if)
+updateLiftableObject (src/object/liftable_update.cpp:40): v1.0.0 0x710058e300 (4,932 B) -> v1.1.1 0x71005ef180 (5,188 B, +63 insns, +2 BL, +13 if branches)
+LiftableThrownBase::onFlightEnter (src/object/liftable_throw.cpp:472): v1.0.0 0x7102f45850 (296 B) -> v1.1.1 0x7102f9a2d0 (444 B, +37 insns, +3 BL, +7 if branches)
+ainb::ExecutePlayerPickUp::update (src/player/pick_up.cpp:195): v1.0.0 0x710279cd90 (3,192 B) -> v1.1.1 0x71027ee940 (3,100 B, -23 insns, -4 BL)
+canGrabTarget (src/player/grab_test.cpp:231): v1.0.0 0x7102fc6d80 (7,840 B) -> v1.1.1 0x710301c390 (7,904 B, +16 insns, +1 BL)
+E. Ocarina, Small Keys, Event/Dialog Overlap & Combat/Death State Machines
+OcarinaMgr::checkSongsByMode (src/item/ocarina.cpp:718): v1.0.0 0x7103237d20 (1,356 B) -> v1.1.1 0x7103296e20 (1,500 B, +36 insns, +3 BL, +8 if branches) & OcarinaMgr::applySongEstimate (0x71032978a0, +11 insns)
+dungeon::addSmallKey (src/dungeon/small_key.cpp:22): v1.0.0 0x7103224110 (236 B) -> v1.1.1 0x7103283160 (280 B, +11 insns, +1 BL — adds ZeldaNotes/PlayReport hook + null-check prologue)
+player::isEventRequestRejected (src/player/event_vote_timers.cpp:311): v1.0.0 0x7100d41e20 (648 B) -> v1.1.1 0x7100e559b0 (896 B, +62 insns, +18 if branches!)
+player_on_event_join (src/event/message_dialog_event.cpp:222): v1.0.0 0x7100f07e10 (1,252 B) -> v1.1.1 0x7100e570a0 (1,420 B, +42 insns, +8 if branches)
+ainb::ExecuteEventPlayerTalk::updateState (src/player/event_player_talk.cpp:505): v1.0.0 0x7102670230 -> v1.1.1 0x71026c1340 (+69 insns, +22 if branches)
+ainb::ExecuteEventPlayerTurnAndLook::update (src/player/event_player_turn_and_look.cpp:373): v1.0.0 0x7102671f40 -> v1.1.1 0x71026c31b0 (+198 insns, +49 if branches)
+collectAttackGuardedRecord (src/life/attack_guarded_result.cpp:137): v1.0.0 0x710050cf30 (1,840 B) -> v1.1.1 0x710049f7d0 (2,140 B, +75 insns, +22 if branches)
+applySensorHitRequests (src/game/sensor_hit_disable.cpp:84, 0x71008d6370, -73 insns) & updateSensorHitPostSensor (src/physics/sensor_hit_post_sensor.cpp:13, 0x71000a6940, +67 insns, +3 BL, +3 vcalls)
+ConditionComponent::processDeathRequest (0x71003a8bb0), startDeathConsequences (0x7102de7a10), advanceDeathProcedure (0x7100e51650), finishDeathProcedure (0x7102de8210), cancelLifeDepletedDeath (0x7102de92f0)
+ainb::ExecutePhysicsRemoveDroppedArmorForIronKnuckle::enter (src/enemy/spirit_iron_knuckle.cpp:291): v1.0.0 0x710273be90 (900 B) -> v1.1.1 0x710278d940 (692 B)
+quadruped::maxGearAllowed (src/npc/horse_ride.cpp, +20 B), HorseComponent::updateLate (0x7100b34ad0, +84 insns), OwnedHorseCallSafeFaceState::enter / OwnedHorseCallPathState::enter (-76 B)
+2. Complete RomFS Gameplay Asset Diff (v1.0.0 vs. v1.1.1)
+
+Out of 186,583 RomFS files, 184,330 are SHA-256 identical. Excluding Effect (.vsetb rebuilds), PreComputedCulling, Mals/Voice, and Shader, every modified/added/removed gameplay data file is:
+
+Modified Actor Packs (16 actors):
+All 8 Cucco Variants: Pack/Actor/Animal_Cucco.pack.zs (+847 B), Animal_Cucco_CatchCucco (+799 B), Animal_Cucco_FindOutCucco (+705 B), Animal_Cucco_GerudoValley (+882 B), Animal_Cucco_HrlCity (+783 B), Animal_Cucco_KakarikoVillage_Adult (+773 B), Animal_Cucco_SavePosition (+582 B), Animal_SuperCucco (+1,320 B).
+Jabu-Jabu's Belly Elevator Lifts: Pack/Actor/Obj_InsideJabu_Jabu_ElevatorLift_A_01.pack.zs (+865 B), Obj_InsideJabu_Jabu_ElevatorLift_A_02.pack.zs (+983 B).
+Ganon / Ganondorf / Phantom Ganon Bosses: Pack/Actor/Enemy_DungeonBoss_PhantomGanon.pack.zs (+417 B), Enemy_DungeonBoss_Ganondorf.pack.zs (+399 B + AS/Enemy_DungeonBoss_Ganondorf.root.asb.zs +23 B), Enemy_DungeonBoss_Ganon_SecondHalfBattle.pack.zs (+17 B), Enemy_DungeonBoss_Ganon.pack.zs (+4 B + Enemy_DungeonBoss_Ganon_Animation.anim.baev.zs).
+Event / System Actors: Pack/Actor/Npc_EventStarter.pack.zs (+1,235 B), Pack/Actor/GameSystemActor.pack.zs (+64 B), and newly added Pack/Actor/FldObj_AirWall_Player_GenerateNavMesh_Dynamic.pack.zs!
+Modified Static Collision Meshes (Phive/StaticCompoundBody):
+Phive/StaticCompoundBody/DreamWorld/GanonStage.Nin_Ounce_NVN2.bphsc.zs (+50 B — Phantom Ganon arena geometry patch!)
+Phive/StaticCompoundBody/GanonCastle/FinalBattleField.Nin_Ounce_NVN2.bphsc.zs (+4 B — Final Ganon arena geometry patch!)
+Model/Obj_LakeHrl_WaterPlane_A.\{05,06,07}.bfres.zs & Model/Terrain.TeraTerrain.bfres.zs (+26 B)
+Modified Scene / World Parameters (Banc & WorldMgr):
+Banc/GameBancParam/\{Market_Adult (+36 B), SacredForestMeadow_Child (-20 B), WaterTemple (-20 B)}.game__banc__GameBancParam.bgyml
+WorldMgr/WorldParam/\{HyruleField_Child, KakarikoVillage_Adult, LostWood_Child}.game__wm__WorldParam.bgyml (+84 B each)
+Modified / Added EventFlows & Dampe Digging Tour Change:
+Removed Event/EventSetting/EventSettingComponent/ExceptionalActorSetting/ObstacleHideEvent_NpcTalk_ForDiggingHoleTour.engine__event__ExceptionalActorSetting.bgyml and updated Npc_Hylia_Dampe_001.bfevfl.zs (-34 B) + MiniGame_HorseRace.bfevfl.zs (-34 B).
+Updated/added .110.bfevfl.zs flows for the 5 Medallion Awakenings (Dm_Awake_\{Forest,Fire,Water,Shadow,Spirit}_Get), Dm_DodongoCave_0010, Dm_Goron_0040, Dm_InsideJabu_Jabu_0030, Dm_HrlCastle_0020, DreamBossStage, and Dm_FinalBattle_BossOut.
+Modified Sequence/\{BeforeChangeBanc, AfterChangeBanc, BeforeInitializeCommon, EventToTitle}.module.ainb (+340..+472 B) and added ZeldaNotes.110.module.ainb + GameDataList.Product.110.byml.zs (+26,132 B).
+3. Binary-Verified Plain-English Audit (v1.0.0 vs. v1.1.1 Instruction-Level Truth)
+
+Disassembling every entry side-by-side proves that most +50..+468 B diffs in Inventory, Bottles, Stick Ignition, Ocarina, Small Keys, Throwables, Bosses, and Death were NOT glitch patches—they were 1.1.0 Switch 2 ZeldaNotes (gPlayLog / gPlayReportLog / gPlayStatistics) telemetry hooks or compiler inlining / PGO reshuffles. Below are the actual gameplay/glitch fixes vs. telemetry/codegen no-ops:
+
+Real Gameplay, Physics & Glitch Patches (v1.0.0 Behavior Changed in v1.1.1)
+Infinite / Free Deku Stick Consumption Desync + Stale Sheathed Sword Cleanup (EquipmentUser::receiveMessage, 0x7102df9950):
+v1.0.0: On cAttachmentConsumed (stick burns out or breaks), only detached/deducted if isSlotActor() was still true—if cSlotSubWeapon had desynced/swapped, zero Deku Sticks were removed from inventory. v1.1.1 added else if (slot == cSlotSubWeapon) removePouchContent(..., "Item_DekuStick", 1, ...). Also added removeSheathedModel(cSlotWeapon, false) when removing a POUCHCATEGORY_WEAPON while another weapon is mid-creation.
+Void-Out Safe-Position Blacklist Boxes (player::updateSafePos, 0x710060a3a0, +664 B):
+v1.1.1 added hardcoded getCurrentBancName() coordinate blacklists forcing noRecord = true, invalid = true in:
+"WaterTemple": X in [-11.0, 15.0], Y in [82.0, 99.0], Z in [-15.0, 6.0]
+"CrumblingGanonCastle" Box 1: X in [-38.609, -16.748], Y in [218.852, 227.641], Z in [-30.406, -0.487]
+"CrumblingGanonCastle" Box 2: X in [-31.9, -28.1], Y in [219.0, 222.201], Z in [3.7, 9.7]
+3 Hardcoded C++ Invisible Player-Blocking AirWalls (0x7101084084 / 0x7104bac9c0 + NEW FldObj_AirWall_Player_GenerateNavMesh_Dynamic.pack.zs):
+Spawned in C++ on scene load (HitOnlyPlayer invisible box) without modifying .bcett files:
+"Market_Child" #1: (-17.778, 108.049, 4.073), scale (0.874, 1.004, 3.961) — 3.5 m above Bombchu Bowling Alley doorway/roof (Obj_Door_A_05).
+"Market_Child" #2: (4.510, 99.965, 19.807), scale (0.450, 1.000, 0.300) — wedged next to Market vendor stall (Land_HrlCity_Stall_A / Npc_Hylia_035_Child).
+"HyruleField_Adult": (-52.400, 156.800, 189.900), scale (0.425, 1.050, 0.200), rotY -12 deg — upper rafters/bunting inside Adult Lon Lon Ranch (Land_LonLon_Interior_A_12).
+Master Quest Scene-Transition Name Fix (QueryBancChangeEventRequestArg::update, 0x71029bf380):
+Added "HyruleCastle" and "GanonCastle" alongside "FinalBattleField" in the _MQ suffix exemption check so MQ mode never tries to load nonexistent HyruleCastle_MQ / GanonCastle_MQ.
+Hookshot Mid-Grapple Disappearing-Body Hang Fix (StateHookStings::update, 0x7103050640):
+Added ground->getBodyA() / !constraint->getBodyA() checks so if the hooked physics body disappears mid-pull, the hookshot immediately aborts (endAsReflected()) instead of hanging/crashing.
+Item Pick-Up Double-Target Desync Fix (ExecutePlayerPickUp::update, 0x71027ee940):
+Removed a redundant second findDoActionCandidate lookup after canAddToPouch, reusing the validated InlineActorRef item so Link cannot validate pouch space on Actor A and pick up Actor B on the same frame.
+Roll-Bonk Contact Filter & Fall-to-Roll Scheduler Refactor (ExecutePlayerRolling::getResult 0x71006aa120 + SelectorPlayerSchedulerFall::start 0x71007f3080 / new childFinished 0x710107a090):
+Roll-bonk dynamic contact loop switched from ActorLink subtype 7..11 to direct actorType 2..6 + TLS active-scene guard + attentionSender client check; fall-to-roll/land transition moved from SelectorPlayerSchedulerFall::start into childFinished.
+Navi Hint Busy-State Bypass & Boss-Rematch Gate (player::isEventRequestRejected, 0x7100e559b0):
+Explicitly gates "NaviHint_Rematch" on cNaviFlagInvalidEvent while letting other NaviEventType::Value1 hints bypass isPlayerBusyForEvent (climbing / ledge-hang).
+Jabu-Jabu Elevator Crush / Contact-Angle Fix (Obj_InsideJabu_Jabu_ElevatorLift_A_\{01,02}.pack.zs + NEW QueryPhysicsHasContactWithinCertainAngle_JabuElevator 0x710...):
+Added dedicated contact-normal angle check (45 deg DownPressRangeAngle) for elevator crush/contact handling.
+Cucco Packs (8 variants) & Boss Arena Static Collision (GanonStage.bphsc +50 B, FinalBattleField.bphsc +4 B):
+Updated all 8 Animal_Cucco*.pack.zs alongside C++ Cucco angry/interrupt/slope/drop handlers (QuerySetCuccoAngryEventRequestArg, SelectorBSAKokkoInterruptAction, ExecuteKokkoUpdateCctSlopeParam, LiftablePutReleasedState), plus minor collision tweaks in Phantom Ganon / Final Ganon arenas, Market_Adult / SacredForestMeadow_Child / WaterTemple GameBancParam, and Dampe / HorseRace .bfevfl.zs (-34 B).
+Verified Telemetry-Only (ZeldaNotes / PlayLog) & Compiler/Inlining No-Ops (Unchanged Gameplay from v1.0.0)
+Pure ZeldaNotes / PlayLog Telemetry: PouchContentComponent::update, pushToPouch, Pouch::clearBottle, Pouch::setBottleContent, addPouchContent, pouch::removeContent, OneShotSendMessageRequestPerformIgniteUseDekuStick::exec, requestChemicalIgnite, LiftableThrownBase::onFlightEnter, OcarinaMgr::checkSongsByMode & applySongEstimate, dungeon::addSmallKey, ConditionComponent::processDeathRequest, GameSystemActor.pack.zs, .110.bfevfl.zs cutscenes, Sequence/*.module.ainb, and GameDataList (+26 KB). (Note: Enemy_DungeonBoss_* packs also added ZeldaNotesEnemyPhase / Voice hooks alongside DamageCalculatorExtGanon::onHit +44 B.)
+Compiler Inlining / Safe-Accessor / PGO Codegen Only (Zero Gameplay Change): PlayingInfoMgr::vf30 (bottle_swap.cpp), canAddToPouch, isPouchContentDefaultAutoGet, BottleCatchCheck, updateChemicalComponent, stepChemicalObjects, DynamicEquipmentSheathedState::enter, player_sheathe_wanted, getRideSafePos, updatePlayerStatusAndRestartPos, SeqMainLocalModule::vf138, OneShotSetFaroreWindPoint::exec, rejectLedgeResult, ExecutePlayerClamber::update, updateAirApexAndFallStart, ExecutePlayerFall::\{update,leave}, ExecutePlayerJump::startJump, ExecutePlayerSideStep::enter, HookAim::update, calcFreeAimCast, updateLiftableObject (mutex/thread guard only), canGrabTarget, player_on_event_join, ExecuteEventPlayerTalk::updateState, ExecuteEventPlayerTurnAndLook::update, collectAttackGuardedRecord, applySensorHitRequests, updateSensorHitPostSensor, startDeathConsequences/advanceDeathProcedure/finishDeathProcedure/cancelLifeDepletedDeath, ExecutePhysicsRemoveDroppedArmorForIronKnuckle::enter, and quadruped::maxGearAllowed / HorseComponent::updateLate / OwnedHorseCall*.

@@ -6,7 +6,7 @@ import process from 'node:process';
 const MIRRORED_FILES = [
 	{
 		from: `https://raw.githubusercontent.com/PracticeROM/sloperina/refs/heads/master/docs/FINDINGS.md`,
-		to: PATH.resolve('docs/research/FINDINGS.mdx'),
+		to: PATH.resolve('docs/research/mirrors/FINDINGS.mdx'),
 		// name: `the FINDINGS.md file`,
 		srcProject: `the Practice ROM project`,
 		link: `https://github.com/PracticeROM/sloperina/blob/master/docs/FINDINGS.md`,
@@ -23,6 +23,18 @@ const MIRRORED_FILES = [
 			});
 			return data;
 		},
+	},{
+		from: `https://rentry.co/ootremakev111PatchNotes/raw`, 
+		skip: `Requires API key. Must be updated manually.`,
+		to: PATH.resolve('docs/research/mirrors/patchnotes-111.mdx'),
+		// name: `the FINDINGS.md file`,
+		srcProject: `the Practice ROM project`,
+		link: `https://rentry.co/ootremakev111PatchNotes`,
+		desc: ``,
+		/** @param {string} data */
+		transform(data) {
+			return data;
+		},
 	}
 ];
 
@@ -36,6 +48,10 @@ async function main() {
  * @param {typeof MIRRORED_FILES[0]} meta 
  */
 async function mirror(meta) {
+	if (meta.skip) { 
+		console.log(`Skipped ${meta.from}: ${meta.skip}`)
+		return;
+	}
 	let data = await download(meta.from);
 	data = transform(meta, data);
 	
@@ -53,6 +69,7 @@ function transform(meta, data) {
 	data = stripExistingFrontmatter(data);
 	// Escape any instances of {, as the parser thinks its trying to inline js
 	data = data.replaceAll(/(?!\\)\{/g, `\\{`);
+	data = data.replaceAll(/(?!\\)\</g, `\\<`);
 	
 	return (
 `---
