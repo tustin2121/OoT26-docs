@@ -29,7 +29,7 @@ const SAFETY_FLAGS = {
 const DATA:SafetyData[] = [
 	// { func:'0x00000000',                      flags: 0x0040,  },
 	{ func:'Common_ShutterEnemy',                flags: 0x28C8, desc:'Locked in with enemy' }, // lizalfos in Dc count
-	{ func:'Common_DisableWarp',                 flags: 0x28C8, desc:'After boss fight blue warp' },
+	{ func:'Common_DisableWarp',                 flags: 0x0088, desc:'After boss fight blue warp' },
 	{ func:'Get_StoneOfForest',                  flags: 0x2CE8, desc:'Gohma' },
 	{ func:'SageOfSpirit',                       flags: 0x2CE8, desc:'Twinrova' },
 	{ func:'SageOfFire',                         flags: 0x2CE8, desc:'Volvagia' },
