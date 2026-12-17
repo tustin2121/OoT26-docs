@@ -1,0 +1,40 @@
+---
+versions:
+  1.0.0: true
+  1.1.1: false
+  1.1.2: "false"
+  1.1.3: false
+tags: [ child, minor, v1.0.0 ]
+discoverer: Toti Sauce
+# contributors: [ username ]
+slug: /glitches/banc-storage
+title: Banc Storage
+description: |
+  AKA "Map Storage", "Wrong Warp". Loading a save during a blue warp means you warp to the wrong place before you warp to the right place.
+---
+import YouTubeEmbed from "@site/src/theme/Embed/YouTube";
+import Description from "@site/src/theme/Description";
+
+<Description/>
+
+## How it Works
+This is another glitch that was inherited from Tears of the Kingdom due to using the same game engine. How you invoke it is different, though.
+
+By catching something in a bottle at the same time as you trigger a blue warp dialog, you can store the opening of the quick menu to open the moment the blue warp animation ends and the moment before a banc change happens ("banc" roughly meaning "map"). 
+
+When this happens, the game queues up a warp to where the blue warp would usually take you. But the interruption means that bit of code stops and the game sits on a white screen.
+
+From there, you can open the pause menu, though you won't be able to see it. You can then load a save, at which point the game will load this save and then fire off the stored warp in animation, at the coordinates of the destination of the blue warp, in the map where that save is. All of your progress from the loaded file is carried over, including [any cross-save glitch setups](/glitches/bottle-oob).
+
+If the blue warp is about to take you into a cutscene to receive a dungeon reward, that cutscene will happen, putting the dungeon reward in the newly loaded save file. After the cutscene at the destination ends (even if it's just the arriving from a blue warp cutscene), the game will warp you again to the intended location of the blue warp.
+
+<sub>Warning: side effects include becoming deaf to certain sound effects, voiding out, and [sudden death](https://discord.com/channels/1513960405364375593/1583036363631104042/1583082690494865510). Talk to your doctor if your deafness to ocarina music last more than 4 hours.</sub>
+
+{/* <DiscordEmbed video="2026121715193400_c" */}
+
+## How to Avoid
+Don't try catching things in a bottle near the blue warp.
+
+## How to Exploit
+
+<YouTubeEmbed video="MxVdLhJEfeY" />
