@@ -37,9 +37,12 @@ Except... that doesn't work for everyone...?
 
 Initially I thought this was a version difference, because I was running 1.1.1 and speedrunners were all running 1.0. But after a lot of investigation and some help from nozzly on the discord, it turns out the skip is framerate dependant. If the physics engine skips any frames, then the block pushed into the wall doesn't contact the trigger to take down the invisible wall. Because we're talking an overlap of millimeters here. Millionths of an in-game distance unit.
 
+import boxImg  from '@site/res/20261127-watertriial-box.webp';
+import clipImg from '@site/res/20261127-watertriial-clip.webp';
+
 <div style={{display:'grid', grid:'auto / 1fr 1fr'}}>
-  <img src="../../img/20261127-watertriial-box.webp" />
-  <img src="../../img/20261127-watertriial-clip.webp" />
+  <img src={boxImg} />
+  <img src={clipImg} />
 </div>
 
 "yeah this seems like it could just fail cuz of frame rate. cuz this is the contact point. like 3-4 pixels. lmao" --[nozzly 2026-11-27](https://discord.com/channels/1513960405364375593/1513964864161452082/1575961483484078110)
