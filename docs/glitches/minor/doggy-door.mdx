@@ -12,6 +12,7 @@ title: Doggy Door
 description: |
   In the real world, you have to open the door to let your dog inside. In Hyrule, dogs open the door for you to let you inside.
 ---
+import DiscordEmbed from "@site/src/theme/Embed/Generic";
 import TwitchClipEmbed from "@site/src/theme/Embed/TwitchClip";
 import Description from "@site/src/theme/Description";
 
@@ -20,9 +21,19 @@ import Description from "@site/src/theme/Description";
 <TwitchClipEmbed video="WrongEmpathicFrogOSfrog-aRXszG5d3pZBPDO6" poster={true} caption="The discovery of Doggy Door" />
 
 ## How it Works
-When an NPC gets close to a door (as they walk around on a schedule, they walk through doors all the time), doors will open for them as they get close. Dogs count as NPCs, so when you have one following you, if you get it to walk close enough to the door, the door will open for it.
+When an NPC gets close to a door (as they walk around on a schedule, they walk through doors all the time), doors will open for them as they get close. Dogs count as NPCs, so when you have one following you, if you get it to walk close enough to the door, the door will open for it. The dog can open any door, including NPC stage doors, which Link is blocked from entering. 
 
+<DiscordEmbed video="doggy-door" />
 
+Limitations:
+- Dogs can only follow you at night in castle town, and thus this glitch is limited to there.
+	- In the daytime, they stop following you and can no longer be interacted with.
+	- You cannot get Richard to follow you during the daytime.
+	- Even if Richard is present in the future, he will not follow you.
+- Dogs cannot follow you into shops that they open for you. They will run away when you cross the threshold.
+	- The sole exception to this is Richard's house, likely as a holdover to implementing the Richard sidequest before they moved his owner outside.
+- Dogs will not follow you to the Temple of Time. You cannot use this method to open the Door of Time.
+- The threshold of the door into the pot room is further out than other doors, and thus dogs cannot get close enough to open that door.
 
 ## How to Avoid
 Don't get near a door when playing with a dog.
