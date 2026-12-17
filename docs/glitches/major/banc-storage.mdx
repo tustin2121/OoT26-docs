@@ -21,15 +21,23 @@ import TechRef from "../../../src/theme/TechRef";
 ## How it Works
 This is another glitch that was inherited from Tears of the Kingdom due to using the same game engine. How you invoke it is different, though.
 
-By catching something in a bottle at the same time as you trigger a blue warp dialog, you can store the opening of the quick menu to open the moment the blue warp animation ends and the moment before a banc change happens ("banc" roughly meaning "map"). 
+By catching something in a bottle at the same time as you trigger a warp, you can store the opening of the quick menu to open the moment the warp out animation ends and the moment before a banc change happens ("banc" roughly meaning "map"). 
 
-When this happens, the game queues up a warp to where the blue warp would usually take you. But the interruption means that bit of code stops and the game sits on a white screen.
+When this happens, the game queues up a warp to where the warp would usually take you. But the interruption means that bit of code stops and the game sits on a faded out / loading screen.
 
-From there, you can open the pause menu, though you won't be able to see it. You can then load a save, at which point the game will load this save and then fire off the stored warp in animation, at the coordinates of the destination of the blue warp, in the map where that save is. All of your progress from the loaded file is carried over, including [any cross-save glitch setups](/glitches/bottle-oob).
+From there, you can open the pause menu, though you won't be able to see it. You can then load a save, at which point the game will load this save and then fire off the stored warp in animation, at the coordinates of the destination of the warp, in the map where that save is. All of your progress from the loaded file is carried over, including [any cross-save glitch setups](/glitches/bottle-oob).
+
+### Blue Warps
+
+This glitch was initially found with blue warps. It's a little easier to do this glitch with a blue warp, as there's visual indicators that the glitch was successful, specifically (most of) the HUD being visible when Navi confirms if you want to leave. If you failed, you can say no and try again, recatching the bug you dropped to do the trick.
 
 If the blue warp is about to take you into a cutscene to receive a dungeon reward, that cutscene will happen, putting the dungeon reward in the newly loaded save file. After the cutscene at the destination ends (even if it's just the arriving from a blue warp cutscene), the game will warp you again to the intended location of the blue warp.
 
-<sub>Warning: side effects include becoming deaf to certain sound effects, voiding out, and [sudden death](https://discord.com/channels/1513960405364375593/1583036363631104042/1583082690494865510). Talk to your doctor if your deafness to ocarina music last more than 4 hours.</sub>
+### Loading Zones
+
+This glitch can be performed into loading zones as well. (TODO)
+
+<sub>Warning: side effects include becoming deaf to certain sound effects, voiding out, softlocks, [being frozen at vegetation raves](https://discord.com/channels/1513960405364375593/1583036363631104042/1583170421660848290) and [sudden death](https://discord.com/channels/1513960405364375593/1583036363631104042/1583082690494865510). Talk to your doctor if your deafness to ocarina music last more than 4 hours.</sub>
 
 {/* <DiscordEmbed video="2026121715193400_c" */}
 
