@@ -1,0 +1,57 @@
+---
+versions:
+  1.0.0: true
+  1.1.1: false
+  1.1.2: false
+  1.1.3: false
+tags: [ child, minor, deku-stick, v1.0.0 ]
+discoverer: [ _trig, Zas ]
+# contributors: [ username ]
+slug: /glitches/borrowed-stick
+title: Borrowed Stick
+description: |
+  When you have zero sticks in your inventory, you can still borrow a stick out of the ether and a downward slope.
+---
+import DiscordEmbed from "@site/src/theme/Embed/Generic";
+import Description from "@site/src/theme/Description";
+
+<Description/>
+
+## How it Works
+
+- When Link has no ammo for a given item, pressing the item use button will make him play a little animation where he shrugs.
+- When the empty item animation is playing, there's a small cooldown where it can't play again.
+- The game checks for ground 0.52 meters below Link. If there is no ground, Link enters the falling state. 
+- The game will buffer item presses for 15 frames. 
+
+When Link has deku sticks equipped but no sticks in his bag, pressing the ZR button once wil trigger the shrug animation. Pressing it again right after queues another stick.
+
+There's a quirk in the game's logic where it will check one variable for an item when Link is grounded, and another variable for if he's airborne. While he's airborne, the game ignores buffered item presses.
+
+If you add a ZL press to this, the game will try and get Link to take out his shield. The shield has no ammo to check. So it can come out. But the game checks the item request and sees a Deku Stick, and it prioritizes that over the shield pull.
+
+So, if Child Link has Deku Sticks equipped, zero sticks in his bag, empty hands, and slightly uneven terrain, he can pull a Deku Stick from thin air. 
+
+To perform:
+1. Walk forward towards a small sep.
+1. Tap ZR to trigger the shrug animation.
+1. Tap ZR again during the animation.
+1. Hold ZL just as Link walks off the step.
+
+<DiscordEmbed video="obs64_CWHa9YHns2" src="https://discord.com/channels/1513960405364375593/1513964864161452082/1583991400695992370"/>
+
+:::note
+You cannot do areal attacks with a Borrowed Stick. Even forward+A doesn't do a Jump Slash.
+:::
+
+This glitch doesn't seem to work with any other item. 
+
+This glitch was patched in 1.1.1. It must have been very easy to reproduce, because they added a check specifically checking if you're trying to use the Deku Sticks and if the stick count is greater than zero.
+
+## How to Avoid
+Don't try using sticks when you have none.
+
+## How to Exploit
+To be determined.
+
+<DiscordEmbed video="obs64_KiySTgMqiP" src="https://discord.com/channels/1513960405364375593/1513964864161452082/1583998550164115477" />
