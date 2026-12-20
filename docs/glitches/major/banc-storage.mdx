@@ -12,9 +12,10 @@ title: Banc Storage
 description: |
   AKA "Map Storage", "Wrong Warp". Loading a save during a blue warp means you warp to the wrong place before you warp to the right place.
 ---
+import DiscordEmbed from "@site/src/theme/Embed/Generic";
 import YouTubeEmbed from "@site/src/theme/Embed/YouTube";
 import Description from "@site/src/theme/Description";
-import TechRef from "../../../src/theme/TechRef";
+import TechRef from "@site/src/theme/TechRef";
 
 <Description/>
 
@@ -27,6 +28,9 @@ When this happens, the game queues up a warp to where the warp would usually tak
 
 From there, you can open the pause menu, though you won't be able to see it. You can then load a save, at which point the game will load this save and then fire off the stored warp in animation, at the coordinates of the destination of the warp, in the map where that save is. All of your progress from the loaded file is carried over, including [any cross-save glitch setups](/glitches/bottle-oob).
 
+<sub>Warning: side effects of Banc Storage include becoming deaf to certain sound effects, voiding out, softlocks, [being frozen at vegetation raves](https://discord.com/channels/1513960405364375593/1583036363631104042/1583170421660848290) and [sudden death](https://discord.com/channels/1513960405364375593/1583036363631104042/1583082690494865510). Talk to your doctor if your deafness to ocarina music last more than 4 hours.</sub>
+
+
 ### Blue Warps
 
 This glitch was initially found with blue warps. It's a little easier to do this glitch with a blue warp, as there's visual indicators that the glitch was successful, specifically (most of) the HUD being visible when Navi confirms if you want to leave. If you failed, you can say no and try again, recatching the bug you dropped to do the trick.
@@ -35,11 +39,35 @@ If the blue warp is about to take you into a cutscene to receive a dungeon rewar
 
 ### Loading Zones
 
-This glitch can be performed into loading zones as well. (TODO)
+This glitch can be performed into normal loading zones as well, which stores the Banc change for later. But there are some caveats when using it this way.
 
-<sub>Warning: side effects include becoming deaf to certain sound effects, voiding out, softlocks, [being frozen at vegetation raves](https://discord.com/channels/1513960405364375593/1583036363631104042/1583170421660848290) and [sudden death](https://discord.com/channels/1513960405364375593/1583036363631104042/1583082690494865510). Talk to your doctor if your deafness to ocarina music last more than 4 hours.</sub>
+First, in order to not soft lock the game, you have to have visited the location you want to Banc Storage into. And when the screen fades out, you must load a save in the map that you are walking through the loading zone into. 
 
-{/* <DiscordEmbed video="2026121715193400_c" */}
+:::warning
+If you load any other map, a worse soft lock will happen where you will be unable to move Link or the Camera and the vegetation goes crazy. You can still open the menu and load saves, but the game at this point is stuck in an invalid state and must be rebooted.
+<DiscordEmbed video="2026121721093500_c" src="https://discord.com/channels/1513960405364375593/1583036363631104042/1583170421660848290"/>
+:::
+
+Second, the storage you have is volatile. Any action that will put Link into the "cutscene action" state will fire the stored Banc change. These include:
+- Showing or using an item with a cutscene (Farore's Wind, trade items, etc)
+- Talking with an NPC
+- etc
+
+These do not include:
+- Movement, weapon attacks, jumping, shielding
+- Ragdolling
+- Getting frozen or captured by a Like Like or Redead
+
+For example, it is possible to perform [Potion Shop Storage](/glitches/bottle-oob) without using [Chest Minigame Storage](/glitches/chest-minigame-storage) by using Banc Storage:
+
+1. Make a save in the Castle Town Market.
+1. From Market, go into the Castle Grounds.
+1. Perform Banc Storage on the loading zone back to Market.
+1. When the screen goes black, open the pause menu and load the save you made in Market.
+1. When the game loads, you will walk back into Market.
+1. At this point, go and grab the bottle from the potion shop. By getting the bottle, Link goes into a cutscene state, and when you gain control back, the stored Banc change will fire.
+
+<YouTubeEmbed video="4ArJEdh730g" />
 
 ## How to Avoid
 Don't try catching things in a bottle near the blue warp.
