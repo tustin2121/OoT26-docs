@@ -1,0 +1,84 @@
+---
+slug: /data/event-priorities
+title: Event Priorities
+ai: summary
+unlisted: true
+---
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+import { Table, TableCell as Cell, TableColumn as Column, TableHeaderCell as HeaderCell } from 'rsuite';
+import 'rsuite/Table/styles/index.css';
+import tableData from '@site/src/data/global/event_priority.csv';
+
+## Event Priority
+<Tabs>
+<TabItem value="summary" label="Summary" default>
+
+Thanks to [_trig](https://discord.com/channels/1513960405364375593/1513964864161452082/1584345999206260829) for these AI summaries.
+
+**Event priority tiers (`2,380` total events in the game):**
+	- **`10` (`Force`, 12):** `DmF_SY_GameOver` & minigame Game Overs *(evicts everything)*
+	- **`50` (`High`, 109):** Major `TimelineEvent` cutscenes (Master Sword pull/return timeline, Sage Awakenings `Dm_Awake_*`, Ganon ending)
+	- **`300` (`Default`, 1,236):** Engine default — first-come wins a `300` tie; evicts `400`
+	- **`400` (`Low`, 650):** Free-play Ocarina (`Dm_SY_Ocarina`), `FaroreWind`, **Owl flights** (`Npc_Kaepora_*` — `400`, not `300`!), Business Scrubs, normal `NPCTalk` / Signboards
+	- **`600` (`SubEvent`, 373):** Background `NPCNear` proximity chatter
+
+
+1. **`Priority 300` Warps & Map Transitions (valid Banc Storage targets):**
+	- **All Loading Zones & Grottos (`Dm_SY_BancChangeGo*`):** `300` *(sets `EventStarterName`, so cross-map load softlocks unless Save B is in the destination map)*
+	- **All 8 Dungeon Blue Warps (`Dm_SY_BancChange_EscapeDungeon`):** `300` *(empty `EventStarterName = ""` — safe cross-map double-warp + medallion smuggle)*
+	- **Master Sword Pedestal Time Travel (`Market_Child_Field_ChildToAdult` / `AdultToChild`):** `300` *(reserves `Market_Adult` / `Market_Child` with empty `EventStarterName = ""`)*
+	- **Ocarina Next to a Gossip Stone or Song of Time Block (`GossipStone_BlewOcarinaByPlayer`, `TriggerSongOfTimeBlock`):** `300`! *(Out in the open Ocarina is `400`, but standing next to a Gossip Stone or Time Block upgrades `D-Pad Left` to a `300` wrapper that still lets you play all 6 Warp Songs. Bottle bug-catch still won't pair with it because `D-Pad Left` is locked out mid-bottle-swing, whereas ISG works.)*
+	- **Jabu-Jabu Swallow (`Get_StoneOfWater_JabuJabuEat`) & Ruto Pitfall (`Dm_InsideJabu_Jabu_0050`):** `300` touch/volume warps
+	- **Link's House Bed -> Dream World (`LinkSleepInBed`):** `300` *(reserves `EnemyMuseum`, empty `EventStarterName`)*
+	- **Minigame Kick-Out / Exit Warps:** `300` (Dampe Race out-of-bounds, Diving clear/fail, Bombchu Bowling, Cucco roundup, Shooting Gallery)
+	- **Same-Map Repositioners (no `Banc` change):** Void-outs (`DmF_SY_FallDown = 300`) & Wallmaster grabs (`Enemy_Wallmaster_ReturnToEntrance* = 300`)
+
+2. **`Priority 300` Player Actions / Interrupts (things that tie other `300` events):**
+	- **Bottle Scooping (`Dm_SY_InsertBottle`):** Bugs, fish, fairy, blue fire, poe (`300`)
+	- **Bottle Dump / Drink:** `Dm_SY_OutBottle*`, `Dm_SY_DrinkBottle`, `Dm_SY_DrinkPoe`, `Dm_SY_LetterBottle` (`300`)
+	- **Item Pickups & Chests:** `Dm_SY_Get`, `Dm_SY_Get_WithoutPlayer`, `Dm_SY_Treasurebox*`, `ShowItem` (`300`)
+	- **Angry Cucco Swarm (`DmF_SY_CuccoAngry`):** `300` *(can trigger remotely on a delayed hit!)*
+	- **Scarecrow Pierre Pop-Up (`AppearPierre_*`):** `300`
+	- **Dungeon Doors & Soft Soil:** `Common_Dungeon_OpenDoor*` / `OpenShutter*` (`300`), `CheckSoil_*` (`300`)
+
+
+</TabItem>
+<TabItem value="table" label="Data Table">
+{/* 
+<Table virtualized autoHeight={true} cellBordered={true} data={tableData}>
+	<Column flexGrow={true} sortable={true}>
+		<HeaderCell>Event</HeaderCell>
+		<Cell dataKey='event' />
+	</Column>
+	<Column flexGrow={true} sortable={true}>
+		<HeaderCell>Category</HeaderCell>
+		<Cell dataKey='category' />
+	</Column>
+	<Column flexGrow={true} sortable={true}>
+		<HeaderCell>Priority</HeaderCell>
+		<Cell dataKey='priority' />
+	</Column>
+	<Column flexGrow={true} sortable={true}>
+		<HeaderCell>Priority Value</HeaderCell>
+		<Cell dataKey='priority_value' />
+	</Column>
+	<Column flexGrow={true} sortable={true}>
+		<HeaderCell>Flags</HeaderCell>
+		<Cell dataKey='priority_flags' />
+	</Column>
+	<Column flexGrow={true} sortable={true}>
+		<HeaderCell>Component List</HeaderCell>
+		<Cell dataKey='component_list' />
+	</Column>
+	<Column flexGrow={true} sortable={true}>
+		<HeaderCell>Components</HeaderCell>
+		<Cell dataKey='components' />
+	</Column>
+</Table> */}
+
+{console.log (tableData)}
+
+</TabItem>
+</Tabs>

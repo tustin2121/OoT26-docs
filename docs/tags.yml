@@ -23,30 +23,39 @@ major:
   label: Major Glitches
 minor:
   label: Minor Glitches
-tiny:
-  label: Tiny Glitches
 new-game:
   label: New Game+
+  description: |
+    Glitches that use files from previous playthroughs. A lot of these glitches 
+    were patched in 1.1.2.
 official:
   label: Officially recognized and fixed glitches
 
 # Related items
 hover-boots:
   label: Hover Boots
+  description: Glitches that use the Hover Boots
 hookshot:
   label: Hookshot
+  description: Glitches that use the Hookshot
 ocarina:
   label: Ocarina
+  description: Glitches that use the Ocarina
 bombs:
   label: Bombs
+  description: Glitches that use the Bombs
 bottle:
   label: Bottles
+  description: Glitches that use the Bottles
 hammer:
   label: Megaton Hammer
+  description: Glitches that use the Megaton Hammer
 deku-stick:
   label: Deku Stick
+  description: Glitches that use Deku Sticks
 deku-nuts:
   label: Deku Nuts
+  description: Glitches that use Deku Nuts
 
 # Other tags
 child:
@@ -86,4 +95,9 @@ load:
   description: |
     Glitches which arise from loading a save file while you're doing something else.
     The thing you're doing will often carry over to the freshly loaded save file.
-  
+totk:
+  label: TotK Glitches
+  description: |
+    OoT26 runs on the Breath of the Wild / Tears of the Kingdom engine. 
+    And as such, it has inherited several glitches from those games, sometimes
+    directly, sometimes modified, sometimes resurfaced due to a botched fix.
