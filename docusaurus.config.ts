@@ -16,17 +16,22 @@ const assetConfigPlugin = ():Plugin => ({
 					{ 
 						test: /\.mmd$/i, 
 						type: 'asset/resource', 
-						use:[
+						use: [
 							{ loader: require.resolve(`./src/plugins/mermaid-to-png.mts`) },
 						],
 						generator: {
 							filename: `assets/mmd/[name][ext]`,
 						},
-					},
-					{ 
+					},{ 
 						test: /\.mmd$/i, 
 						type: 'asset/source',
 						resourceQuery: /raw/,
+					},{
+						test: /\.csv$/i,
+						// type: `asset`,
+						use: [
+							{ loader: require.resolve(`./src/plugins/csv-parser.mts`) },
+						]
 					},
 					// { test: /\.mmd$/i, use: [
 					// 	{ loader: 'mermaid-loader', options:{ mermaidLoader: {} } },

@@ -1,0 +1,96 @@
+---
+slug: /data/marker-lists
+title: Practice ROM Marker Lists
+description: |
+  A collection of marker lists for use in the practice ROM's cross-map "mark coordinates" feature.
+---
+
+To use these, copy a list into the sd memory card's folder `sloperinaGZ/markers.txt`. You can only have 16 in the list at a time.
+
+## Warp Points
+### Castle Collapse
+Locations of every respawn point in Castle Collapse. Potentially useful when using ["Yiga Warp"](/glitches/yiga-warp).
+
+{/* TODO: if these ever update, wrap in <Tab> for version? */}
+```
+# sloperinaGZ markers (debug > mark coordinates), one a line:
+# <shown 0|1>, <x>, <y>, <z>, <map it was marked in>, <name>
+1, -6.59, 230.28, -0.01, CrumblingGanonCastle, Tower Top
+1, 12.08, 213.74, -0.13, CrumblingGanonCastle, First Door
+1, -26.73, 192.99, -26.23, CrumblingGanonCastle, LS Skip
+1, -0.05, 191.87, -4.12, CrumblingGanonCastle, Stalfos
+1, 34.81, 180.63, 10.72, CrumblingGanonCastle, Rizz Scene
+1, -74.45, 167.04, -0.01, CrumblingGanonCastle, Redead Bridge
+1, 28.19, 100.00, -0.81, FinalBattleField, Final Battle
+```
+
+### Blue Warps
+The location of every blue warp object in the game. Thought to be useful for [Banc Storage](/glitches/banc-storage) until we learned more about it.
+
+```
+# sloperinaGZ markers (debug > mark coordinates), one a line:
+# <shown 0|1>, <x>, <y>, <z>, <map it was marked in>, <name>
+1, 21.03, 47.13, 67.59, InsideTheDekuTree, InsideTheDekuTree
+1, 24.00, 73.24, -63.05, DodongoCavern, DodongoCavern
+1, 42.27, 102.02, -112.10, InsideJabuJabuBelly, InsideJabuJabuBelly
+1, 0.02, 74.66, -62.55, ForestTemple, ForestTemple
+1, -80.25, 102.46, 0.08, FireTemple, FireTemple
+1, -4.51, 124.46, -91.81, WaterTemple, WaterTemple
+1, -138.33, -11.46, 30.05, ShadowTemple, ShadowTemple
+1, 0.01, 142.17, -157.86, SpiritTemple, SpiritTemple
+```
+
+### Blue Warp Destinations
+The location of every point that a blue warp puts you after stepping into it. Some *actually* useful data for [Banc Storage](/glitches/banc-storage). The child warps have two entries: one for the exit point upon getting the stone and a second for the exit point after having the stone and going back to the blue warp. Adult blue warps always take you to their respective warp pads after the cutscene.
+
+```
+# sloperinaGZ markers (debug > mark coordinates), one a line:
+# <shown 0|1>, <x>, <y>, <z>, <map it was marked in>, <name>
+1, 38.46, 113.15, 0.60, KokiriForest_Child, Deku_Stone
+1, 65.78, 112.67, -24.77, KokiriForest_Child, Deku_After
+1, -46.01, 119.13, 26.59, DeathMountainTrail_Child, DC_Stone
+1, -41.24, 109.57, -12.83, DeathMountainTrail_Child, DC_After
+1, 57.93, 101.35, -13.11, ZoraFountain_Child, Jabu_Stone
+1, 52.56, 104.54, -6.39, ZoraFountain_Child, Jabu_After
+1, -6.95, 114.74, -95.99, SacredForestMeadow_Adult, Forest Temple
+1, 0.38, 111.71, -8.68, DeathMountainCrater_Adult, Fire Temple
+1, -202.29, 131.58, 509.78, HyruleField_Adult, Water Temple
+1, 64.65, 108.82, 2.48, Graveyard_Adult, Shadow Temple
+1, -125.96, 94.21, 10.47, DesertColossus_Adult, Spirit Temple
+```
+
+## Hookshot Targets
+Useful for [Hookshot Storage](/glitches/hookshot-storage)
+
+### Fire Temple
+This is a list of every hookshotable surface in Fire Temple. Does not include hookshot target objects or chests. The markers mark out the corners of a given surface. 
+
+"L" surfaces are those that go up a wall and stretch out to the side over the destination platform. The "I" surfaces are those that Link climbs to the top of at the end of the climb. "I" surfaces can be used for load storage, which uses the location at Link's feet.
+
+```
+# sloperinaGZ markers (debug > mark coordinates), one a line:
+# <shown 0|1>, <x>, <y>, <z>, <map it was marked in>, <name>
+1, -72.14, 192.55, -1.91, FireTemple, TopL1/TL
+1, -72.20, 182.38, -2.11, FireTemple, TopL1/BL
+1, -69.62, 189.89, -1.91, FireTemple, TopL1/Corner
+1, -66.62, 181.95, 12.44, FireTemple, TopI2/TL
+1, -66.94, 174.74, 9.63, FireTemple, TopI2/BL
+1, 88.57, 154.39, -2.19, FireTemple, MidL3/TR
+1, 88.75, 141.30, -2.30, FireTemple, MidL3/BR
+1, 85.82, 151.23, -2.20, FireTemple, MidL3/Corner
+1, 61.55, 141.35, 2.11, FireTemple, MidI4/BL
+1, 61.98, 150.45, -2.02, FireTemple, MidI4/TR
+1, 112.44, 107.71, -2.93, FireTemple, BotI5/BL
+1, 116.15, 116.44, -2.76, FireTemple, BotI5/TR
+1, 112.48, 107.74, 2.70, FireTemple, BotI6/BR
+1, 116.30, 116.48, 2.83, FireTemple, BotI6/TL
+```
+
+### Collapse
+The location of the longshot target object that must be used during the collapse sequence. Hitting this target sets the collapse story flag to `step08` and plays the "Rizz Cutscene" before depositing Link and Zelda on the ground under the target.
+
+```
+# sloperinaGZ markers (debug > mark coordinates), one a line:
+# <shown 0|1>, <x>, <y>, <z>, <map it was marked in>, <name>
+1, 31.08, 186.68, 17.22, CrumblingGanonCastle, RizzTarget
+```

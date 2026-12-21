@@ -15,7 +15,7 @@ import boobDiagram from '@site/res/boob-diagram.mmd?raw';
 # The Disable Saving Flag
 AKA, "Minigame Mode", "Minigame Flag", or "Why can't I save?!"
 
-Many times throughout the game, the game will temporarily disable the ability to save. These instances are generally small and contained in one map. These instances include:
+Many times throughout the game, the game will temporarily disable the ability to save.[^2] These instances are generally small and contained in one map. These instances include:
 - Any explicit minigame 
 	- Bombchu Bowling
 	- The Treasure Chest Game
@@ -24,7 +24,7 @@ Many times throughout the game, the game will temporarily disable the ability to
 	- Dampe's Race
 - Lock-in dungeon rooms
 	- Any dungeon room which locks you in with purple bars until you defeat all the enemies.
-	- The room in Forest Temple that locks with metal bars until you shoot the eye switch.
+	- The room in Forest Temple that locks with metal bars until you shoot the eye switch.[^1]
 	- The Anubis room in Spirit Temple that the any% route enters backwards.
 	- Minibosses (eg Deadhand, Iron Knuckle(s), etc)
 	- Bosses (eg Twinrova, Gohma, etc)
@@ -32,6 +32,9 @@ Many times throughout the game, the game will temporarily disable the ability to
 	- The Ocarina of Time cutscene, between Zelda's escape and picking up the Ocarina.
 - Some tutorial moments
 	- The Potion Shop's [bottle tutorial](/glitches/bottle-oob)
+
+[^1]: The any% route (as of 2026-12-04) uses [Respawn Displacement](/glitches/reswpawn-displacement) to enter this room. Since you don't go through the doorway, it doesn't start the "minigame" correctly, and thus when it ends (by shooting the eye switch) it doesn't end the "minigame", and so it doesn't reenable saving when entered this way.
+[^2]: The ability to save is the most prominent of the things that get disabled. It can also disable other things, such as the ability to warp, ability to push/pull movable objects, and sometimes even the ability to leave a given area entirely. For an exhaustive list, see the article on [the Safety Manager](/game/safety-manager).
 
 <img src={saveOff} className='aside'/>
 When these instances begin, the game sets a flag that disables saves. (For the sake of simplicity, it "switches off saving".) 
@@ -47,7 +50,7 @@ In normal gameplay, this is a distinction without a difference, as you will alwa
 The end of the game (starting with the Ganondorf fight) has saving disabled during it, though it doesn't have autosaves turned off in the same way as the minigame state. There's a whole temporary save system that gets enabled there. See [the "Yiga Warp"](/glitches/yiga-warp) for more information.
 :::
 
-When [Chest Minigame Storage](/glitches/chest-minigame-storage) gets involved, however, things get a little weird and overlapping. That glitch specifically is a way to escape the confines of a minigame and a means of getting teleported back to it when we want to. But this article is about the side effect of saves being disabled.
+When something like [Chest Minigame Storage](/glitches/chest-minigame-storage) or [Banc Storage](/glitches/banc-storage) gets involved, however, things get a little weird and overlapping. These glitches are a way to escape the confines of a minigame. But this article is about the side effect of saves being disabled.
 
 At the start of the glitch, you choose to begin the minigame in a way where you can walk away from the minigame without cancelling it. This is the start of the minigame, so the game turns saving off for the duration of the game.
 <img src={saveOff} className='center'/>

@@ -6,9 +6,7 @@ import puppeteer, { type Browser } from 'puppeteer'; // peer dependency of merma
 
 
 export default async function MermaidConvert(this:LoaderContext<Record<string,never>>, src:string) {
-	if (!this.resourcePath.endsWith('.mmd')) {
-		return src;
-	}
+	if (!this.resourcePath.endsWith('.mmd')) return src;
 	
 	const callback = this.async();
 	let browser: Browser|null = null;
