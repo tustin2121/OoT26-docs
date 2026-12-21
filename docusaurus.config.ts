@@ -106,11 +106,21 @@ const config: Config = {
 		glitchIndexDataPlugin,
 		[ `@docusaurus/plugin-client-redirects`, {
 			redirects: [
-				{ from: [`/research/minigame-flag`], to: `/research/mechanics/minigame-flag` },
+				{ from: [`/research`], to: `/info` },
+				{ from: [`/research/misc`], to: `/info/misc` },
+				{ from: [`/research/changelog`], to: `/info/changelog` },
+				{ from: [`/research/minigame-flag`, `/research/mechanics/minigame-flag`], to: `/info/minigame-flag` },
+				{ from: [`/research/mechanics/speed`], to: `/info/links-speed` },
+				{ from: [`/research/mechanics/voids`], to: `/info/void-system` },
+				{ from: [`/research/mechanics/time-of-day`], to: `/info/time-of-day` },
+				
+				{ from: [`/research/mechanics/safety-manager`], to: `/game/safety-manager` },
+				
+				{ from: [`/research/mechanics/damage-tables`], to: `/data/damage-tables` },
+				
 				{ from: [`/glitches/major/bomb-tpose`], to: `/glitches/bomb-tpose` },
 				{ from: [`/glitches/minor/haunted-wasteland-quicksand`], to: `/glitches/haunted-wasteland-quicksand` },
 				{ from: [`/glitches/minor/spin-attack-magic`], to: `/glitches/spin-attack-magic` },
-				
 				{ from: ['/glitches/minor/heart-transfer', `/glitches/tiny/heart-transfer`], to: `/glitches/load-transfer` },
 				{ from: [`/glitches/new-game/kokiri-shop`], to: `/glitches/kokiri-shop-sold-out` },
 				{ from: [`/glitches/minor/silver-scale`], to: `/glitches/upgrade-overwrite` },
@@ -171,15 +181,27 @@ const config: Config = {
 			items: [
 				{
 					type: 'docSidebar',
-					sidebarId: 'research',
-					position: 'left',
-					label: 'Research',
-				},
-				{
-					type: 'docSidebar',
 					sidebarId: 'glitches',
 					position: 'left',
 					label: 'Glitches',
+				},
+				{
+					type: 'docSidebar',
+					sidebarId: 'info',
+					position: 'left',
+					label: 'Explanations',
+				},
+				{
+					type: 'docSidebar',
+					sidebarId: 'game',
+					position: 'left',
+					label: 'Game Systems',
+				},
+				{
+					type: 'docSidebar',
+					sidebarId: 'data',
+					position: 'left',
+					label: 'Game Data',
 				},
 				// {to: '/blog', label: 'Blog', position: 'left'},
 				{

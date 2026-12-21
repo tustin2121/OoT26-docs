@@ -13,7 +13,7 @@ const DOCS : Record<string, DocLink> = {
 	findings: {
 		label: `the practice ROM's FINDINGS.md`,
 		// url: `https://github.com/PracticeROM/sloperina/blob/master/docs/FINDINGS.md`,
-		url: `/research/mirrors/FINDINGS`,
+		url: `/info/mirrors/FINDINGS`,
 		useSection: true,
 	},
 	zsr: {

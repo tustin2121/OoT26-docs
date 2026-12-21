@@ -1,5 +1,4 @@
 label: "File Formats"
 position: 4
 link: 
-  type: doc
-  id: research/formats/index
+  type: generated-index

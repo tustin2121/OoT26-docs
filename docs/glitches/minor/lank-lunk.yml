@@ -1,0 +1,224 @@
+- id: lunk-kokiri-intro
+  type: lunk
+  thumb: 26.0
+  desc: |
+    Right at the start of the game, if you somehow manage to skip opening the door 
+    (likely using [Banc Storage](/glitches/banc-storage)), you can trigger this cutscene
+    from the outside as adult.
+- id: lunk-deku-intro
+  type: lunk-cheated
+  thumb: 77.0
+  desc: Meeting the Deku Tree as adult Link requires cheats to force adult in a child map.
+- id: lunk-ghoma-start
+  type: lunk
+  thumb: 33.1
+  desc: Link can be either age in dungeons. Fight Ghoma as adult to get this cutscene.
+- id: lunk-ghoma-finish
+  type: lunk
+  thumb: 18.0
+  desc: Link can be either age in dungeons. Defeat Ghoma as adult to get this cutscene.
+- id: lunk-deku-death
+  type: lunk-impossible
+  thumb: 0.0
+  desc: Link is warped into a child map, and thus is sent to child Link. So he cannot be Lunk during this cutscene.
+  
+- id: lunk-mido-after
+  type: lunk-cheated
+  thumb: 22.0
+  desc: 
+- id: lunk-saria-ocarina
+  type: lunk-cheated
+  thumb: 37.0
+  desc: 
+- id: lunk-keapora
+  type: lunk-cheated
+  thumb: 49.0
+  desc: 
+
+- id: lunk-zelda-meet
+  type: lunk-cheated
+  thumb: 34.0
+  desc: Cheats required to force adult Link into the child map Castle Courtyard. Most of the scene takes place on the same map, so Lunk is preserved until Impa takes you outside.
+
+- id: lunk-darunia-crash-out
+  type: lunk-cheated
+  thumb: 89.0
+  desc: 
+- id: lunk-saria-song
+  type: lunk-cheated
+  thumb: 37.0
+  desc: 
+- id: lunk-darunia-dance
+  type: lunk-cheated
+  thumb: 45.0
+  desc: 
+
+- id: lunk-kd-start
+  type: lunk
+  thumb: 19.0
+  desc: If you do not complete Dodongo's Cavern as a child, you can easily go complete it as an adult.
+- id: lunk-kd-finish
+  type: lunk
+  thumb: 6.5
+  desc: If you do not complete Dodongo's Cavern as a child, you can easily go complete it as an adult.
+- id: lunk-goron-ruby
+  type: lunk
+  thumb: 48.0
+  desc: You will look normal taking the blue warp out, because this is the only blue warp to check age before playing the animation. The remainder of the cutscene is only designed for young Link.
+
+- id: lunk-jabu-enter
+  type: lunk-cheated
+  thumb: 34.0
+  desc: It isn't possible to be in child Zora's Fountain while adult.
+- id: lunk-ruto-meet
+  type: lunk-cheated
+  thumb: 55.0
+  desc: While every dungeon is age agnostic, there's no way to enter Jabu as adult, as the loading zone does not even exist on the frozen version of the map.
+- id: lunk-barinade-start
+  type: lunk-cheated
+  thumb: 17.0
+  desc: Even if you could get into Jabu as adult, you easily get softlocked by an inability to throw Ruto, an inability to hurt tentacles, and an inability to hurt the miniboss.
+- id: lunk-barinade-finish
+  type: lunk-cheated
+  thumb: 7.0
+  desc: Adult Link can do no damage to Barinade, and so cannot see the boss defeated cutscene. The story flag was manually set to get past the boss.
+- id: lunk-zora-sapphire
+  type: lunk-impossible
+  thumb: 0.0
+  desc: When Link warps out of Jabu, he is taken to a child map, and so is turned into a child by the warp. 
+  
+- id: lunk-zelda-escape
+  type: lunk-cheated
+  thumb: 52.0
+  desc: Once again, cheated adult Link into child Hyrule Field to record this scene.
+- id: lunk-door-of-time
+  type: lunk-cheated
+  thumb: 28.0
+  desc: 
+- id: lunk-master-sword
+  type: lunk-cheated
+  thumb: 4.0
+  desc: 
+- id: lunk-sacred-realm
+  type: lunk-cheated
+  thumb: 92.0
+  desc: 
+# --------------------------------------------------
+- id: lank-market-intro
+  type: lank-cheated
+  thumb: 25.0
+  desc:
+
+- id: lank-minuet
+  type: lank-cheated
+  thumb: 31.0
+  desc:
+- id: lank-bolero
+  type: lank-cheated
+  thumb: 4.0
+  desc:
+- id: lank-serenade
+  type: lank-cheated
+  thumb: 31.2
+  desc:
+- id: lank-nocturn
+  type: lank-impossible
+  thumb: 
+  desc: The Nocturn cutscene starts upon Link entering Kakariko through a loading zone, which cannot be done as child while keeping child form.
+- id: lank-requiem
+  type: lank-cheated
+  thumb: 15.0
+  desc:
+- id: lank-prelude
+  type: lank-cheated
+  thumb: 63.0
+  desc:
+
+- id: lank-forest-boss-start
+  type: lank
+  thumb: 20.0
+  desc:
+- id: lank-forest-boss-finish
+  type: lank
+  thumb: 35.0
+  desc:
+- id: lank-forest-medallion
+  type: lank
+  thumb: 163.0
+  desc:
+
+- id: lank-fire-darunia
+  type: lank
+  thumb: 52.0
+  desc:
+- id: lank-fire-boss-start
+  type: lank-cheated
+  thumb: 3.0
+  desc: Young Link can't progress through the Fire Temple.
+- id: lank-fire-boss-finish
+  type: lank-impossible
+  thumb: 0.0
+  desc: Young Link cannot hurt Volvagia, and thus can't see the defeat animation.
+- id: lank-fire-medallion
+  type: lank-impossible
+  thumb: 0.0
+  desc: The blue warp first takes Link to the Adult Kakariko map to play the volcano purification cutscene. This warp to an explicitly adult map makes Link an adult, and thus Lank is impossible to see in the Fire Medallion cutscene.
+
+- id: lank-water-ruto
+  type: lank
+  thumb: 69.2
+  desc:
+- id: lank-water-boss-start
+  type: lank-cheated
+  thumb: 3.0
+  desc: 
+- id: lank-water-boss-finish
+  type: lank
+  thumb: 0.0
+  desc: 
+- id: lank-water-medallion
+  type: lank
+  thumb: 0.0
+  desc: 
+
+- id: lank-shadow-boss-start
+  type: lank
+  thumb: 3.0
+  desc: 
+- id: lank-shadow-boss-finish
+  type: lank
+  thumb: 0.0
+  desc: 
+- id: lank-shadow-medallion
+  type: lank
+  thumb: 0.0
+  desc: 
+
+- id: lank-spirit-nabooru-meet
+  type: lank-impossible
+  thumb: 0.0
+  desc: Since Nabooru appears based on an age check, adult cannot meet Nabooru.
+- id: lank-spirit-silvers-get
+  type: lank
+  thumb: 3.0
+  desc: 
+- id: lank-spirit-miniboss-start
+  type: lank-cheated
+  thumb: 3.0
+  desc: 
+- id: lank-spirit-miniboss-finish
+  type: lank-cheated
+  thumb: 3.0
+  desc: 
+- id: lank-spirit-boss-start
+  type: lank-cheated
+  thumb: 3.0
+  desc: 
+- id: lank-spirit-boss-finish
+  type: lank-impossible
+  thumb: 0.0
+  desc: Young Link cannot reflect any of Twinrova's attacks and thus can't progress the fight and see the ending.
+- id: lank-spirit-medallion
+  type: lank
+  thumb: 0.0
+  desc: It is possible to come back as child to step into the blue warp.

@@ -1,0 +1,35 @@
+0a67b510-6854-42f7-8326-09109f3b2dbd:
+  tags: [ aesthetics ]
+  body: Link's outfit is handwoven by Kokiri. You can see the strands made from foliage of the forest. He has a feather on his hat, a nod to the Roc's Feather item in other Zelda games which allow Link to jump.
+41fb2d2a-e4e1-4266-8b4b-2baa24fce8ca:
+  tags: [ aesthetics ]
+  body: This game continues the proud tradition of Link's Dimensional Pocket, located on his back hip. Any items taken out and put away into hammer space are aimed at that pouch.
+f33069df-4ebc-4200-b637-1734c7697db4:
+  tags: [ aesthetics ]
+  body: Link will hold up his arm to push foliage out of the way when he walks through bushes and tall grasses. Also, the camera is a physical object in the world, which means it can push aside foliage as well.
+
+c9d26ec6-e9ef-49e4-b96e-eb0a700c2eb2:
+  tags: [ mechanics, chests ]
+  body: You can open chests *from the side* now, which is faster than opening from the front.
+c405a6a2-147e-4040-9031-a9810a4e8fe5:
+  tags: [ mechanics, pickups ]
+  body: You can throw a rock at another rock and both rocks will break.
+06f6084d-e50f-4369-8893-428d275a011b:
+  tags: [ mechanics, drowning, iron boots ]
+  body: Link breathes through the top of his head. Which means you can stand in water up to your hat and be fine. It also means Young Link can [drown himself by turtle-shielding in Kakariko's water features](https://www.youtube.com/watch?v=PcpuPK0Bx5A).
+bde26778-a9d8-4e43-875b-6b9e75aa8c32:
+  tags: [ mechanics, magic ]
+  body: Link gets magic upon receiving any magic item. This was found after the [Light Arrows Cutscene](https://www.youtube.com/watch?v=LurvrT8-oxs) and Lenses of Truth gave magic.
+e865f021-f8ba-4846-bd0e-6c68952d0880:
+  tags: [ mechanics, bottle ]
+  body: You can take out bottles *without emptying them* by pulling out the bottle while in the air. So you can simply [jump and pull out bottle](https://www.reddit.com/r/OcarinaOfTime/s/z5rRTXBL69).
+ba7b9b39-3f9b-4fe5-8371-b9aff2721f46:
+  tags: [ mechanics, bottle, ocarina ]
+  body: When you use a bottle or ocarina, the game thinks wherever you're standing at that moment is safe ground, and thus resets your respawn position.
+afd463a1-17ea-402e-9cf8-f737a2dd9778:
+  tags: [ mechanics, shield ]
+  body: You *can* reflect Deku Nuts with the Hylian Shield as child. You could not in the original game.
+154397c0-75cb-47db-8fc0-450773c2fd83:
+  tags: [ mechanics, torch, puzzle ]
+  body: When you light a set of torches that are timed, the fire in the torch *looks weak* while you're still lighting the set, and becomes strong once all the torches are lit and will no longer go out after a period of time.
+  img: res/trivia/torch-states.png
