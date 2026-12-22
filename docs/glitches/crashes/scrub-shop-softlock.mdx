@@ -6,7 +6,7 @@ versions:
   1.1.3: "true"
 tags: [ child, adult, minor, softlock, detrimental, v1.0.0, v1.1.1, v?.?.? ]
 discoverer: [ GlitchesAndStuff, Mario_Runner ]
-# contributors: [ username ]
+contributors: [ tustin2121 ]
 slug: /glitches/scrub-shop-softlock
 title: Business Scrub Softlock
 description: |
@@ -20,12 +20,34 @@ import TabItem from '@theme/TabItem';
 
 ## How it Works
 <Tabs>
-<TabItem value="summary" label="Summary">
+<TabItem value="summary" label="Explanation" default>
 
-TODO
+When you talk with one of the several generic business scrubs in the world, they will offer you things based on what items and capabilities you have already. More specifically, they will only offer...
+- Deku seeds if you have the slingshot.
+- Magic jars or green potion if you have unleashed magic.
+- Arrows if you have bow
+- Bottled items if you've found a bottle.
+- Business Scrub Seeds if you've found one in the world already or have gotten bombs.
+
+:::note
+Absent from the above list: checking for bomb bags for selling bombs. The scrub in Lon Lon Grotto will always sell bombs and bombchus.
+:::
+
+If you have none of the above, some deku scrubs will not have anything to offer you, which will result in your only option with them being "See you later". These scrubs are:
+- In the Bottom of the Well (sells green potion, a magic jar, and scrub seed)
+- In the scrub grotto in child Lost Woods, the right scrub (sells deku seeds and magic jars)
+- In the scrub grotto in adult Lost Woods, the right scrub (sells arrows and magic jars)
+- In the grotto in Lon Lon Ranch as child, the middle scrub (sells deku seeds and magic jars)
+- In the Shadow Temple, just off from the guillotine room (sells green potion, a magic jar, and scrub seed)
+
+If you talk to any of these scrubs while not having the required items to buy from them, you will get only the "See you later" option, which usually is the B button default, but not when it is the only option. You can talk to them once and be fine. But if you talk to them a second time without talking to another scrub in the meantime, you will become softlocked. When you talk with them a second time, the rupee display will appear on screen. When you exit out, the dialog box will disappear, but the rupee display won't. And the game will now be softlocked. Only resetting the game (or going to the title screen if you're playing the practice rom) will get you out of this softlock.
+
+The softlock seems to stem from some sort of UI deadlock. The rupee display appears when there's things to buy, but may not appear if there's nothing to buy. If it appears on one of these scrubs when they have nothing to sell, then when the game tries to close the conversation, it will wait for the Rupee UI to disappear. But it never will, and there's no time out on this waiting. Hence the softlock.
+
+Why the rupee display only comes up the second time may be linked to the temp variables being set by the scrub when they set up the shop script. These variables don't change if you talk with the same scrub in a row. Talking with another scrub seems to reset this state.
 
 </TabItem>
-<TabItem value="details" label="Detailed" default>
+<TabItem value="details" label="Event Flow">
 
 When you speak to a generic Business Scrub, it goes through the [`Enemy_Scrub_Business_Seed`](https://eventviewer-oot.zeldamods.org/Enemy_Scrub_Business_Common?node=Enemy_Scrub_Business_Seed) event flow. The event flow is as follows (as js-like pesudo-code):
 
@@ -343,6 +365,8 @@ async function ReturnItemSelect() {
 } 
 
 ```
+
+Note, there's nowhere in this event flow that brings up the Rupee UI, so we must conclude one of the native method calls on an actor causes the rupee display to come up.
 
 </TabItem>
 </Tabs>
