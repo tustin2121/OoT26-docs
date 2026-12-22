@@ -1,0 +1,11 @@
+.versionTag {
+  margin: 0 1em 0 0;
+  --ifm-badge-background-color: #f8ae23;
+  --ifm-badge-border-color: #f8ae23;
+  --ifm-badge-color: black;
+}
+.versionPresumed {
+  --ifm-badge-background-color: #ffe4b3;
+  --ifm-badge-border-color: #ffe4b3;
+  --ifm-badge-color: black;
+}

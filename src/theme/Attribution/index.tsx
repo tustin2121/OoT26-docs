@@ -3,10 +3,12 @@ import { useDoc } from '@docusaurus/plugin-content-docs/client';
 import { DocFrontMatter } from '@docusaurus/plugin-content-docs';
 
 export interface Props extends ComponentProps<'div'> {
+	type?: 'sentence'|'list';
 }
 
 interface FrontMatter extends DocFrontMatter{ 
 	discoverer?: string|string[];
+	researchers?: string[];
 	contributors?: string[];
 }
 
@@ -22,13 +24,23 @@ export default function Attribution(props: Props): ReactNode {
 	const frontMatter = useDoc().frontMatter as FrontMatter;
 	
 	frontMatter.discoverer = (typeof frontMatter.discoverer === 'string')?[frontMatter.discoverer] : frontMatter.discoverer;
-	const discoverers = makeList(frontMatter.discoverer);
-	const contributors = makeList(frontMatter.contributors);
 	
-	return (<>
-		<p style={{ fontStyle:'italic' }}>
-			{discoverers?(<>Discovered by {discoverers}.</>):null}
-			{contributors?(<>With contributions from {contributors}.</>):null}
-		</p>
-	</>);
+	if (props.type === 'sentence') {
+		const discoverers = makeList(frontMatter.discoverer);
+		const researchers = makeList(frontMatter.researchers);
+		const contributors = makeList(frontMatter.contributors);
+		
+		return (<>
+			<p style={{ fontStyle:'italic' }}>
+				{discoverers?(<>Discovered by {discoverers}. </>):null}
+				{researchers?(<>Researched by {researchers}. </>):null}
+				{contributors?(<>With contributions from {contributors}. </>):null}
+			</p>
+		</>);
+	} else {
+		return (<>
+			<div>
+			</div>
+		</>);
+	}
 }

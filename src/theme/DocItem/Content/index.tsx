@@ -28,17 +28,18 @@ function useSyntheticTitle(): string | null {
   return metadata.title;
 }
 
-export default function DocItemContent({children}: Props): ReactNode {
-  const syntheticTitle = useSyntheticTitle();
-  return (
-    <div className={clsx(ThemeClassNames.docs.docMarkdown, 'markdown')}>
-      {syntheticTitle && (
-        <header>
-          <Heading as="h1">{syntheticTitle}</Heading>
-          <Attribution />
-        </header>
-      )}
-      <MDXContent>{children}</MDXContent>
-    </div>
-  );
-}
+// export default function DocItemContent({children}: Props): ReactNode {
+//   const syntheticTitle = useSyntheticTitle();
+//   return (
+//     <div className={clsx(ThemeClassNames.docs.docMarkdown, 'markdown')}>
+//       {syntheticTitle && (
+//         <header>
+//           <Heading as="h1">{syntheticTitle}</Heading>
+//           <Attribution />
+//         </header>
+//       )}
+//       <MDXContent>{children}</MDXContent>
+//     </div>
+//   );
+// }
+/// Merged into DocItemLayout
