@@ -1,0 +1,356 @@
+---
+versions:
+  1.0.0: true
+  1.1.1: true
+  1.1.2: "true"
+  1.1.3: "true"
+tags: [ child, adult, minor, softlock, detrimental, v1.0.0, v1.1.1, v?.?.? ]
+discoverer: [ GlitchesAndStuff, Mario_Runner ]
+# contributors: [ username ]
+slug: /glitches/scrub-shop-softlock
+title: Business Scrub Softlock
+description: |
+  If business scrubs have nothing to sell you, they may never let you leave.
+---
+import Description from "@site/src/theme/Description";
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+<Description/>
+
+## How it Works
+<Tabs>
+<TabItem value="summary" label="Summary">
+
+TODO
+
+</TabItem>
+<TabItem value="details" label="Detailed" default>
+
+When you speak to a generic Business Scrub, it goes through the [`Enemy_Scrub_Business_Seed`](https://eventviewer-oot.zeldamods.org/Enemy_Scrub_Business_Common?node=Enemy_Scrub_Business_Seed) event flow. The event flow is as follows (as js-like pesudo-code):
+
+```js
+const TRUE = 0xfb3a85eb;
+const FALSE = 0x2502fbf1;
+
+async function Enemy_Scrub_Business_Seed({ Greeting_00, Greeting_01, Greeting_02 }) {
+	SoundSystemActor.RequestDucking({ DuckingName: `Dm:Bgm`}); 
+	await Promise.all([
+		await Enemy_Scrub_Business.TurnAround(),
+		InitTalk.Enemy_ScrubBusiness({ LookAtActorName: `Enemy_Scrub_Business` }),
+	]);
+	GAME_DATA['ScrubBusiness_BuySuccess'] = false;
+	GAME_DATA['ScrubBusiness_IsBuy'] = false;
+	await Enemy_Scrub_Business.WriteGameDataBancItemName();
+	SoundSystemActor.StartMgbSimple({ 
+		BGMName: `BGM_Shop_ScrubBusiness`, 
+		IsReleaseDucking: false,
+	});
+	
+	if (GameSystemActor.IsDreamWorld()) {
+		// Omitted for simplicity, goes off elsewhere
+		return ... ;
+	}
+	if (Enemy_Scrub_Business.IsFirstTalk()) {
+		await Enemy_Scrub_Business.WriteGameDataHaveTalked();
+		Enemy_Scrub_Business.Talk({ ..., MessageId: Greeting_00 });
+	} else {
+		Enemy_Scrub_Business.Talk({ ..., MessageId: Greeting_01 });
+	}
+	
+	await Unopened_Check({ 
+		GameData_Item: `Scrub_Business_TempItemName_00`,
+		GameData_Unopend: `Enemy_Scrub_Business_Unopened01`,
+	});
+	await Unopened_Check({ 
+		GameData_Item: `Scrub_Business_TempItemName_01`,
+		GameData_Unopend: `Enemy_Scrub_Business_Unopened02`,
+	});
+	await Unopened_Check({ 
+		GameData_Item: `Scrub_Business_TempItemName_02`,
+		GameData_Unopend: `Enemy_Scrub_Business_Unopened03`,
+	});
+	
+	UiSystemActor.SetDisplayHeartGauge({ IsDisplayHeartGauge: true });
+	UiSystemActor.SetMessageLogDisableSectionStart({ ShouldLeaveMessageLog: false });
+	await UISystemActor.OpenNumDisplayForShop({ ShopType: 2, IsNeedMaxNum: false });
+	GAME_DATA['UI_IsPlayingShopEvent'] = true;
+	GAME_DATA['UI_IsShopRecoveryNotice'] = true;
+	GAME_DATA['Shop_IsUpdatableStockNumDisplay'] = true;
+	
+	GameDataActor.ExcludeNextTalkChoiceAndSetActorNameForScrub({
+		ChoiceExcludeGameData1: `Enemy_Scrub_Business_Unopened01`,
+		ChoiceExcludeGameData2: `Enemy_Scrub_Business_Unopened02`,
+		ChoiceExcludeGameData3: `Enemy_Scrub_Business_Unopened03`,
+		ChoiceExcludeGameData4: undefined,
+		ChoiceExcludeGameData5: undefined,
+		IsInvertGameData1: false,
+		IsInvertGameData2: false,
+		IsInvertGameData3: false,
+		IsInvertGameData4: false,
+		IsInvertGameData5: false,
+	});
+	Enemy_Scrub_Business.Talk({ MessageId:'Is there anyting you wanna buy?', ... });
+	
+	// Displays up to 4 choices for player to choose from.
+	switch (GameSystemActor.TalkChoice4()) { 
+		case 0: // item 1 selected
+			GAME_DATA['Shop_IsUpdatableStockNumDisplay'] = false;
+			if (GameSystemActor.IsDreamWorld()) {
+				// omitted
+			} else {
+				Variable({ GameDataName: 'Scrub_Business_TempItemName_00' });
+			}
+			return ReturnItemSelect();
+		case 1: // item 2 selected
+			GAME_DATA['Shop_IsUpdatableStockNumDisplay'] = false;
+			if (GameSystemActor.IsDreamWorld()) {
+				// omitted
+			} else {
+				Variable({ GameDataName: 'Scrub_Business_TempItemName_01' });
+			}
+			return ReturnItemSelect();
+		case 2: // item 3 selected
+			GAME_DATA['Shop_IsUpdatableStockNumDisplay'] = false;
+			if (GameSystemActor.IsDreamWorld()) {
+				// omitted
+			} else {
+				Variable({ GameDataName: 'Scrub_Business_TempItemName_02' });
+			}
+			return ReturnItemSelect();
+		case 3: // option to leave
+			GAME_DATA['Shop_IsUpdatableStockNumDisplay'] = false;
+			UiSystemActor.SetMessageLogDisableSectionEnd();
+			GAME_DATA['UI_IsPlayingShopEvent'] = false;
+			GAME_DATA['UI_IsShopRecoveryNotice'] = false;
+			await Promise.all([
+				await GameSystemActor.CloseMessageDialog(),
+				await UISystemActor.CloseRupeeDisplay(), 
+				// ^ When the Rupee Display doesn't close, soft locks
+			]);
+			if (GAME_DATA['ScrubBusiness_IsBuy']) {
+				Enemy_Scrub_Business.Talk({
+					MessageId: RandomlyChoose([
+						`One step closer to financial freedom!`,
+						`I'm rolling in rupees!`,
+						`Profit! I'm gonna eat well today!`,
+						`I look forward to serving you again... squee.`,
+					]),
+					...
+				});
+			} else {
+				switch (CanBuy_CheckAll()) {
+					case TRUE:
+						Enemy_Scrub_Business.Talk({
+							MessageId: RandomlyChoose([
+								`Squee! Get out of here, then!`,
+								`Nothing caught you eye? ...`,
+								`I'll be here for a while, ...`,
+								`Squee! You're not buying anything? ...`,
+							]),
+							...
+						});
+						break;
+					case FALSE:
+						Enemy_Scrub_Business.Talk({
+							MessageId: `I'll be here for a while, ...`,
+						});
+						break;
+				}
+			}
+			await Enemy_Scrub_Business.OnIsFinishDoEvent();
+			return;
+	} 
+}
+
+function Unopened_Check({ GameData_Item, GameData_Unopend }) { //"Unopened"[sic]
+	if (GAME_DATA[GameData_Item] == 'Shop_DekuSeedBundle_01' 
+	||  GAME_DATA[GameData_Item] == 'Shop_DekuSeedBundle_02') 
+	{
+		if (GAME_DATA['IsGet.Weapon_Range_SlingShot']) {
+			GAME_DATA[GameData_Unopend] = false;
+		} else {
+			GAME_DATA[GameData_Unopend] = true;
+		}
+	}
+	if (GAME_DATA[GameData_Item] == 'Item_Bottle_GreenPotion' 
+	||  GAME_DATA[GameData_Item] == 'Obj_MagicJar_Small') 
+	{
+		if (GAME_DATA['IsGet.Item_FairyBless_MP'] ||
+			GAME_DATA['IsGet.Item_Arrow_Fire'] ||
+			GAME_DATA['IsGet.Item_Arrow_Ice'] ||
+			GAME_DATA['IsGet.Armor_GlassTruth']
+		) {
+			GAME_DATA[GameData_Unopend] = false;
+		} else {
+			GAME_DATA[GameData_Unopend] = true;
+		}
+	}
+	if (GAME_DATA[GameData_Item] == 'Shop_ArrowBundle_01') {
+		if (GAME_DATA['IsGet.Weapon_Range_Bow']) {
+			GAME_DATA[GameData_Unopend] = false;
+		} else {
+			GAME_DATA[GameData_Item] = `Obj_Heart`;
+		}
+	}
+	if (GAME_DATA[GameData_Item] == 'Shop_ArrowBundle_02') {
+		if (GAME_DATA['IsGet.Weapon_Range_Bow']) {
+			GAME_DATA[GameData_Unopend] = false;
+		} else {
+			GAME_DATA[GameData_Item] = `Shop_Heart_Bundle`;
+		}
+	}
+	if (GAME_DATA[GameData_Item] == 'Item_Bottle_RedPotion' 
+	||  GAME_DATA[GameData_Item] == 'Item_Bottle_GreenPotion' 
+	||  GAME_DATA[GameData_Item] == 'Item_Bottle_Bug') 
+	{
+		if (GAME_DATA['IsGet.Item_Bottle'] ||
+			GAME_DATA['IsGet.Item_Bottle_Letter']
+		) {
+			GAME_DATA[GameData_Unopend] = false;
+		} else {
+			GAME_DATA[GameData_Unopend] = true;
+		}
+	}
+	if (GAME_DATA[GameData_Item] == 'Item_ScrubBusinessSeed') {
+		if (GAME_DATA['IsGet.Item_ScrubBusinessSeed']
+		|| GAME_DATA['IsGet.Item_Bomb'])
+		{
+			GAME_DATA[GameData_Unopend] = false;
+		} else {
+			GAME_DATA[GameData_Unopend] = true;
+		}
+	}
+}
+
+function CanBuy_CheckAll() {
+	if (GAME_DATA['Scrub_Business_TempItemName_00'] !== '') {
+		if (CanBuy_Check({ GameDataName: 'Scrub_Business_TempItemName_00' }) === TRUE)
+			return TRUE;
+	}
+	if (GAME_DATA['Scrub_Business_TempItemName_01'] !== '') {
+		if (CanBuy_Check({ GameDataName: 'Scrub_Business_TempItemName_01' }) === TRUE)
+			return TRUE;
+	}
+	if (GAME_DATA['Scrub_Business_TempItemName_02'] !== '') {
+		if (CanBuy_Check({ GameDataName: 'Scrub_Business_TempItemName_02' }) === TRUE)
+			return TRUE;
+	}
+	return FALSE;
+}
+
+function CanBuy_Check({ GameDataName }) {
+	if (GAME_DATA[GameDataName] == 'Item_Bottle_RedPotion' 
+	||  GAME_DATA[GameDataName] == 'Item_Bottle_GreenPotion' 
+	||  GAME_DATA[GameDataName] == 'Item_Bottle_Bug') 
+	{
+		if (PouchSystemActor.IsAnyBottleEmpty()) {
+			return TRUE;
+		} else {
+			return FALSE;
+		}
+	}
+	if (GAME_DATA[GameDataName] == 'Shop_DekuSeedBundle_01' 
+	||  GAME_DATA[GameDataName] == 'Shop_DekuSeedBundle_02') 
+	{
+		if (PouchSystemActor.CanAddToPorch('Item_DekuSeed')) { //"CanAddToPouch" [sic]
+			return TRUE;
+		} else {
+			return FALSE;
+		}
+	}
+	if (GAME_DATA[GameDataName] == 'Shop_DekuNutBundle_01') 
+	{	// [sic] This checks if you can hold sticks if you're buying the nut bundle
+		if (PouchSystemActor.CanAddToPorch('Item_DekuStick')) {
+			return TRUE;
+		} else {
+			return FALSE;
+		}
+	}
+	if (GAME_DATA[GameDataName] == 'Shop_DekuStick'
+	||  GAME_DATA[GameDataName] == 'Shop_DekuStickBundle_Medium' ) 
+	{	// [sic] This checks if you can hold nuts if you're buying the stick bundle
+		if (PouchSystemActor.CanAddToPorch('Item_DekuNut')) {
+			return TRUE;
+		} else {
+			return FALSE;
+		}
+	}
+	if (GAME_DATA[GameDataName] == 'Shop_BombBundle_01'
+	||  GAME_DATA[GameDataName] == 'Shop_BombBundle_02' ) 
+	{	
+		if (PouchSystemActor.CanAddToPorch('Item_Bomb')) {
+			return TRUE;
+		} else {
+			return FALSE;
+		}
+	}
+	if (GAME_DATA[GameDataName] == 'Shop_ArrowBundle_01'
+	||  GAME_DATA[GameDataName] == 'Shop_ArrowBundle_02' ) 
+	{	
+		if (PouchSystemActor.CanAddToPorch('Item_Arrow_Normal')) {
+			return TRUE;
+		} else {
+			return FALSE;
+		}
+	}
+	if (GAME_DATA[GameDataName] == 'Obj_Heart'
+	||  GAME_DATA[GameDataName] == 'Shop_Heart_Bundle' ) 
+	{	
+		if (PouchSystemActor.CanAddToPorch('Obj_Heart')) {
+			return TRUE;
+		} else {
+			return FALSE;
+		}
+	}
+	if (GAME_DATA[GameDataName] == 'Weapon_Shield_Deku') 
+	{	// TODO: check where `Shop_Weapon_Shield_Deku` is used??
+		if (PouchSystemActor.CanAddToPorch('Shop_Weapon_Shield_Deku')) {
+			return TRUE;
+		} else {
+			return FALSE;
+		}
+	}
+	if (GAME_DATA[GameDataName] == 'Shop_BombchuBundle_01') 
+	{
+		if (PouchSystemActor.CanAddToPorch('Item_Bombchu')) {
+			return TRUE;
+		} else {
+			return FALSE;
+		}
+	}
+	if (GAME_DATA[GameDataName] == 'Item_ScrubBusinessSeed') 
+	{
+		if (PouchSystemActor.CanAddToPorch('Item_ScrubBusinessSeed')) {
+			return TRUE;
+		} else {
+			return FALSE;
+		}
+	}
+	// Assumes magic jar small is the only other possibility
+	if (PouchSystemActor.CanAddToPorch('Shop_MagicJar_Small')) {
+		return TRUE;
+	} else {
+		return FALSE;
+	}
+}
+
+async function ReturnItemSelect() {
+	GAME_DATA['UI_IsShopRecoveryNotice'] = true;
+	GAME_DATA['Shop_IsUpdatableStockNumDisplay'] = true;
+	await EventSystemActor.Wait(1);
+	// Basically go back to GameDataActor.ExcludeNextTalkChoiceAndSetActorNameForScrub above
+} 
+
+```
+
+</TabItem>
+</Tabs>
+
+## How to Avoid
+If you talk to a Business Scrub and only the "See you later" option appears, don't talk to him or any other scrub again until you get one of the following items: Slingshot, Magic, Bombs, Bottle, Bow. 
+
+If you talk to the scrub again, there's a high risk of soft locking. If you see the rupee display on screen, it's already too late.
+
+## How to Exploit
+No known exploits.

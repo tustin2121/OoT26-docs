@@ -22,6 +22,8 @@
 	--ifm-leading: 1rem;
 	
 	--header-bg: #3cad6e88;
+	
+	tab-size: 4;
 }
 
 /* For readability concerns, you should choose a lighter palette in dark mode. */
