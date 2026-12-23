@@ -1,5 +1,6 @@
 Things to test:
-- [ ] Test if the purple bars slamming shut (that zfg was playing with) (from out of bounds in Fire Temple) disable and enable saves simply by entering and leaving the room, or if it's the flare dancer fight that does it.
+- [X] Test if the purple bars slamming shut (that zfg was playing with) (from out of bounds in Fire Temple) disable and enable saves simply by entering and leaving the room, or if it's the flare dancer fight that does it.
+	- The fight starts it.
 - [ ] Test what happens if you get enough gs tokens to get an upgrade.
 	- [ ] "Changed checks for when bombchu are allowed to be given to you"
 	- [ ] 1.1 vs 1.0
