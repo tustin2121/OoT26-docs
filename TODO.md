@@ -11,6 +11,7 @@ Things to test:
 - [ ] Find the timer for Stalchildren respawn timeout after a big number of them.
 - [ ] Play with HoFF maps
 	- Like the Infinite Desert https://discord.com/channels/1513960405364375593/1583036363631104042/1584578276184039606
+- [ ] Figure out what causes rupees to respawn
 
 
 Documentation:

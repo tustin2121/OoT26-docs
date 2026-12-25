@@ -1,6 +1,6 @@
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
-import useGlobalData from '@docusaurus/useGlobalData';
+import { usePluginData } from '@docusaurus/useGlobalData';
 
 interface GlitchEntry {
 	title: string;
@@ -14,15 +14,8 @@ interface GlitchIndexData {
 }
 
 export default function GlitchIndex(): ReactNode {
-	const globalData = useGlobalData();
-	const data = globalData['glitch-index-data']?.default as
-		| GlitchIndexData
-		| undefined;
-	
-	if (!data) return null;
-	
 	const footnotes:string[] = [];
-	const {glitches, versions} = data;
+	const {glitches, versions} = (usePluginData('glitch-index') ?? {}) as GlitchIndexData;
 	function mark(ver:boolean|string) {
 		let fn = null;
 		if (Array.isArray(ver)) { 

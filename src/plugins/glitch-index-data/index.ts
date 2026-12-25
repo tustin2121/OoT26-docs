@@ -50,17 +50,14 @@ function extractTitle(content: string, fallback: string): string {
 
 export default function glitchIndexDataPlugin(context: LoadContext): Plugin {
   	return {
-		name: 'glitch-index-data',
+		name: 'glitch-index',
 		
-		// async loadContent() {
-		// },
-		
-		async contentLoaded({actions}) {
+		async loadContent() {
 			const directory = PATH.join(context.siteDir, 'docs', 'glitches');
 			const files = await getMdxFiles(directory);
 			const glitches: GlitchEntry[] = [];
 			const versionSet = new Set<string>();
-
+			
 			await Promise.all(files.map(async (file) => {
 				const path = PATH.posix.normalize(PATH.relative(directory, PATH.normalize(file)));
 				if (!path.endsWith('.mdx')) return;
@@ -83,15 +80,15 @@ export default function glitchIndexDataPlugin(context: LoadContext): Plugin {
 				});
 			}));
 			
-			// console.log(glitches);
-
 			glitches.sort((a, b) => a.title.localeCompare(b.title, undefined, {sensitivity: 'base'}));
 			const versions = [...versionSet].sort((a, b) =>
 				a.localeCompare(b, undefined, {numeric: true, sensitivity: 'base'}),
 			);
-			// console.log(versions);
-
-			actions.setGlobalData({glitches, versions});
+			return { glitches, versions };
+		},
+		
+		async contentLoaded({ actions, content }) {
+			actions.setGlobalData(content);
 		},
 	};
 }

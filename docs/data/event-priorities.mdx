@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 import { Table, TableCell as Cell, TableColumn as Column, TableHeaderCell as HeaderCell } from 'rsuite';
 import 'rsuite/Table/styles/index.css';
-import tableData from '@site/src/data/global/event_priority.csv';
+import useGameData from '@site/src/theme/useGameData';
 
 ## Event Priority
 <Tabs>
@@ -46,8 +46,9 @@ Thanks to [_trig](https://discord.com/channels/1513960405364375593/1513964864161
 
 </TabItem>
 <TabItem value="table" label="Data Table">
-{/* 
-<Table virtualized autoHeight={true} cellBordered={true} data={tableData}>
+
+<Table virtualized height={300} cellBordered={true} data={useGameData('global/event_priority')}>
+{/* <Table data={useGameData('global/event_priority')} > */}
 	<Column flexGrow={true} sortable={true}>
 		<HeaderCell>Event</HeaderCell>
 		<Cell dataKey='event' />
@@ -76,9 +77,9 @@ Thanks to [_trig](https://discord.com/channels/1513960405364375593/1513964864161
 		<HeaderCell>Components</HeaderCell>
 		<Cell dataKey='components' />
 	</Column>
-</Table> */}
+</Table>
 
-{console.log (tableData)}
+{console.log(useGameData('global/event_priority'))}
 
 </TabItem>
 </Tabs>

@@ -3,6 +3,7 @@ import type { Config, Plugin, PluginModule } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 import glitchIndexDataPlugin from './src/plugins/glitch-index-data';
+import gameDataPlugin from './src/plugins/game-data-plugin';
 import docsensePlugin, { type DocsensePluginOptions } from './src/plugins/docusaurus-plugin/src';
 import { CustomizedSidebarItemsGenerator } from './src/plugins/sidebar-generator';
 // import mermaidLoader from './src/plugins/mermaid-loader';
@@ -109,6 +110,7 @@ const config: Config = {
 			},
 		} satisfies DocsensePluginOptions ],
 		glitchIndexDataPlugin,
+		gameDataPlugin,
 		[ `@docusaurus/plugin-client-redirects`, {
 			redirects: [
 				{ from: [`/research`], to: `/info` },
