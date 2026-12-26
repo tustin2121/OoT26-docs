@@ -1,0 +1,35 @@
+---
+versions:
+  1.0.0: true
+  1.1.1: "true"
+  1.1.2: "false"
+  1.1.3: false
+tags: [ child, adult, minor, v1.0.0, v?.?.? ]
+# discoverer: username
+# contributors: [ username ]
+slug: /glitches/drop-disable-carryover
+title: Drop Disable Carryover
+description: |
+  Drops are disabled in the Hall of Fallen Foes. And in the overworld if you load a file from within a challenge.
+---
+import Description from "@site/src/theme/Description";
+
+{/* <Description/> */}
+In the Hall of Fallen Foes, the game will disable enemy resource drops during a rematch or challenge. And like a lot of things in the Hall of Fallen Foes, it's not always as separated from the rest of the game as it should be, and can carry over into the main game.
+
+## How it Works
+
+While you're doing a rematch or challenge in the HoFF, if you load a save from outside the HoFF, the game won't properly clean up the HoFF state. This results in enemies out in the main game also not dropping anything when they die.
+
+Most pressingly, this includes golden skulltulas. The token will not appear while in this state, making it impossible to collect them.
+
+{/* https://discord.com/channels/1513960405364375593/1578474919006572716 */}
+
+This bug seems to be fixed in 1.1.3.
+
+## How to Avoid
+Don't load a save file while in the middle of a rematch or challenge run.
+
+## How to Exploit
+No known exploit.
+
