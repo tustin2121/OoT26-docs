@@ -163,3 +163,16 @@ section.footnotes h2 {
 section.footnotes p {
 	margin: 0
 }
+
+.rs-drawer-body {
+	--rs-drawer-body-padding: 0;
+}
+.rs-drawer-header {
+	padding-block: 0.2rem !important;
+}
+.rs-drawer-header .rs-drawer-header-close {
+	top: unset !important;
+}
+.rs-drawer-header + .rs-drawer-body {
+	height: inherit !important;
+}

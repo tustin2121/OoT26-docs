@@ -55,6 +55,15 @@ export default function gameDataPlugin(context: LoadContext): Plugin {
 						}
 					} break;
 				}
+				if (Array.isArray(obj)) {
+					const colWidth:Record<string,number> = {};
+					for (const entry of obj) {
+						for (const key of Object.keys(entry)) {
+							colWidth[key] = Math.max(colWidth[key] ?? 0, `${entry[key]}`.length);
+						}
+					}
+					obj = { meta:{ colWidth }, data:obj };
+				}
 				_.set(out, objPath, obj);
 			}
 			return out;

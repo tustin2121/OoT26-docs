@@ -6,14 +6,29 @@ unlisted: true
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import DataTable from '@site/src/theme/Table/DataTable';
 
-import { Table, TableCell as Cell, TableColumn as Column, TableHeaderCell as HeaderCell } from 'rsuite';
+import 'rsuite/Drawer/styles/index.css';
 import 'rsuite/Table/styles/index.css';
 import useGameData from '@site/src/theme/useGameData';
 
 ## Event Priority
-<Tabs>
-<TabItem value="summary" label="Summary" default>
+<DataTable 
+	title="Event Priorities"
+	data={useGameData('global/event_priority')}
+	columns={[
+		{ header:'Event',          },
+		{ header:'Category',       },
+		{ header:'Priority',       },
+		{ header:'Priority Value', },
+		{ header:'Flags',          },
+		{ header:'Component List', },
+	]}
+/>
+
+
+{/* <Tabs>
+<TabItem value="summary" label="Summary" default> */}
 
 Thanks to [_trig](https://discord.com/channels/1513960405364375593/1513964864161452082/1584345999206260829) for these AI summaries.
 
@@ -44,11 +59,11 @@ Thanks to [_trig](https://discord.com/channels/1513960405364375593/1513964864161
 	- **Dungeon Doors & Soft Soil:** `Common_Dungeon_OpenDoor*` / `OpenShutter*` (`300`), `CheckSoil_*` (`300`)
 
 
-</TabItem>
-<TabItem value="table" label="Data Table">
 
+{/* </TabItem>
+<TabItem value="table" label="Data Table"> */}
+{/* 
 <Table virtualized height={300} cellBordered={true} data={useGameData('global/event_priority')}>
-{/* <Table data={useGameData('global/event_priority')} > */}
 	<Column flexGrow={true} sortable={true}>
 		<HeaderCell>Event</HeaderCell>
 		<Cell dataKey='event' />
@@ -77,9 +92,10 @@ Thanks to [_trig](https://discord.com/channels/1513960405364375593/1513964864161
 		<HeaderCell>Components</HeaderCell>
 		<Cell dataKey='components' />
 	</Column>
-</Table>
+</Table> 
+*/}
 
-{console.log(useGameData('global/event_priority'))}
+{/* {console.log(useGameData('global/event_priority'))} */}
 
-</TabItem>
-</Tabs>
+{/* </TabItem>
+</Tabs> */}
