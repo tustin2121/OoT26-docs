@@ -16,6 +16,7 @@ Things to test:
 
 Documentation:
 - [ ] "How Pause Buffer works in this game" https://discord.com/channels/1513960405364375593/1584148505839140874
+- [ ] Document Ragdoll Clips https://discord.com/channels/1513960405364375593/1568451993633292441/1572011643976679475
 - [ ] Document Bad Bombs
 - [ ] Document how the save-load warp works
 	- [ ] The instance in forest escape where you teleport behind a wall

@@ -30,6 +30,10 @@ new-game:
     were patched in 1.1.2.
 official:
   label: Officially recognized and fixed glitches
+hoff:
+  label: Hoff Related Glitches
+  description: |
+    Glitches that are enabled or created by the new inclusion of the Hall of Fallen Foes.
 
 # Related items
 hover-boots:
