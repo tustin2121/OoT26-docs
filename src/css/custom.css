@@ -164,6 +164,13 @@ section.footnotes p {
 	margin: 0
 }
 
+.rs-table {
+	--rs-table-cell-padding-y: 4px;
+}
+.rs-table-cell-content {
+	padding-block: 4px;
+}
+
 .rs-drawer-body {
 	--rs-drawer-body-padding: 0;
 }
