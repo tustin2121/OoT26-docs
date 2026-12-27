@@ -17,11 +17,11 @@ import useGameData from '@site/src/theme/useGameData';
 	title="Event Priorities"
 	data={useGameData('global/event_priority')}
 	columns={[
-		{ header:'Event',          },
+		{ header:'Event',          sticky: true, },
 		{ header:'Category',       },
 		{ header:'Priority',       },
 		{ header:'Priority Value', },
-		{ header:'Flags',          },
+		{ header:'Priority Flags', },
 		{ header:'Component List', },
 	]}
 />
