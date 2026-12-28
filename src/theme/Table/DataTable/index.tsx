@@ -1,12 +1,12 @@
 import React, {ComponentProps, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode} from 'react';
 import {TableVirtuoso} from 'react-virtuoso';
 
-type Row = Record<string, unknown>;
-type WrappedTableData = {
+export type Row = Record<string, unknown>;
+export type WrappedTableData = {
 	data: readonly Row[];
 	meta?: {colWidth?: Record<string, number>};
 };
-type TableData = readonly Row[] | WrappedTableData;
+export type TableData = readonly Row[] | WrappedTableData;
 type ResizeGesture = {
 	columnKey: string;
 	startX: number;
@@ -20,10 +20,21 @@ interface Props extends ComponentProps<'div'> {
 	data: TableData;
 	columns: Array<{
 		header:string;
+		marshall?:(row:Row)=>any,
+		type?:keyof typeof MARSHALLS;
 		key?:string;
 		width?:string;
 		sticky?:boolean;
 	}>;
+};
+
+const MARSHALLS = {
+	'string': (row:Row, dataKey:string)=>String(row[dataKey]),
+	'int': (row:Row, dataKey:string)=>String(row[dataKey]),
+	'bool': (row:Row, dataKey:string)=>{
+		if (row[dataKey]) return <><span className='glitch-yes'>&#x2713;</span></>;
+		return <></>;
+	},
 };
 
 export default function DataTable(props: Props): ReactNode {
@@ -45,6 +56,7 @@ export default function DataTable(props: Props): ReactNode {
 	const baseColumns = props.columns.map((column) => ({
 		...column,
 		dataKey: column.key ?? column.header.toLowerCase().replaceAll(/\s/g, '_'),
+		getData: column.marshall ?? MARSHALLS[column.type ?? 'string'],
 	}));
 	const columns = columnOrder.length
 		? [...baseColumns].sort((a, b) => columnOrder.indexOf(a.dataKey) - columnOrder.indexOf(b.dataKey))
@@ -138,14 +150,15 @@ export default function DataTable(props: Props): ReactNode {
 						)}
 						itemContent={(_, row)=> (
 							<>
-								{columns.map(({dataKey, width, sticky, header})=>(
+								{columns.map(({dataKey, getData, width, sticky, header})=>(
 									<td
 										key={dataKey}
 										style={getColumnStyle(columnWidths[dataKey] ?? width, meta?.colWidth?.[dataKey], header.length)}
 										className={sticky ? 'sticky-col' : undefined}
 										title={String(row[dataKey] ?? '')}
 									>
-										{String(row[dataKey] ?? '')}
+										{getData(row, dataKey)}
+										{/* {String(row[dataKey] ?? '')} */}
 									</td>
 								))}
 							</>

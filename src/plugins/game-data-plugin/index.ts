@@ -54,6 +54,10 @@ export default function gameDataPlugin(context: LoadContext): Plugin {
 							obj.push(row);
 						}
 					} break;
+					case '.js':
+					case '.ts':
+						obj = await import(absPath);
+						break;
 				}
 				if (Array.isArray(obj)) {
 					const colWidth:Record<string,number> = {};

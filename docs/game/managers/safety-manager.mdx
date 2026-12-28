@@ -2,13 +2,37 @@
 slug: /game/safety-manager
 ---
 import SafetyTable from "@site/src/theme/Table/SafetyTable";
+import DataTable from '@site/src/theme/Table/DataTable';
+import useGameData from '@site/src/theme/useGameData';
+export function flag(flag) {
+	return (row)=>{
+		if ((row['flags'] & (1 << flag)) !== 0) return <><span className='glitch-yes'>&#x2713;</span></>;
+		return <></>;
+	}
+}
 
 # Safety Manager
 
-## Table
-
-<SafetyTable />
-
-
-
+<DataTable 
+	title="Safety Events"
+	data={useGameData('global/safety_table')}
+	columns={[
+		{ header:'Func',          sticky: true, },
+		{ header:'Flags',       },
+		{ header:'IsMiniGame',                    marshall: flag(0)},
+		{ header:'IsActive',                      marshall: flag(3)},
+		{ header:'IsCheckSafetyArea',             marshall: flag(5)},
+		{ header:'IsDisableSave',                 marshall: flag(6)},
+		{ header:'IsDisableWarp',                 marshall: flag(7)},
+		{ header:'IsDisableAutoPlacement',        marshall: flag(8)},
+		{ header:'IsDisableOpenTreasureBox',      marshall: flag(9)},
+		{ header:'IsDisableGrab',                 marshall: flag(10)},
+		{ header:'IsDisableBoot',                 marshall: flag(11)},
+		{ header:'IsDisableTimeProgress',         marshall: flag(12)},
+		{ header:'DoSaveWhenEnd',                 marshall: flag(13)},
+		{ header:'IsDisableLoadingPause',         marshall: flag(14)},
+		{ header:'IsNoDispErrorForTemporarySave', marshall: flag(15)},
+		{ header:'Desc',     },
+	]}
+/>
 

@@ -34,7 +34,7 @@ export default function GlitchIndex(): ReactNode {
 
 	return (
 		<>
-			<table>
+			<table className='alt-rows'>
 				<thead>
 					<tr>
 						<th className='sticky-col'>Glitch</th>
