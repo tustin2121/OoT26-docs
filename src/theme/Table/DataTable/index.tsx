@@ -1,104 +1,115 @@
-import { set } from 'lodash';
-import React, {ComponentProps, useMemo, useState, type ReactNode} from 'react';
-import { Table, Drawer, type TableProps, ColumnProps, RowDataType, Button, InputGroup, Input, SortType } from 'rsuite';
-import 'rsuite/Drawer/styles/index.css';
-import 'rsuite/Table/styles/index.css';
+import React, {ComponentProps, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode} from 'react';
+import {TableVirtuoso} from 'react-virtuoso';
 
-import SearchIcon from '@rsuite/icons/Search';
-import CloseIcon from '@rsuite/icons/Close';
+type Row = Record<string, unknown>;
+type WrappedTableData = {
+	data: readonly Row[];
+	meta?: {colWidth?: Record<string, number>};
+};
+type TableData = readonly Row[] | WrappedTableData;
 
 interface Props extends ComponentProps<'div'> {
 	title: string;
-	data: TableProps['data'];
+	data: TableData;
 	columns: Array<{
 		header:string;
 		key?:string;
-		width?:number;
-		flex?:number;
+		width?:string;
+		sticky?:boolean;
 	}>;
 };
 
 export default function DataTable(props: Props): ReactNode {
+	const dialogRef = useRef<HTMLDialogElement>(null);
 	const [isOpen, setIsOpen] = useState(false);
 	
-	let meta:{ colWidth:Record<string, number> };
-	let data = props.data!;
-	if (!Array.isArray(data) && typeof (data as any)['meta'] === 'object') {
-		meta = (data as any).meta;
-		data = (data as any).data;
-	}
+	const wrappedData = hasWrappedData(props.data) ? props.data : undefined;
+	const meta = wrappedData?.meta;
+	const data: readonly Row[] = wrappedData?.data ?? props.data as readonly Row[];
 	
 	const [search, setSearch] = useState('');
-	// const [filtered, setFiltered] = useState<readonly any[]|null>(data);
 	const [sortCol, setSortCol] = useState<string>();
-	const [sortDir, setSortDir] = useState<SortType>();
-	
+	const [sortDir, setSortDir] = useState<'asc'|'desc'>('asc');
 	const filtered = useMemo(filterData, [search, sortCol, sortDir]);
+	const columns = props.columns.map((column) => ({
+		...column,
+		dataKey: column.key ?? column.header.toLowerCase().replaceAll(/\s/g, '_'),
+	}));
+
+	useEffect(() => {
+		const dialog = dialogRef.current;
+		if (!dialog) return;
+		if (isOpen && !dialog.open) dialog.showModal();
+		if (!isOpen && dialog.open) dialog.close();
+	}, [isOpen]);
 	
 	return (<>
-		<Button onClick={()=>setIsOpen(true)}>Show Table</Button>
-		<Drawer 
-			placement='bottom' 
-			open={isOpen} 
-			size='full'
+		<button type="button" className="button button--primary" onClick={()=>setIsOpen(true)}>Show Table</button>
+		<dialog
+			ref={dialogRef}
+			className="data-table-dialog"
+			aria-label={props.title}
+			onCancel={(event)=>{event.preventDefault(); setIsOpen(false);}}
 			onClose={()=>setIsOpen(false)}
-			
 		>
-			<Drawer.Header>
-				<Drawer.Title>{props.title}</Drawer.Title>
-				<Drawer.Actions>
-					<InputGroup inside style={{width: 300}}>
-						<Input placeholder='Search...' value={search} onChange={handleSearch} />
-						{search?(
-							<InputGroup.Button onClick={()=>handleSearch('')}>
-								<SearchIcon />
-							</InputGroup.Button>
-						):(
-							<InputGroup.Addon><CloseIcon /></InputGroup.Addon>
+			<div className="layout">
+				<header className="header">
+					<h2 className="title">{props.title}</h2>
+					<div className="actions">
+						<label className="data-table-search">
+							<input type="search" aria-label='Search table' placeholder="Search..." value={search} onChange={event=>handleSearch(event.target.value)} />
+						</label>
+						<button type="button" className="button" onClick={()=>setIsOpen(false)} aria-label="Close table">Close</button>
+					</div>
+				</header>
+				<div className="body">
+					<TableVirtuoso
+						className="data-table-virtuoso"
+						data={filtered}
+						minOverscanItemCount={{top: 8, bottom: 12}}
+						// computeItemKey={(index, row)=>String(row.id ?? row[columns[0]?.dataKey] ?? index)}
+						fixedHeaderContent={()=> (
+							<tr>
+								{columns.map(({header, dataKey, width, sticky})=>(
+									<th
+										key={dataKey}
+										style={getColumnStyle(width, meta?.colWidth?.[dataKey], header.length)}
+										className={sticky ? 'sticky-col' : undefined}
+										aria-sort={sortCol === dataKey ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}
+									>
+										<button type="button" className="data-table-sort" onClick={()=>handleSortCol(dataKey)}>
+											{header}{sortCol === dataKey ? (sortDir === 'asc' ? ' ▲' : ' ▼') : ''}
+										</button>
+									</th>
+								))}
+							</tr>
 						)}
-					</InputGroup>
-				</Drawer.Actions>
-			</Drawer.Header>
-			<Drawer.Body>
-				<Table
-					virtualized
-					fillHeight={true}
-					cellBordered={true}
-					data={filtered}
-					sortColumn={sortCol}
-					sortType={sortDir}
-					onSortColumn={handleSortCol}
-					affixHorizontalScrollbar={true}
-				>
-					{props.columns.map(({header, key, width, flex})=>{
-						const dataKey = key ?? header.toLowerCase().replaceAll(/\s/g, '_');
-						const props:ColumnProps<RowDataType> = {
-							sortable: true,
-							resizable: true,
-						};
-						
-						if (width) {
-							props.width = width;
-						} else {
-							props.flexGrow = flex ?? meta?.colWidth[dataKey] ?? 1;
-						}
-						return (
-						<Table.Column 
-							{...props}
-						>
-							<Table.HeaderCell>{header}</Table.HeaderCell>
-							<Table.Cell dataKey={dataKey} />
-						</Table.Column>);
-					})}
-				</Table>
-			</Drawer.Body>
-		</Drawer>
+						itemContent={(_, row)=> (
+							<>
+								{columns.map(({dataKey, width, sticky, header})=>(
+									<td
+										key={dataKey}
+										style={getColumnStyle(width, meta?.colWidth?.[dataKey], header.length)}
+										className={sticky ? 'sticky-col' : undefined}
+										title={String(row[dataKey] ?? '')}
+									>
+										{String(row[dataKey] ?? '')}
+									</td>
+								))}
+							</>
+						)}
+					/>
+				</div>
+			</div>
+		</dialog>
 	</>);
 	
-	function handleSortCol(col:string, type?:SortType) {
-		setSortCol(col);
-		setSortDir(type);
-		// handleSearch(search);
+	function handleSortCol(col:string) {
+		if (sortCol === col) setSortDir(sortDir === 'asc' ? 'desc' : 'asc');
+		else {
+			setSortCol(col);
+			setSortDir('asc');
+		}
 	}
 	
 	function handleSearch(val:string) {
@@ -106,38 +117,34 @@ export default function DataTable(props: Props): ReactNode {
 	}
 	
 	function filterData() {
-		let out:any[];
+		let out:Row[];
 		if (search) {
-			out = data.filter(item=>{
+			out = data.filter(item => {
 				return Object.keys(item).some(key =>
-					String(item[key]).toLowerCase().includes(search.toLowerCase())
+					String(item[key] ?? '').toLowerCase().includes(search.toLowerCase())
 				)
 			});
 		} else {
 			out = data.slice();
 		}
-		if (sortCol && sortDir) {
-			out.sort((a:any, b:any)=>{
-				let ac = a[sortCol];
-				let bc = b[sortCol];
-				switch(typeof ac) {
-					case 'string':
-						if (sortDir === 'asc') {
-							return ac.localeCompare(bc);
-						} else {
-							return bc.localeCompare(ac);
-						}
-					case 'number':
-						if (sortDir === 'asc') {
-							return ac - bc;
-						} else {
-							return bc - ac;
-						}
-				}
-				return 0;
+		if (sortCol) {
+			out.sort((a, b) => {
+				const left = a[sortCol];
+				const right = b[sortCol];
+				const comparison = typeof left === 'number' && typeof right === 'number'
+					? left - right
+					: String(left ?? '').localeCompare(String(right ?? ''), undefined, {numeric: true});
+				return sortDir === 'asc' ? comparison : -comparison;
 			});
 		}
-		console.log(`SORTED: ${sortCol}, ${sortDir}`, out);
 		return out;
 	}
+}
+
+function getColumnStyle(width:string|undefined, contentLength:number|undefined, headerLength:number): CSSProperties {
+	return {width: width ?? `${Math.max(contentLength ?? 0, headerLength)}ch`};
+}
+
+function hasWrappedData(data:TableData): data is WrappedTableData {
+	return !Array.isArray(data);
 }

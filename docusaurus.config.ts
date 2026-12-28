@@ -96,6 +96,7 @@ const config: Config = {
 	// 	: ['static'],
 
 	plugins: [
+		`docusaurus-plugin-sass`,
 		assetConfigPlugin,
 		[ docsensePlugin as PluginModule, {
 			docsDirs: ['docs'],
@@ -167,7 +168,7 @@ const config: Config = {
 			blog: false,
 			pages: false,
 			theme: {
-				customCss: './src/css/custom.css',
+				customCss: './src/css/custom.scss',
 			},
 		} satisfies Preset.Options],
 	],

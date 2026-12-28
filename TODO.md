@@ -33,4 +33,4 @@ Documentation:
 
 
 Other: 
-- [ ] confirm this on OoTGZ "You can hit a Beamos enemy in its eye <Changed>with a slingshot or arrow</Changed> to stun it temporarily, not unlike deku nuts did in the OG. Deku nuts still work as well."
+- [X] confirm this on OoTGZ "You can hit a Beamos enemy in its eye <Changed>with a slingshot or arrow</Changed> to stun it temporarily, not unlike deku nuts did in the OG. Deku nuts still work as well."

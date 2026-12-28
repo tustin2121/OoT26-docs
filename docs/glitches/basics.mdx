@@ -12,5 +12,8 @@ Whenever the game warps you into a new map, it checks if that map is an adult ma
 
 But if the game doesn't check and sends you as a child to an adult map, the game will load up adult Link instead. And visa versa. The most well known way the game makes this mixup is with dungeon blue warps: every adult dungeon's blue warp is programmed to sent you to an adult map. And almost every child dungeon sends you to a child map. (The one exception is Dodongo's Cavern, as adult Link can enter that dungeon as part of normal gameplay. That dungeon's blue warp is the only one to check your age and send you to the correct map.)
 
+#### Why don't you do [X] to skip Castle Collapse?
+The collapse scene is even more extensively locked down than the rest of the game. The game keeps strict track of what section you're on as you travel down the tower and will void you out if you are not in the correct section at the correct time. Even if you disabling voiding (only possible through cheats at time of writing), simply being in a section where you should be voiding out will set a flag on Link that will disable any event triggers until you do void out, meaning you can't continue until you let the game void you. This is in part to keep you from just jumping all the way down to the end, as the bottom of the tower is not far horizontally from the start of the collapse.
 
+We have found that dying in certain sections of the collapse will cause previous sections to lose their void out zones upon reload, which is how [Longshot Skip](https://www.zsr.gg/oot2026/dungeon/inside-ganondorfs-castle#longshot-skip) is possible.
 
