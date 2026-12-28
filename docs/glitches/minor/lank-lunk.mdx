@@ -12,6 +12,7 @@ title: Lank and Lunk
 description: |
   What happens when the game tries to play an adult cutscene when you're a child and visa versa.
 ---
+import useGameData from '@site/src/theme/useGameData';
 import Description from "@site/src/theme/Description";
 
 export const Lank = (props)=><><span>Lank</span></>;
@@ -35,6 +36,20 @@ No known exploits. Mostly just fun to show off.
 {/* | Scene | Type | Description |
 |-------|------|-------------| */}
 
+<table>
+	<tr>
+		<th>Scene</th>
+		<th>Type</th>
+		<th>Description</th>
+	</tr>
+	{useGameData('global/lank-lunk').data.map(x=>{
+		return (<tr>
+			<td>{x.id}</td>
+			<td>{x.type}</td>
+			<td>{x.desc}</td>
+		</tr>);
+	})}
+</table>
 
 
 
