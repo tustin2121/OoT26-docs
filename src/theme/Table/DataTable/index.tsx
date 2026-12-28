@@ -7,6 +7,13 @@ type WrappedTableData = {
 	meta?: {colWidth?: Record<string, number>};
 };
 type TableData = readonly Row[] | WrappedTableData;
+type ResizeGesture = {
+	columnKey: string;
+	startX: number;
+	startWidth: number;
+	startWidthCss: string;
+	pointerId: number;
+};
 
 interface Props extends ComponentProps<'div'> {
 	title: string;
@@ -30,11 +37,18 @@ export default function DataTable(props: Props): ReactNode {
 	const [search, setSearch] = useState('');
 	const [sortCol, setSortCol] = useState<string>();
 	const [sortDir, setSortDir] = useState<'asc'|'desc'>('asc');
+	const [columnOrder, setColumnOrder] = useState<string[]>([]);
+	const [columnWidths, setColumnWidths] = useState<Record<string, string>>({});
+	const resizeGesture = useRef<ResizeGesture | null>(null);
+	const draggedColumn = useRef<string | null>(null);
 	const filtered = useMemo(filterData, [search, sortCol, sortDir]);
-	const columns = props.columns.map((column) => ({
+	const baseColumns = props.columns.map((column) => ({
 		...column,
 		dataKey: column.key ?? column.header.toLowerCase().replaceAll(/\s/g, '_'),
 	}));
+	const columns = columnOrder.length
+		? [...baseColumns].sort((a, b) => columnOrder.indexOf(a.dataKey) - columnOrder.indexOf(b.dataKey))
+		: baseColumns;
 
 	useEffect(() => {
 		const dialog = dialogRef.current;
@@ -44,7 +58,10 @@ export default function DataTable(props: Props): ReactNode {
 	}, [isOpen]);
 	
 	return (<>
-		<button type="button" className="button button--primary" onClick={()=>setIsOpen(true)}>Show Table</button>
+		<button type="button" className="button button--primary" onClick={()=>setIsOpen(true)}>
+			Click to show {props.title} table<br/>
+			({data.length} rows)
+		</button>
 		<dialog
 			ref={dialogRef}
 			className="data-table-dialog"
@@ -54,12 +71,13 @@ export default function DataTable(props: Props): ReactNode {
 		>
 			<div className="layout">
 				<header className="header">
-					<h2 className="title">{props.title}</h2>
+					<h1 className="title">{props.title}</h1>
+					<span>Click headers to sort, drag to reorder columns</span>
 					<div className="actions">
 						<label className="data-table-search">
-							<input type="search" aria-label='Search table' placeholder="Search..." value={search} onChange={event=>handleSearch(event.target.value)} />
+							<input type="search" aria-label='Filter table' placeholder="Filter..." value={search} onChange={event=>handleSearch(event.target.value)} />
 						</label>
-						<button type="button" className="button" onClick={()=>setIsOpen(false)} aria-label="Close table">Close</button>
+						<button type="button" className="button button--primary" onClick={()=>setIsOpen(false)} aria-label="Close table">Close</button>
 					</div>
 				</header>
 				<div className="body">
@@ -70,16 +88,50 @@ export default function DataTable(props: Props): ReactNode {
 						// computeItemKey={(index, row)=>String(row.id ?? row[columns[0]?.dataKey] ?? index)}
 						fixedHeaderContent={()=> (
 							<tr>
-								{columns.map(({header, dataKey, width, sticky})=>(
+								{columns.map(({header, dataKey, width, sticky}, columnIndex)=>(
 									<th
 										key={dataKey}
-										style={getColumnStyle(width, meta?.colWidth?.[dataKey], header.length)}
+										style={getColumnStyle(columnWidths[dataKey] ?? width, meta?.colWidth?.[dataKey], header.length)}
 										className={sticky ? 'sticky-col' : undefined}
 										aria-sort={sortCol === dataKey ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}
+										draggable
+										tabIndex={0}
+										aria-label={`${header}. Drag to reorder; press Alt+Left or Alt+Right to move.`}
+										onDragStart={event=>handleColumnDragStart(event, dataKey)}
+										onDragOver={event=>event.preventDefault()}
+										onDrop={event=>handleColumnDrop(event, dataKey)}
+										onDragEnd={()=>{draggedColumn.current = null;}}
+										onKeyDown={event=>{
+											if (event.altKey && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+												event.preventDefault();
+												moveColumn(dataKey, columnIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+											}
+										}}
 									>
 										<button type="button" className="data-table-sort" onClick={()=>handleSortCol(dataKey)}>
-											{header}{sortCol === dataKey ? (sortDir === 'asc' ? ' ▲' : ' ▼') : ''}
+											<span>{header}</span> <span style={{paddingInlineStart:10}}>{sortCol === dataKey ? (sortDir === 'asc' ? ' ▲' : ' ▼') : ''}</span>
 										</button>
+										<span
+											className="data-table-resize-handle"
+											role="separator"
+											aria-orientation="vertical"
+											aria-label={`Resize ${header} column`}
+											tabIndex={0}
+											onPointerDown={event=>startResize(event, dataKey, columnWidths[dataKey] ?? getColumnStyle(width, meta?.colWidth?.[dataKey], header.length).width as string)}
+											onPointerMove={handleResizeMove}
+											onPointerUp={finishResize}
+											onPointerCancel={finishResize}
+											onKeyDown={event=>{
+												if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+													event.preventDefault();
+													const delta = event.key === 'ArrowLeft' ? -0.5 : 0.5;
+													setColumnWidths(previous=>({
+														...previous,
+														[dataKey]: addCssDelta(previous[dataKey] ?? getColumnStyle(width, meta?.colWidth?.[dataKey], header.length).width as string, delta, 'rem'),
+													}));
+												}
+											}}
+										/>
 									</th>
 								))}
 							</tr>
@@ -89,7 +141,7 @@ export default function DataTable(props: Props): ReactNode {
 								{columns.map(({dataKey, width, sticky, header})=>(
 									<td
 										key={dataKey}
-										style={getColumnStyle(width, meta?.colWidth?.[dataKey], header.length)}
+										style={getColumnStyle(columnWidths[dataKey] ?? width, meta?.colWidth?.[dataKey], header.length)}
 										className={sticky ? 'sticky-col' : undefined}
 										title={String(row[dataKey] ?? '')}
 									>
@@ -114,6 +166,65 @@ export default function DataTable(props: Props): ReactNode {
 	
 	function handleSearch(val:string) {
 		setSearch(val);
+	}
+
+	function handleColumnDragStart(event:React.DragEvent<HTMLTableCellElement>, columnKey:string) {
+		draggedColumn.current = columnKey;
+		event.dataTransfer.effectAllowed = 'move';
+		event.dataTransfer.setData('text/plain', columnKey);
+	}
+
+	function handleColumnDrop(event:React.DragEvent<HTMLTableCellElement>, targetKey:string) {
+		event.preventDefault();
+		const sourceKey = draggedColumn.current ?? event.dataTransfer.getData('text/plain');
+		if (sourceKey && sourceKey !== targetKey) {
+			const sourceIndex = columns.findIndex(column=>column.dataKey === sourceKey);
+			const targetCell = event.currentTarget.getBoundingClientRect();
+			let targetIndex = columns.findIndex(column=>column.dataKey === targetKey);
+			if (event.clientX > targetCell.left + targetCell.width / 2) targetIndex++;
+			if (sourceIndex < targetIndex) targetIndex--;
+			moveColumn(sourceKey, targetIndex);
+		}
+		draggedColumn.current = null;
+	}
+
+	function moveColumn(columnKey:string, targetIndex:number) {
+		const currentOrder = columns.map(column=>column.dataKey);
+		const sourceIndex = currentOrder.indexOf(columnKey);
+		if (sourceIndex < 0 || targetIndex < 0 || targetIndex >= currentOrder.length) return;
+		currentOrder.splice(sourceIndex, 1);
+		currentOrder.splice(targetIndex, 0, columnKey);
+		setColumnOrder(currentOrder);
+	}
+
+	function startResize(event:React.PointerEvent<HTMLSpanElement>, columnKey:string, startWidthCss:string) {
+		if (event.button !== 0) return;
+		event.preventDefault();
+		event.stopPropagation();
+		const cell = event.currentTarget.parentElement;
+		if (!cell) return;
+		resizeGesture.current = {
+			columnKey,
+			startX: event.clientX,
+			startWidth: cell.getBoundingClientRect().width,
+			startWidthCss,
+			pointerId: event.pointerId,
+		};
+		event.currentTarget.setPointerCapture(event.pointerId);
+	}
+
+	function handleResizeMove(event:React.PointerEvent<HTMLSpanElement>) {
+		const gesture = resizeGesture.current;
+		if (!gesture || event.pointerId !== gesture.pointerId) return;
+		const delta = Math.max(48 - gesture.startWidth, event.clientX - gesture.startX);
+		setColumnWidths(previous=>({
+			...previous,
+			[gesture.columnKey]: addCssDelta(gesture.startWidthCss, delta, 'px'),
+		}));
+	}
+
+	function finishResize(event:React.PointerEvent<HTMLSpanElement>) {
+		if (resizeGesture.current?.pointerId === event.pointerId) resizeGesture.current = null;
 	}
 	
 	function filterData() {
@@ -142,7 +253,16 @@ export default function DataTable(props: Props): ReactNode {
 }
 
 function getColumnStyle(width:string|undefined, contentLength:number|undefined, headerLength:number): CSSProperties {
-	return {width: width ?? `${Math.max(contentLength ?? 0, headerLength)}ch`};
+	return {
+		width: width ?? `${Math.max(contentLength ?? 0, headerLength)}ch`,
+		maxWidth: width ?? `${Math.max(contentLength ?? 0, headerLength)}ch`,
+	};
+}
+
+function addCssDelta(width:string, delta:number, unit:string): string {
+	const operator = delta < 0 ? '-' : '+';
+	return `calc(${width} ${operator} ${Math.abs(delta)}${unit})`;
+	// return `${Math.abs(delta)}${unit}`;
 }
 
 function hasWrappedData(data:TableData): data is WrappedTableData {

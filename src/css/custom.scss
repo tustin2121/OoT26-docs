@@ -288,6 +288,12 @@ section.footnotes {
 		overflow: hidden;
 		text-overflow: ellipsis;
 	}
+	th[draggable='true'] {
+		position: relative;
+		cursor: grab;
+		&:active { cursor: grabbing; }
+		&:focus-visible { outline: 2px solid var(--ifm-color-primary); outline-offset: -2px; }
+	}
 	.data-table-sort {
 		width: 100%;
 		padding: 0;
@@ -297,6 +303,29 @@ section.footnotes {
 		background: transparent;
 		border: 0;
 		cursor: pointer;
+	}
+	.data-table-resize-handle {
+		position: absolute;
+		inset-block: 0;
+		inset-inline-end: 0;
+		z-index: 1;
+		width: 0.6rem;
+		cursor: col-resize;
+		touch-action: none;
+		user-select: none;
+		&::after {
+			position: absolute;
+			inset-block: 25%;
+			inset-inline-end: 0.2rem;
+			width: 1px;
+			content: '';
+			background: var(--ifm-color-emphasis-500);
+		}
+		&:hover::after,
+		&:focus-visible::after {
+			width: 2px;
+			background: var(--ifm-color-primary);
+		}
 	}
 	
 	// th { background: var(--ifm-table-head-background); }
