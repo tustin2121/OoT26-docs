@@ -120,6 +120,11 @@ h2 {
 	}
 }
 
+div.two-across {
+	display: grid;
+	grid: auto / 1fr 1fr;
+}
+
 details > summary {
 	scroll-margin-top: 5rem;
 }
