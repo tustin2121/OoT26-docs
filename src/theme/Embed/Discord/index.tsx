@@ -53,6 +53,8 @@ export default function DiscordEmbed(props: Props): ReactNode {
 					<img
 						className={styles.thumbnail}
 						src={`${assetBaseURL}/dc/${vid}.webp`}
+						width={width}
+						height={height}
 						alt="Discord video thumbnail"
 						loading="lazy"
 					/>

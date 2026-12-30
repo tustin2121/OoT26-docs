@@ -57,6 +57,8 @@ export default function GenericEmbed(props: Props): ReactNode {
 					<img
 						className={styles.thumbnail}
 						src={poster}
+						width={width}
+						height={height}
 						alt="video thumbnail"
 						loading="lazy"
 					/>

@@ -5,28 +5,66 @@ versions:
   1.1.2: false
   1.1.3: "false"
 tags: [ child, adult, major, v1.0.0, v1.1.1, todo ]
-# discoverer: username
+discoverer: [ VidyaJames ]
 # contributors: [ username ]
 slug: /glitches/actor-jump
 title: Actor Jump
 description: |
-  Jumping off a movable actor can give Link a lot of height he really shouldn't have.
+  Jumping off certain actors can give Link a lot of height he really shouldn't have.
 ---
 import YouTubeEmbed from '@site/src/theme/Embed/YouTube';
+import DiscordEmbed from '@site/src/theme/Embed/Discord';
+import InternalEmbed from '@site/src/theme/Embed/Internal';
+import TwitchClipEmbed from '@site/src/theme/Embed/TwitchClip';
 import TechRef from '@site/src/theme/TechRef';
 import Description from "@site/src/theme/Description";
 
 <Description/>
 
-This glitch was previously called "Bean Jump" when it was discovered, as it was discovered on the bean in Graveyard the day after the game released.
+This glitch was previously called "Bean Jump" when it was discovered, as it was discovered on the bean in Graveyard the day after the game released. 
+
+This glitch was patched with the release of 1.1.2.
 
 ## How it Works
-TODO
+
+### Bean Jump
+This glitch was first discovered and called "Bean Jump" when people found out you could do a specific kind of jump up off a moving bean. The game has an intended physics mechanic of being able to jump off platforms moving upwards to get more height. But these kinds of jumps were giving a lot more height than should be possible.
+
+<DiscordEmbed video="BeanJump" src="https://discord.com/channels/1513960405364375593/1568384980697219284/1568388495355940974" />
+<TwitchClipEmbed video="PolishedPlainCheddarBibleThump-RjOHtonbig1TMHDA" poster={true} width={660} />
+
+It was pretty soon discovered that this worked for more than just bean plants. It could be used with push blocks in dungeons, graves in the graveyard, and open big chests.
+
+<TwitchClipEmbed video="SmoothMildTeaNomNom-itmdeIxnLMkseNYN" poster={true} />
+<DiscordEmbed video="actorjump-big-jump" src="https://discord.com/channels/1513960405364375593/1568451993633292441/1568530443291197514" />
+<DiscordEmbed video="actorjump-mirrorshield" src="https://discord.com/channels/1513960405364375593/1568451993633292441/1568530443291197514" />
+
+### How to do it
+
+To perform the trick (ocarina variant): ([SquaredPhoenix](https://discord.com/channels/1513960405364375593/1568451993633292441/1568465738484818115))
+1. Have an aim-able weapon equipped (it can just be loose in your hand it doesn't need to be aimed or anything)
+1. Stand on a movable actor (push block, grave, big chest)
+1. Hold ZR or whatever button you have set to lock on/shield. (Keep this held down for the entirety of the trick)
+1. Pull out your Ocarina.
+1. Aim your camera all the way down, so that you're looking at the floor.
+1. Tap the Ocarina button to put it away and a tiny fraction of a second later hit jump.
+
+This can also be done as child Link by just turtling under the Hylian Shield, aiming the camera down, then letting go and pressing jump at the same time.
+
+<InternalEmbed video="/int/actor-jump-shield.mp4" />
+
+### Hitstun variant
+
+It was later discovered that Hit-Stop and pausing can affect the height of the Actor Jump, likely in the same way that the slow-time effect in Breath of the Wild made things like [Bullet-Time Bounces](https://www.zsr.gg/botw/techniques/bullet-time-glitches) possible.
+
+<YouTubeEmbed video="MGDbmabkgUY" />
 
 ## How to Avoid
 This glitch has been performed accidentally when fighting Meg in the Hall of Fallen Foes. It's generally a result of doing a jump slash on the edge of the elevator the fight is taking place on. Don't fight on the elevator or other actors to avoid.
 
 ## How to Exploit
-<TechRef link="zsr" anchor='tech/held-actor-teleport' />
+<TechRef link="zsr" anchor='tech/actor-jump' />
 
-<YouTubeEmbed video="ju-Gj33_3nc" type="tip" caption="Hitstop can also affect just how high Link will go." />
+<DiscordEmbed video="actorjump-bridge-skip" src="https://discord.com/channels/1513960405364375593/1568451993633292441/1568530443291197514" />
+
+{/* <YouTubeEmbed video="ju-Gj33_3nc" type="tip" caption="Hitstop can also affect just how high Link will go." /> */}

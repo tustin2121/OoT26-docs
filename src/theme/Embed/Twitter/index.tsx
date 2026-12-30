@@ -49,6 +49,8 @@ export default function TwitterEmbed(props: Props): ReactNode {
 			  <img
 				className={styles.thumbnail}
 				src={`https://tustin2121.github.io/OoT26-docs.res/tw/${vid}.jpg`}
+						width={width}
+						height={height}
 				alt="Twitter video thumbnail"
 				loading="lazy"
 			  />

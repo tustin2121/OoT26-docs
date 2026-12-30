@@ -50,6 +50,8 @@ export default function TwitchClipEmbed(props: Props): ReactNode {
 					<img
 						className={styles.thumbnail}
 						src={`${assetBaseURL}/tv/${poster}.jpg`}
+						width={width}
+						height={height}
 						alt="Twitch clip video thumbnail"
 						loading="lazy"
 					/>

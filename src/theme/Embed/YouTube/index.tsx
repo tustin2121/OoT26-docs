@@ -45,6 +45,8 @@ export default function YouTubeEmbed(props: Props): ReactNode {
 			  <img
 				className={styles.thumbnail}
 				src={`https://i.ytimg.com/vi/${video}/hqdefault.jpg`}
+				width={width}
+				height={height}
 				alt="YouTube video thumbnail"
 				loading="lazy"
 			  />

@@ -52,6 +52,8 @@ export default function InternalEmbed(props: Props): ReactNode {
 						className={styles.thumbnail}
 						src={`${assetBaseURL}/${poster}`}
 						alt="video thumbnail"
+						width={width}
+						height={height}
 						loading="lazy"
 					/>
 					<span className={styles.playIcon} aria-hidden="true">
