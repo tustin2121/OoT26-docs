@@ -1,9 +1,11 @@
 import React, {type ComponentProps, type ReactNode, useState} from 'react';
 import Admonition from '@theme/Admonition';
+import Link from '@docusaurus/Link';
 import clsx from 'clsx';
 
-import styles from './styles.module.css';
-import Link from '@docusaurus/Link';
+import globalStyles from '../styles.module.css';
+import myStyles from './styles.module.css';
+const styles = Object.assign({}, globalStyles, myStyles);
 
 function transformImgClassName(className?: string): string {
   return clsx(className, styles.img);

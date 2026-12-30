@@ -3,7 +3,9 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Admonition from '@theme/Admonition';
 import clsx from 'clsx';
 
-import styles from './styles.module.css';
+import globalStyles from '../styles.module.css';
+import myStyles from './styles.module.css';
+const styles = Object.assign({}, globalStyles, myStyles);
 
 export interface Props extends ComponentProps<'iframe'> {
 	video: string;
@@ -33,7 +35,7 @@ export default function TwitchClipEmbed(props: Props): ReactNode {
 
 	return (
 		<div>
-			<Admonition type="danger" title="Demonstration Video">
+			<Admonition className={styles.wrapper} type="danger" title="Demonstration Video">
 				<div className={styles.container}>
 		{!isLoaded ? (
 			// Twitch's clip embed requires some sort of API call to get the thumbnail,

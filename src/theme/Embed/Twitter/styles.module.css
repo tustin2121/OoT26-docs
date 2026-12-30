@@ -1,22 +1,9 @@
-.img {
-	display: block;
-}
 
 .container {
 	position: relative;
 	width: 100%;
 	max-width: 560px;
 	aspect-ratio: 16 / 9;
-}
-
-.wrapper {
-	position: relative;
-}
-
-.sourceMark {
-	position: absolute;
-	right: 1rem;
-	top: 0.5rem;
 }
 
 .thumbnailButton {
@@ -28,13 +15,6 @@
 	border: 0;
 	background: transparent;
 	cursor: pointer;
-}
-
-.thumbnail {
-	display: block;
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
 }
 
 .playIcon {
@@ -61,10 +41,4 @@
 .thumbnailButton:focus-visible {
 	outline: 3px solid var(--ifm-color-primary);
 	outline-offset: 3px;
-}
-
-.container iframe {
-	width: 100%;
-	height: 100%;
-	border: 0;
 }

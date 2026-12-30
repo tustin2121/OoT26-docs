@@ -1,9 +1,11 @@
 import React, {type ComponentProps, type ReactNode, useState} from 'react';
 import Admonition from '@theme/Admonition';
+import Link from '@docusaurus/Link';
 import clsx from 'clsx';
 
-import styles from './styles.module.css';
-import Link from '@docusaurus/Link';
+import globalStyles from '../styles.module.css';
+import myStyles from './styles.module.css';
+const styles = Object.assign({}, globalStyles, myStyles);
 
 function transformImgClassName(className?: string): string {
   return clsx(className, styles.img);
@@ -29,7 +31,7 @@ export default function YouTubeEmbed(props: Props): ReactNode {
 
   return (
 	<>
-	  <Admonition type={type ?? "danger"} title={header ?? "Demonstration Video"}>
+	  <Admonition className={styles.wrapper} type={type ?? "danger"} title={header ?? "Demonstration Video"}>
 		<div className={styles.sourceMark}><Link href={`https://www.youtube.com/watch?v=${video}`}>Source Video</Link></div>
 		{caption? <p>{caption}</p> : null}
 		<div className={styles.container}>

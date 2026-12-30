@@ -1,0 +1,46 @@
+
+.container {
+	position: relative;
+	width: 100%;
+	max-width: 560px;
+	aspect-ratio: 16 / 9;
+}
+
+.thumbnailButton {
+	position: relative;
+	display: block;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+}
+
+.playIcon {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	display: grid;
+	place-items: center;
+	width: 2.5em; height: 2.5em;
+	padding: 12px;
+	border-radius: 100%;
+	background: black;
+	color: white;
+	opacity: 0.6;
+	font-size: 24px;
+	vertical-align: middle;
+	transform: translate(-50%, -50%);
+	transition: opacity 0.15s ease;
+}
+
+.thumbnailButton:hover .playIcon,
+.thumbnailButton:focus-visible .playIcon {
+	opacity: 0.8;
+}
+
+.thumbnailButton:focus-visible {
+	outline: 3px solid var(--ifm-color-primary);
+	outline-offset: 3px;
+}
