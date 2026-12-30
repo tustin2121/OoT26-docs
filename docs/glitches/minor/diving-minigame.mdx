@@ -1,0 +1,30 @@
+---
+versions:
+  1.0.0: true
+  1.1.1: "true"
+  1.1.2: "true"
+  1.1.3: "true"
+tags: [ child, minor, detrimental, v1.0.0, v1.1.1, v1.1.2, v1.1.3 ]
+discoverer: ian_miles
+# contributors: [ username ]
+slug: /glitches/diving-minigame
+title: Diving Minigame Double Pickup
+description: |
+  Don't grab multiple scales at the same time.
+---
+import TwitchClipEmbed from "@site/src/theme/Embed/TwitchClip";
+import Description from "@site/src/theme/Description";
+
+<Description/>
+
+<TwitchClipEmbed video="SullenPiercingBaconCoolStoryBro-LhpHM_y4v5DzeAyY" poster={true} />
+
+## How it Works
+
+In the diving minigame, if you collect two scales in the same frame, the game only counts one of those scales in the count, making the game unwinnable. This isn't a softlock, as the game will just end.
+
+## How to Avoid
+Don't grab multiple scales at the same time. When diving for them, don't dive between the two closest ones.
+
+## How to Exploit
+No known use.

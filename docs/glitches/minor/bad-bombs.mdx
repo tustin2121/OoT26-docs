@@ -1,0 +1,99 @@
+---
+versions:
+  1.0.0: true
+  1.1.1: true
+  1.1.2: "true"
+  1.1.3: "true"
+tags: [ child, adult, major, minor, v1.0.0, v1.1.1, v1.1.2, v1.1.3, todo ]
+discoverer: username
+contributors: [ username ]
+slug: /glitches/bad-bombs
+title: Bad Bombs
+description: |
+  You think just owning bomb bag is gonna allow you to use bombs? lol, okay unc.
+image: /img/bad-bombs.png
+---
+import YouTubeEmbed from "@site/src/theme/Embed/YouTube";
+import Description from "@site/src/theme/Description";
+
+{/* <Description/> */}
+
+If you attempt to use the bomb bag without a strength upgrade, you will find that you cannot pull out bombs from the bomb bag. Link will get them for a frame or two before putting them back away again. You also won't be able to pick up bombs from the ground (such as the one thrown by the guard in Zelda's courtyard).
+
+## How it Works
+
+In OoT98, getting the Goron Bracelet allowed you to pull up plants. If you somehow acquired a bomb bag before getting the Goron's Bracelet, you wouldn't be able to use Bomb Flowers, but you would still be able to use Bombs from your bag.
+
+No such luck in OoT26. Getting the Goron Bracelet in the remake allows you to pick up bombs. Any bombs, from bomb flowers to bomb bag items, to the bombs the guard throws at you in Zelda's garden; none of these can be picked up before you have the Goron Bracelet. But at least you can pick up grass.
+
+import oot26_flower_yes from '@site/res/bombs/26-flower-yes.webp';
+import oot26_flower_no  from '@site/res/bombs/26-flower-no.webp';
+import oot98_flower_yes from '@site/res/bombs/98-flower-yes.webp';
+import oot98_flower_no  from '@site/res/bombs/98-flower-no.webp';
+import oot26_grass_yes from '@site/res/bombs/26-grass-yes.webp';
+import oot26_grass_no  from '@site/res/bombs/26-grass-no.webp';
+import oot98_grass_yes from '@site/res/bombs/98-grass-yes.webp';
+import oot98_grass_no  from '@site/res/bombs/98-grass-no.webp';
+import oot26_pick_yes from '@site/res/bombs/26-pick-yes.webp';
+import oot26_pick_no  from '@site/res/bombs/26-pick-no.webp';
+import oot98_pick_yes from '@site/res/bombs/98-pick-yes.webp';
+import oot98_pick_no  from '@site/res/bombs/98-pick-no.webp';
+import oot26_pull_yes from '@site/res/bombs/26-pull-yes.webp';
+import oot26_pull_no  from '@site/res/bombs/26-pull-no.webp';
+import oot98_pull_yes from '@site/res/bombs/98-pull-yes.webp';
+import oot98_pull_no  from '@site/res/bombs/98-pull-no.webp';
+
+<table>
+	<tr>
+		<th>Action</th>
+		<th>Before Goron Bracelet</th>
+		<th>After Goron Bracelet</th>
+	</tr>
+	<tr>
+		<td>Pick up Grass</td>
+		<td><img src={oot98_grass_no} /><img src={oot26_grass_no} /></td>
+		<td><img src={oot98_grass_yes} /><img src={oot26_grass_yes} /></td>
+	</tr>
+	<tr>
+		<td>Pick up Bomb Flowers</td>
+		
+		<td><img src={oot98_flower_no} /><img src={oot26_flower_no} /></td>
+		<td><img src={oot98_flower_yes} /><img src={oot26_flower_yes} /></td>
+	</tr>
+	<tr>
+		<td>Pick up Bombs</td>
+		<td><img src={oot98_pick_no} /><img src={oot26_pick_no} /></td>
+		<td><img src={oot98_pick_yes} /><img src={oot26_pick_yes} /></td>
+	</tr>
+	<tr>
+		<td>Pull out Bomb</td>
+		<td><img src={oot98_pull_no} /><img src={oot26_pull_no} /></td>
+		<td><img src={oot98_pull_yes} /><img src={oot26_pull_yes} /></td>
+	</tr>
+</table>
+
+In OoT26, if you attempt to pull out bombs without any strength upgrades, the game will put the bombs back away almost instantly. The bomb will be out for two frames before being put back away.
+
+Interestingly, in OoT26, if you somehow open a bomb refill chest, you will be given the basic bomb bag without having to go to Dodongo's Cavern. Normally, the game does not drop bomb refills or allow bombs to come out of "most needed" chests unless you already have the bomb bag. But there are three chests in the game where bombs are guaranteed:[^1]
+- In the Bottom of the Well, in the room with the Beamos, if you have the Deku Shield.
+	- This chest specifically has bombs as a fallback item, giving you Deku Shield if you don't have it already and bombs otherwise.
+- In the Spirit Temple, in the first sandy room on the top floor, the chest that spawns when you shine light on the sun.
+- In the Gerudo Training Grounds, one of the chests past the Silver Gauntlet block.
+- Additionally, buying bombs from the rightmost Business Scrub in the Lon Lon Ranch grotto will give you bombs.
+	- The scrub will warn you that "your pouch is full" but your pouch will still fill to 20/0 from purchasing a refill.
+
+Bad Bombs can become normal bombs upon getting any strength upgrade, for example Silver Gauntlets.
+
+## How to Avoid
+Don't get the bomb bag without getting strength.
+
+## How to Exploit
+
+<YouTubeEmbed video="S0rZltp_atU" />
+
+<YouTubeEmbed video="aNuLw9vIkDg" caption="Shooting a bad bomb with a deku seed to blow up a rock." />
+
+<YouTubeEmbed video="St_G2HNg3lM" caption="Blowing up Gowo Link with a combination of Ocarina Parry and Bad Bombs" />
+
+
+[^1]: https://discord.com/channels/1513960405364375593/1568249346380529694/1575618198378643489
