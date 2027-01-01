@@ -1,0 +1,15 @@
+81fa7a9b-e429-4c24-afab-7cd2d135557f:
+  tags: [ gameplay ]
+  body: In the Spirit Temple, it is not possible to go backwards through the child-side Iron Knuckle room. The game does not open the gates going backwards after defeating the miniboss.
+a7a065f7-dd25-4ec0-b3ce-ba1f386f1458:
+  tags: [ changes, mechanics, quests ]
+  body: It is *not possible* to advance the Biggoron Sword trading quest past the part where you wake up Talon if you have not already freed Epona. The Pocket Cucco will not be "happy enough" for the cucco lady if the person it wakes up is not fully happy.
+c9d26ec6-e9ef-49e4-b96e-eb0a700c2eb2:
+  tags: [ changes, mechanics, chests ]
+  body: You can open chests *from the side* now, which is faster than opening from the front.
+afd463a1-17ea-402e-9cf8-f737a2dd9778:
+  tags: [ changes, mechanics, shield ]
+  body: You *can* reflect Deku Nuts with the Hylian Shield as child. You could not in the original game.
+
+
+

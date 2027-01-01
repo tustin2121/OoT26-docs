@@ -17,7 +17,7 @@ Things to test:
 Documentation:
 - [ ] Finish everything in the TODO list. http://localhost:3000/OoT26-docs/tags/todo
 
-
+- [ ] List of Items being Sold
 - [ ] "How Pause Buffer works in this game" https://discord.com/channels/1513960405364375593/1584148505839140874
 - [ ] Document Ragdoll Clips https://discord.com/channels/1513960405364375593/1568451993633292441/1572011643976679475
 - [X] Document Bad Bombs
