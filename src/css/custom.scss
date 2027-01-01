@@ -124,6 +124,18 @@ div.two-across {
 	display: grid;
 	grid: auto / 1fr 1fr;
 }
+div.pip {
+	position: relative;
+	
+	img:first-child {}
+	img:last-child {
+		position: absolute;
+		width: 30%; height: 30%;
+		bottom: 0; right: 0;
+		border-top: 3px solid black;
+		border-left: 3px solid black;
+	}
+}
 
 details > summary {
 	scroll-margin-top: 5rem;
