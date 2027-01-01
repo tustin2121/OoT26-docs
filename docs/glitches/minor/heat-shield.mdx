@@ -4,7 +4,7 @@ versions:
   1.1.1: true
   1.1.2: true
   1.1.3: true
-tags: [ adult, minor, skip, v1.0.0, v1.1.1, v1.1.2, v1.1.3, todo ]
+tags: [ adult, minor, skip, v1.0.0, v1.1.1, v1.1.2, v1.1.3 ]
 # discoverer: username
 # contributors: [ username ]
 slug: /glitches/heat-shield
@@ -17,11 +17,25 @@ import Description from "@site/src/theme/Description";
 
 <Description/>
 
-TODO
+
 
 ## How it Works
+
+In Death Mountain Crater, the game checks if you should be affected by heat at entry points into the heat area. Specifically:
+- The load zones into Goron City, Death Mountain Trail, and Fire Temple.
+- The entryway into the Fairy's Fountain
+- The warp pad
+- The entrances to grottos
+
+Whenever you touch any of these areas, the game recalculates if you should be in a heat area. 
+
+It was discovered that dropping into the mouth of a grotto and jumping out quickly will trick the game into thinking you've fallen into a grotto and turn off the heat damage. And from then on, as long as you don't get too close to any of the heat recalculation areas, you can move around freely inside the crater.
+
 
 <YouTubeEmbed video="LsTOIeNjysE" />
 
 ## How to Avoid
+Don't jump out of a grotto you're halfway in.
+
 ## How to Exploit
+Jump out of a grotto you're halfway in.
