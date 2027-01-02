@@ -1,6 +1,7 @@
 ---
 slug: /info/shops
 title: List of Shop Inventory
+tags: [ todo ]
 description: |
   A list of things being sold in shops or elsewhere.
 ---
@@ -9,6 +10,8 @@ import Description from "@site/src/theme/Description";
 <Description/>
 
 export const Rupee = ()=><span>💎</span>;
+
+## Shops
 
 ### Kokiri Forest Shop
 - Recovery Heart - <Rupee/> 5
@@ -20,7 +23,7 @@ export const Rupee = ()=><span>💎</span>;
 - 5 Deku Sticks - <Rupee/> 40
 - Deku Shield - <Rupee/> 40
 
-Note: Before getting past Mido, this shop has only 1 Deku Stick, 5 Deku Nuts, and Deku Shields for sale, and the sticks and nuts are [a one-time only purchase](/glitches/kokiri-shop). 
+Note: Before getting past Mido, this shop has only 1 Deku Stick, 5 Deku Nuts, and Deku Shields for sale, and the sticks and nuts are [a one-time only purchase](/glitches/kokiri-shop-sold-out). 
 
 ### Goron City Shop
 - Recovery Heart - <Rupee/> 5
@@ -42,5 +45,121 @@ Note: Before getting past Mido, this shop has only 1 Deku Stick, 5 Deku Nuts, an
 - 30 Arrows - <Rupee/> 50
 - 50 Arrows - <Rupee/> 70
 
+### Bazaar (Castle Town)
+
+### Bazaar (Kakariko)
+
+### Potion Shop (Castle Town)
+
+### Potion Shop (Kakariko)
+
+### Bombchu Shop
+
+### Begger Buying
+- Bugs - <Rupee/> ?
+- Fish - <Rupee/> ?
+- Blue Fire - <Rupee/> ?
+
+### Magic Carpet Salesman
+- Bombchus - <Rupee/> 70
+
+
+## Scrub Shops
+
+:::note
+Business Scrubs require the following to even present the given option to the player:
+- Red Potion, Green Potion, Bugs: Player must have an empty bottle
+- Deku Seeds: Player must own slingshot
+- Deku Sticks: Player must own Deku Nut Bag
+- Deku Nuts: Player must own Deku Stick Bag
+- Bombs, Bombchus: Player must own Bomb bag
+- Arrows: Player must own Fairy Bow
+- Deku Shield: Player must not have a Deku Shield
+- Heart Refill: Player must have been hurt
+- Magic Refill: Player must have unleashed magic
+
+(Yes, Deku Nuts checks for if you have a Deku Stick Bag and Deku Sticks check for if you have a Deku Nut Bag.)
+:::
+
+
+### Traveling Scrub
+Scrub sells:
+- Slot 1 sells:
+  - If player has gotten a bottle: `Red Potion`
+    {/* - else: `Heart Refill` */}
+- Slot 2 sells:
+  - If player has gotten a bottle: `Green Potion`
+    - else if player has gotten Din's Fire: `Magic Jar`
+      - else: `3 Heart Refill` [^1]
+- Slot 3 sells:
+  - If nothing else sets Slot 3 already: `Deku Nut Bundle`
+- Slot 4 sells:
+  - If Seed_IsShopping is set: 
+    - If ForcedSellingStick is set: `Stick Bundle`
+    - If ForcedSellingBug is set and Player has a bottle: `Bug`
+  - If Slot 3 is `Deku Nut Bundle`: `Deku Stick Bundle`
+  - else: `Deku Nut Bundle`
+
+
+[^1]: The game [does a check](https://eventviewer-oot.zeldamods.org/Enemy_Scrub_Business_Common/Bottle_Replace) for Din's Fire and puts the `magic jar` in if the player has gotten Din's. Otherwise, it puts in `3 Heart Refill`. Then afterwards, it does a lengthy check for [any magic item](https://eventviewer-oot.zeldamods.org/Enemy_Scrub_Business_Seed/MagicCheck) and sets slot 2 to `3 Heart Refill` if it fails every magic item check, even though it's already set to that without Din's
+
+
+
+- Red Potion - <Rupee/> ? 
+- Green Potion - <Rupee/> ? 
+  - If player has no bottle:
+    - If the player has Din's Fire: Replace with 
+
+
+
+
+- Bug - <Rupee/> ? 
+- 00 Deku Seeds - <Rupee/> ?
+- 00 Deku Seeds - <Rupee/> ?
+- 00 Deku Nuts - <Rupee/> ?
+- 00 Deku Sticks - <Rupee/> ?
+- 00 Deku Sticks - <Rupee/> ?
+- 00 Bombs - <Rupee/> ?
+- 00 Bombs - <Rupee/> ?
+- 00 Arrows - <Rupee/> ?
+- 00 Arrows - <Rupee/> ?
+- 1 Heart Refill - <Rupee/> ?
+- 3 Heart Refill - <Rupee/> ?
+- Deku Shield - <Rupee/> ?
+- 00 Bombchus - <Rupee/> ?
+- Magic Jar - <Rupee/> ?
+
+
+
+
+
+
+### Bottom of the Well
+- Green Potion - <Rupee/> ?
+- Small Magic Jar - <Rupee/> ?
+- Business Scrub Seed - <Rupee/> ?
+
+### Death Mountain Crater
+- Piece of Heart - <Rupee/> 100
+
+### Dodongo Cavern
+- Business Scrub Seed - <Rupee/> ?
+
+### Hyrule Field (Castle Town Grotto)
+- Piece of Heart - <Rupee/> 100
+
+### Hyrule Field (Lon Lon Grotto)
+- Left Scrub
+  - 00 Bombs - <Rupee/> ?
+  - 00 Bombs - <Rupee/> ?
+  - 00 Bombchus - <Rupee/> ?
+- Middle Scrub
+  - 00 Deku Seeds - <Rupee/> ?
+  - 00 Deku Seeds - <Rupee/> ?
+  - Magic Jar - <Rupee/> ?
+- Right Scrub
+  - 00 Deku Nuts - <Rupee/> ?
+  - Bug - <Rupee/> ?
+  - Business Scrub Seed - <Rupee/> ?
 
 
