@@ -7,3 +7,7 @@
 f33069df-4ebc-4200-b637-1734c7697db4:
   tags: [ aesthetics ]
   body: Link will hold up his arm to push foliage out of the way when he walks through bushes and tall grasses. Also, the camera is a physical object in the world, which means it can push aside foliage as well.
+19b41a6c-8052-410b-b31d-052ff9af0a5d:
+  tags: [ aesthetics, deku sticks ]
+  body: When Link pulls out a deku stick, there's a 50/50 chance that the stick will have a leaf dangling off the end of it. Except if you only have 1 stick in your inventory, then it will always have a leaf.
+
